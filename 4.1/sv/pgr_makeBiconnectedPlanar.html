@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pgr_makeBiconnectedPlanar - Experimental &#8212; pgRouting Manual (4.1-dev)</title>
+    <title>pgr_makeBiconnectedPlanar – Experimentell &#8212; pgRouting Manual (4.1-dev)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -21,7 +21,7 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Sök" href="search.html" />
-    <link rel="next" title="pgr_planarFaces - Experimental" href="pgr_planarFaces.html" />
+    <link rel="next" title="pgr_planarFaces – Experimentell" href="pgr_planarFaces.html" />
     <link rel="prev" title="pgr_isPlanar - Experimentell" href="pgr_isPlanar.html" />
 <meta charset='utf-8'>
 <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
@@ -97,7 +97,7 @@
   <ul class="dropdown-menu localtoc"
       role="menu"
       aria-labelledby="dLabelLocalToc"><ul>
-<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> - Experimental</a><ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> – Experimentell</a><ul>
 <li><a class="reference internal" href="#description">Beskrivning</a></li>
 <li><a class="reference internal" href="#signatures">Underskrifter</a></li>
 <li><a class="reference internal" href="#parameters">Parametrar</a></li>
@@ -123,7 +123,7 @@
     </a>
   </li>
   <li>
-    <a href="pgr_planarFaces.html" title="Next Chapter: pgr_planarFaces - Experimental"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">pgr_planarFac... &raquo;</span>
+    <a href="pgr_planarFaces.html" title="Next Chapter: pgr_planarFaces – Experimentell"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">pgr_planarFac... &raquo;</span>
     </a>
   </li>
               
@@ -159,16 +159,15 @@
 <div class="line"><br /></div>
 </div>
 <section id="pgr-makebiconnectedplanar-experimental">
-<h1><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> - Experimental<a class="headerlink" href="#pgr-makebiconnectedplanar-experimental" title="Länk till denna rubrik">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> — Returns the set of edges needed to make each
-connected component of a planar graph biconnected.</p>
+<h1><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> – Experimentell<a class="headerlink" href="#pgr-makebiconnectedplanar-experimental" title="Länk till denna rubrik">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> – Returnerar mängden kanter som behövs för att göra varje sammanhängande komponent i en plan graf tvåhörnssammanhängande.</p>
 <div class="admonition-experimental admonition">
 <p class="admonition-title">Experiment</p>
 <div class="admonition warning">
 <p class="admonition-title">Varning</p>
-<p>Possible server crash</p>
+<p>Möjlig serverkrasch</p>
 <ul class="simple">
-<li><p>These functions might create a server crash</p></li>
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -198,43 +197,37 @@ connected component of a planar graph biconnected.</p>
 </ul>
 <section id="description">
 <h2>Beskrivning<a class="headerlink" href="#description" title="Länk till denna rubrik">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> identifies the missing edges that need to be added to each
-connected component of an existing planar graph to make those components biconnected,
-while ensuring the graph remains planar.</p>
-<p>A graph is considered <strong>biconnected</strong> if it is connected and cannot be broken into
-disconnected pieces by deleting any single vertex (it has no articulation points).
-A planar graph is one that can be drawn in two-dimensional space with no two of
-its edges crossing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_makeBiconnectedPlanar</span></code> identifierar de saknade kanter som behöver läggas till i varje sammanhängande komponent i en befintlig plan graf för att göra komponenterna tvåhörnssammanhängande och samtidigt se till att grafen förblir plan.</p>
+<p>En graf betraktas som <strong>tvåhörnssammanhängande</strong> om den är sammanhängande och inte kan delas i osammanhängande delar genom att en enskild hörnpunkt tas bort (den har inga artikulationspunkter). En plan graf kan ritas i två dimensioner utan att två av dess kanter korsar varandra.</p>
 <p>De viktigaste egenskaperna är:</p>
 <ul class="simple">
 <li><p>Fungerar för oledade grafer.</p></li>
 <li><p>If the graph is not connected it will treat each component as an individual
 graph.</p>
 <ul>
-<li><p>Run <a class="reference internal" href="pgr_makeConnected.html"><span class="doc">pgr_makeConnected - Experimentell</span></a> to connect all components.</p></li>
+<li><p>Kör <a class="reference internal" href="pgr_makeConnected.html"><span class="doc">pgr_makeConnected - Experimentell</span></a> för att koppla samman alla komponenter.</p></li>
 </ul>
 </li>
-<li><p>When the graph is not planar it will emit an <code class="docutils literal notranslate"><span class="pre">ERROR</span></code></p>
+<li><p>När grafen inte är plan avges ett <code class="docutils literal notranslate"><span class="pre">ERROR</span></code></p>
 <ul>
-<li><p>Run <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a> first.</p></li>
+<li><p>Kör först <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a>.</p></li>
 </ul>
 </li>
-<li><p>Loops and parallel edges are removed.</p>
+<li><p>Slingor och parallella kanter tas bort.</p>
 <ul>
-<li><p>All vertices are kept.</p></li>
+<li><p>Alla hörnpunkter behålls.</p></li>
 </ul>
 </li>
-<li><p>Costs are ignored.</p></li>
-<li><p>Results:</p>
+<li><p>Kostnader ignoreras.</p></li>
+<li><p>Resultat:</p>
 <ul>
-<li><p>Returns a list of all new edges needed to make biconected graphs out of each
-connected component.</p></li>
-<li><p>Empty results when the graph is already biconnected planar.</p></li>
+<li><p>Returnerar en lista över alla nya kanter som behövs för att göra varje sammanhängande komponent tvåhörnssammanhängande.</p></li>
+<li><p>Tomt resultat när grafen redan är tvåhörnssammanhängande och plan.</p></li>
 </ul>
 </li>
-<li><p>Running time: <span class="math notranslate nohighlight">\(O(|V| + |E| + R \log R)\)</span> for each component</p>
+<li><p>Körtid: <span class="math notranslate nohighlight">\(O(|V| + |E| + R \log R)\)</span> för varje komponent</p>
 <ul>
-<li><p><span class="math notranslate nohighlight">\(R\)</span> is the number of returned edges.</p></li>
+<li><p><span class="math notranslate nohighlight">\(R\)</span> är antalet returnerade kanter.</p></li>
 </ul>
 </li>
 </ul>
@@ -254,7 +247,7 @@ connected component.</p></li>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">exempel<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List of edges that are needed to make the graph biconnected planar.</p>
+<dd class="field-odd"><p>Lista över kanter som behövs för att göra grafen tvåhörnssammanhängande och plan.</p>
 </dd>
 </dl>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_makeBiconnectedPlanar</span><span class="p">(</span>
@@ -270,15 +263,12 @@ connected component.</p></li>
 
 </pre></div>
 </div>
-<p>Sample graph after adding biconnecting edges (olive = original edges, red
-dashed = 4 new biconnecting edges).</p>
+<p>Exempelgraf efter att tvåhörnssammanhängande kanter har lagts till (oliv = ursprungliga kanter, röd streckad = 4 nya kanter).</p>
 <figure class="align-default">
 <a class="reference internal image-reference" href="_images/biconnected_planar_sampledata.png"><img alt="_images/biconnected_planar_sampledata.png" height="638" src="_images/biconnected_planar_sampledata.png" width="788" />
 </a>
 </figure>
-<p>When a graph contains multiple disconnected components, each component
-is processed independently. Components (2,4) and (13,14) are already
-biconnected (0 articulation points) and require no new edges.</p>
+<p>När en graf innehåller flera osammanhängande komponenter bearbetas varje komponent oberoende. Komponenterna (2,4) och (13,14) är redan tvåhörnssammanhängande (0 artikulationspunkter) och behöver inga nya kanter.</p>
 </section>
 <section id="parameters">
 <h2>Parametrar<a class="headerlink" href="#parameters" title="Länk till denna rubrik">¶</a></h2>
@@ -388,10 +378,10 @@ biconnected (0 articulation points) and require no new edges.</p>
 <h2>Ytterligare exempel<a class="headerlink" href="#additional-examples" title="Länk till denna rubrik">¶</a></h2>
 <dl class="field-list simple">
 <dt class="field-odd">Exempel<span class="colon">:</span></dt>
-<dd class="field-odd"><p>4-vertex path graph.</p>
+<dd class="field-odd"><p>Väggraf med 4 hörnpunkter.</p>
 </dd>
 </dl>
-<p>Create a 4-vertex tree graph.</p>
+<p>Skapa en trädgraf med 4 hörnpunkter.</p>
 <div class="graphviz"><img src="_images/graphviz-15feac206986bfe7afcab6137c6057d672b54f4f.png" alt="graph G {
    node [color=cyan;shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
    1 [pos=&quot;1,1!&quot;];
@@ -410,7 +400,7 @@ biconnected (0 articulation points) and require no new edges.</p>
 <span class="n">SELECT</span> <span class="mi">3</span>
 </pre></div>
 </div>
-<p>Get the edges needed to have biconnected planar graph.</p>
+<p>Hämta de kanter som behövs för en tvåhörnssammanhängande plan graf.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_makeBiconnectedPlanar</span><span class="p">(</span>
   <span class="s1">'SELECT id, source, target, cost FROM pathG'</span>
 <span class="p">);</span>
@@ -422,7 +412,7 @@ biconnected (0 articulation points) and require no new edges.</p>
 
 </pre></div>
 </div>
-<p>Adding the edges to the graph</p>
+<p>Lägga till kanterna i grafen</p>
 <div class="graphviz"><img src="_images/graphviz-f86b31fa685e3dd8f387e232ffb19f7a7fa431d6.png" alt="graph G {
    node [color=cyan;shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
    1 [pos=&quot;1,1!&quot;];
@@ -461,7 +451,7 @@ biconnected (0 articulation points) and require no new edges.</p>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 26, 2026.<br/>
+      Senast uppdaterad den nov. 30, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Circuits - Family of Functions &#8212; pgRouting Manual (4.1-dev)</title>
+    <title>Kretsar – funktionsfamilj &#8212; pgRouting Manual (4.1-dev)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Sök" href="search.html" />
     <link rel="next" title="pgr_hawickCircuits - Experimentell" href="pgr_hawickCircuits.html" />
-    <link rel="prev" title="pgr_planarFaces - Experimental" href="pgr_planarFaces.html" />
+    <link rel="prev" title="pgr_planarFaces – Experimentell" href="pgr_planarFaces.html" />
 <meta charset='utf-8'>
 <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
 <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
@@ -97,7 +97,7 @@
   <ul class="dropdown-menu localtoc"
       role="menu"
       aria-labelledby="dLabelLocalToc"><ul>
-<li><a class="reference internal" href="#">Circuits - Family of Functions</a><ul>
+<li><a class="reference internal" href="#">Kretsar – funktionsfamilj</a><ul>
 <li><a class="reference internal" href="#description">Beskrivning</a></li>
 <li><a class="reference internal" href="#parameters">Parametrar</a><ul>
 <li><a class="reference internal" href="#optional-parameters">Valfria parametrar</a></li>
@@ -120,7 +120,7 @@
               
                 
   <li>
-    <a href="pgr_planarFaces.html" title="Previous Chapter: pgr_planarFaces - Experimental"><span class="icon-chevron-left visible-tablet"></span><span class="hidden-sm hidden-tablet">&laquo; pgr_planarFac...</span>
+    <a href="pgr_planarFaces.html" title="Previous Chapter: pgr_planarFaces – Experimentell"><span class="icon-chevron-left visible-tablet"></span><span class="hidden-sm hidden-tablet">&laquo; pgr_planarFac...</span>
     </a>
   </li>
   <li>
@@ -160,15 +160,15 @@
 <div class="line"><br /></div>
 </div>
 <section id="circuits-family-of-functions">
-<h1>Circuits - Family of Functions<a class="headerlink" href="#circuits-family-of-functions" title="Länk till denna rubrik">¶</a></h1>
-<p>The following functions work on circuits of directed graphs.</p>
+<h1>Kretsar – funktionsfamilj<a class="headerlink" href="#circuits-family-of-functions" title="Länk till denna rubrik">¶</a></h1>
+<p>Följande funktioner arbetar med kretsar i riktade grafer.</p>
 <div class="admonition-experimental admonition">
 <p class="admonition-title">Experiment</p>
 <div class="admonition warning">
 <p class="admonition-title">Varning</p>
-<p>Possible server crash</p>
+<p>Möjlig serverkrasch</p>
 <ul class="simple">
-<li><p>These functions might create a server crash</p></li>
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -192,7 +192,7 @@
 </div>
 </div>
 <ul class="simple">
-<li><p><a class="reference internal" href="pgr_hawickCircuits.html"><span class="doc">pgr_hawickCircuits - Experimentell</span></a> - Hawick’s circuits algorithm.</p></li>
+<li><p><a class="reference internal" href="pgr_hawickCircuits.html"><span class="doc">pgr_hawickCircuits - Experimentell</span></a> – Hawicks kretsalgoritm.</p></li>
 <li><p><a class="reference internal" href="pgr_hawickUniqueCircuits.html"><span class="doc">pgr_hawickUniqueCircuits - Experimental</span></a> - Hawick’s unique circuits algorithm.</p></li>
 </ul>
 <div class="toctree-wrapper compound">
@@ -219,17 +219,13 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">TEXT</span></code></p></td>
 <td><p><a class="reference internal" href="#edges-sql">Kanter SQL</a> enligt beskrivningen nedan.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">vid</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_vid</span></code></p></td>
 <td><p><abbr title="SMALLINT, INTEGER, BIGINT">ANY-INTEGER</abbr></p></td>
-<td><p>A vertex of the circuits:
-- All the circuits that contain the vertex are returned.
-- When <code class="docutils literal notranslate"><span class="pre">0</span></code> all the circuits are returned in canonical order.</p></td>
+<td><p>En toppunkt i kretsarna: - Alla kretsar som innehåller toppunkten returneras. - När värdet är <code class="docutils literal notranslate"><span class="pre">0</span></code> returneras alla kretsar i kanonisk ordning.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">vids</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_vids</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ARRAY[</span></code> <abbr title="SMALLINT, INTEGER, BIGINT">ANY-INTEGER</abbr> <code class="docutils literal notranslate"><span class="pre">]</span></code> ``</p></td>
-<td><p>Vertices of the circuits: for each requested vertex:
-- All the circuits that contain the vertex are returned:
-- When empty all the circuits are returned in canonical order.</p></td>
+<td><p>Toppunkter i kretsarna: för varje begärd toppunkt: - Alla kretsar som innehåller toppunkten returneras. - När listan är tom returneras alla kretsar i kanonisk ordning.</p></td>
 </tr>
 </tbody>
 </table>
@@ -247,21 +243,20 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_depth</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>Minimum number of vertices in a circuit.
-* Exclude 2 edge circuits by increasing this number.</p></td>
+<td><p>Minsta antal toppunkter i en krets. * Uteslut kretsar med två kanter genom att öka detta tal.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_depth</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">9223372036854775807</span></code></p></td>
-<td><p>Maximum number of vertices in a circuit.</p></td>
+<td><p>Största antal toppunkter i en krets.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">self_loops</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BOOLEAN</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
 <td><ul class="simple">
-<li><p>When <code class="docutils literal notranslate"><span class="pre">true</span></code> self loops are included in the results.</p></li>
-<li><p>When <code class="docutils literal notranslate"><span class="pre">false</span></code> self loops are excluded from the results.</p></li>
-<li><p>Self loops are included or excluded regardless of <code class="docutils literal notranslate"><span class="pre">min_depth</span></code> and <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>.</p></li>
+<li><p>När <code class="docutils literal notranslate"><span class="pre">true</span></code> inkluderas självslingor i resultatet.</p></li>
+<li><p>När <code class="docutils literal notranslate"><span class="pre">false</span></code> utesluts självslingor från resultatet.</p></li>
+<li><p>Självslingor inkluderas eller utesluts oavsett <code class="docutils literal notranslate"><span class="pre">min_depth</span></code> och <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>.</p></li>
 </ul>
 </td>
 </tr>
@@ -276,7 +271,7 @@ both directions of the edge.</p></li>
 with two different edges; a U-turn is kept when it is the only
 option, that is, when the two vertices are connected by a single
 edge.</p></li>
-<li><p>Self loops are not affected.</p></li>
+<li><p>Självslingor påverkas inte.</p></li>
 </ul>
 </td>
 </tr>
@@ -365,8 +360,7 @@ edge.</p></li>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">INTEGER</span></code></p></td>
-<td><p>Relative position in the circuit. Has value <strong>0</strong> for the beginning of a
-circuit</p></td>
+<td><p>Relativ position i kretsen. Har värdet <strong>0</strong> i början av en krets.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_vid</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
@@ -378,10 +372,9 @@ circuit</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pred</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Identifier of the node that precedes <code class="docutils literal notranslate"><span class="pre">node</span></code> in the circuit.</p>
+<td><p>Identifierare för noden som föregår <code class="docutils literal notranslate"><span class="pre">node</span></code> i kretsen.</p>
 <ul class="simple">
-<li><p>When <code class="docutils literal notranslate"><span class="pre">node</span></code> is the first node of the circuit, it has the same value
-as <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p></li>
+<li><p>När <code class="docutils literal notranslate"><span class="pre">node</span></code> är kretsens första nod har den samma värde som <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p></li>
 </ul>
 </td>
 </tr>
@@ -391,13 +384,11 @@ as <code class="docutils literal notranslate"><span class="pre">node</span></cod
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">edge</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Identifier of the edge used to arrive from <code class="docutils literal notranslate"><span class="pre">pred</span></code> to <code class="docutils literal notranslate"><span class="pre">node</span></code>.
-- <code class="docutils literal notranslate"><span class="pre">-1</span></code> when <span class="math notranslate nohighlight">\(depth = 0\)</span>.</p></td>
+<td><p>Identifierare för kanten som används för att komma från <code class="docutils literal notranslate"><span class="pre">pred</span></code> till <code class="docutils literal notranslate"><span class="pre">node</span></code>. - <code class="docutils literal notranslate"><span class="pre">-1</span></code> när <span class="math notranslate nohighlight">\(depth = 0\)</span>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cost</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">FLOAT</span></code></p></td>
-<td><p>Cost to traverse from <code class="docutils literal notranslate"><span class="pre">pred</span></code> to <code class="docutils literal notranslate"><span class="pre">node</span></code> using <code class="docutils literal notranslate"><span class="pre">edge</span></code>.
-- <code class="docutils literal notranslate"><span class="pre">0</span></code> when <span class="math notranslate nohighlight">\(depth = 0\)</span>.</p></td>
+<td><p>Kostnad för att färdas från <code class="docutils literal notranslate"><span class="pre">pred</span></code> till <code class="docutils literal notranslate"><span class="pre">node</span></code> med <code class="docutils literal notranslate"><span class="pre">edge</span></code>. - <code class="docutils literal notranslate"><span class="pre">0</span></code> när <span class="math notranslate nohighlight">\(depth = 0\)</span>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">agg_cost</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">FLOAT</span></code></p></td>
@@ -433,7 +424,7 @@ as <code class="docutils literal notranslate"><span class="pre">node</span></cod
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 26, 2026.<br/>
+      Senast uppdaterad den nov. 30, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

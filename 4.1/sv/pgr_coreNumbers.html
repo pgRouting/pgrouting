@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pgr_coreNumbers - Experimental &#8212; pgRouting Manual (4.1-dev)</title>
+    <title>pgr_coreNumbers – Experimentell &#8212; pgRouting Manual (4.1-dev)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -97,7 +97,7 @@
   <ul class="dropdown-menu localtoc"
       role="menu"
       aria-labelledby="dLabelLocalToc"><ul>
-<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> - Experimental</a><ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> – Experimentell</a><ul>
 <li><a class="reference internal" href="#description">Beskrivning</a></li>
 <li><a class="reference internal" href="#signatures">Underskrifter</a></li>
 <li><a class="reference internal" href="#parameters">Parametrar</a></li>
@@ -107,37 +107,37 @@
 </li>
 <li><a class="reference internal" href="#result-columns">Resultat kolumner</a></li>
 <li><a class="reference internal" href="#additional-examples">Ytterligare exempel</a><ul>
-<li><a class="reference internal" href="#sample-network-overview">Sample network overview</a></li>
-<li><a class="reference internal" href="#comparing-with-pgr-betweennesscentrality-on-the-same-edges">Comparing with <span class="xref std std-doc">pgr_betweennessCentrality</span> on the same edges</a><ul>
-<li><a class="reference internal" href="#core-numbers-on-edges-1-2-3-4">1) Core numbers on edges <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span></a></li>
+<li><a class="reference internal" href="#sample-network-overview">Översikt över exempelnätverk</a></li>
+<li><a class="reference internal" href="#comparing-with-pgr-betweennesscentrality-on-the-same-edges">Jämförelse med <span class="xref std std-doc">pgr_betweennessCentrality</span> för samma kanter</a><ul>
+<li><a class="reference internal" href="#core-numbers-on-edges-1-2-3-4">1) Kärntal för kanterna <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#subgraph-with-core-2-vertices">Subgraph with core-<span class="math notranslate nohighlight">\(2\)</span> vertices</a><ul>
-<li><a class="reference internal" href="#core-numbers-on-edges-id-10">2) Core numbers on edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span></a></li>
+<li><a class="reference internal" href="#subgraph-with-core-2-vertices">Delgraf med hörnpunkter med kärntal <span class="math notranslate nohighlight">\(2\)</span></a><ul>
+<li><a class="reference internal" href="#core-numbers-on-edges-id-10">2) Kärntal för kanter med <span class="math notranslate nohighlight">\(id &lt; 10\)</span></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#filtering-results-in-sql">Filtering results in SQL</a><ul>
-<li><a class="reference internal" href="#vertices-with-core-geq-2-on-edges-id-10">3) Vertices with core <span class="math notranslate nohighlight">\(\geq 2\)</span> on edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span></a></li>
+<li><a class="reference internal" href="#filtering-results-in-sql">Filtrera resultat i SQL</a><ul>
+<li><a class="reference internal" href="#vertices-with-core-geq-2-on-edges-id-10">3) Hörnpunkter med kärntal <span class="math notranslate nohighlight">\(\geq 2\)</span> för kanter med <span class="math notranslate nohighlight">\(id &lt; 10\)</span></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#full-sample-graph">Full sample graph</a><ul>
-<li><a class="reference internal" href="#core-numbers-on-all-edges">4) Core numbers on all edges</a></li>
+<li><a class="reference internal" href="#full-sample-graph">Fullständig exempelgraf</a><ul>
+<li><a class="reference internal" href="#core-numbers-on-all-edges">4) Kärntal för alla kanter</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#small-graphs">Small graphs</a><ul>
-<li><a class="reference internal" href="#single-edge-two-terminal-nodes">5) Single edge (two terminal nodes)</a></li>
-<li><a class="reference internal" href="#triangle-all-vertices-core-2">6) Triangle (all vertices core <span class="math notranslate nohighlight">\(2\)</span>)</a></li>
-<li><a class="reference internal" href="#square-cycle-from-sampledata-all-vertices-core-2">7) Square cycle from <span class="xref std std-doc">sampledata</span> (all vertices core <span class="math notranslate nohighlight">\(2\)</span>)</a></li>
-<li><a class="reference internal" href="#star-graph-hub-and-spokes-all-core-1">8) Star graph (hub and spokes, all core <span class="math notranslate nohighlight">\(1\)</span>)</a></li>
+<li><a class="reference internal" href="#small-graphs">Små grafer</a><ul>
+<li><a class="reference internal" href="#single-edge-two-terminal-nodes">5) Enstaka kant (två slutnoder)</a></li>
+<li><a class="reference internal" href="#triangle-all-vertices-core-2">6) Triangel (alla hörnpunkter har kärntal <span class="math notranslate nohighlight">\(2\)</span>)</a></li>
+<li><a class="reference internal" href="#square-cycle-from-sampledata-all-vertices-core-2">7) Fyrkantig cykel från <span class="xref std std-doc">sampledata</span> (alla hörnpunkter har kärntal <span class="math notranslate nohighlight">\(2\)</span>)</a></li>
+<li><a class="reference internal" href="#star-graph-hub-and-spokes-all-core-1">8) Stjärngraf (nav och ekrar, alla har kärntal <span class="math notranslate nohighlight">\(1\)</span>)</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#empty-edge-set">Empty edge set</a><ul>
-<li><a class="reference internal" href="#no-edges-in-the-sql-query">9) No edges in the SQL query</a></li>
+<li><a class="reference internal" href="#empty-edge-set">Tom kantmängd</a><ul>
+<li><a class="reference internal" href="#no-edges-in-the-sql-query">9) Inga kanter i SQL-frågan</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#core-numbers-and-planarity">Core numbers and planarity</a><ul>
-<li><a class="reference internal" href="#planarity-of-the-subgraph-with-edges-id-10">10) Planarity of the subgraph with edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span></a></li>
-<li><a class="reference internal" href="#complete-graph-k-4-all-vertices-core-3">11) Complete graph <span class="math notranslate nohighlight">\(K_4\)</span> (all vertices core <span class="math notranslate nohighlight">\(3\)</span>)</a></li>
+<li><a class="reference internal" href="#core-numbers-and-planarity">Kärntal och planaritet</a><ul>
+<li><a class="reference internal" href="#planarity-of-the-subgraph-with-edges-id-10">10) Planaritet för delgrafen med kanter där <span class="math notranslate nohighlight">\(id &lt; 10\)</span></a></li>
+<li><a class="reference internal" href="#complete-graph-k-4-all-vertices-core-3">11) Komplett graf <span class="math notranslate nohighlight">\(K_4\)</span> (alla hörnpunkter har kärntal <span class="math notranslate nohighlight">\(3\)</span>)</a></li>
 </ul>
 </li>
 </ul>
@@ -194,16 +194,15 @@
 <div class="line"><br /></div>
 </div>
 <section id="pgr-corenumbers-experimental">
-<h1><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> - Experimental<a class="headerlink" href="#pgr-corenumbers-experimental" title="Länk till denna rubrik">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> - Computes the core number of each vertex in an undirected
-graph using k-core decomposition.</p>
+<h1><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> – Experimentell<a class="headerlink" href="#pgr-corenumbers-experimental" title="Länk till denna rubrik">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> – Beräknar kärntalet för varje hörnpunkt i en oriktad graf med k-kärnuppdelning.</p>
 <div class="admonition-experimental admonition">
 <p class="admonition-title">Experiment</p>
 <div class="admonition warning">
 <p class="admonition-title">Varning</p>
-<p>Possible server crash</p>
+<p>Möjlig serverkrasch</p>
 <ul class="simple">
-<li><p>These functions might create a server crash</p></li>
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -233,58 +232,44 @@ graph using k-core decomposition.</p>
 </ul>
 <section id="description">
 <h2>Beskrivning<a class="headerlink" href="#description" title="Länk till denna rubrik">¶</a></h2>
-<p>The <strong>core number</strong> of a vertex is the largest value <span class="math notranslate nohighlight">\(k\)</span> such that the
-vertex <strong>belongs to the</strong> <span class="math notranslate nohighlight">\(k\)</span>-core of the graph.</p>
-<p>The <span class="math notranslate nohighlight">\(k\)</span>-core of a graph is the maximal subgraph in which every vertex has
-degree at least <span class="math notranslate nohighlight">\(k\)</span> within that subgraph. K-core decomposition iteratively
-removes vertices of degree less than <span class="math notranslate nohighlight">\(k\)</span> until no such vertices remain,
-increasing <span class="math notranslate nohighlight">\(k\)</span> at each stage. The process assigns one core number to every
-vertex.</p>
-<p>The core number says how deeply a vertex sits inside the graph:</p>
+<p><strong>Kärntalet</strong> för en hörnpunkt är det största värdet <span class="math notranslate nohighlight">\(k\)</span> så att hörnpunkten <strong>tillhör</strong> grafens <span class="math notranslate nohighlight">\(k\)</span>-kärna.</p>
+<p>En grafs <span class="math notranslate nohighlight">\(k\)</span>-kärna är den maximala delgraf där varje hörnpunkt har grad minst <span class="math notranslate nohighlight">\(k\)</span> inom delgrafen. K-kärndecomposition tar iterativt bort hörnpunkter med grad mindre än <span class="math notranslate nohighlight">\(k\)</span> tills inga sådana återstår och ökar <span class="math notranslate nohighlight">\(k\)</span> i varje steg. Processen tilldelar varje hörnpunkt ett kärntal.</p>
+<p>Kärntalet anger hur djupt inne i grafen en hörnpunkt ligger:</p>
 <ul class="simple">
-<li><p>Core <span class="math notranslate nohighlight">\(1\)</span> vertices are peeled in the first step. They are terminal
-nodes of the peeled graph, adjacent to at most one other vertex in the induced
-subgraph.</p></li>
-<li><p>Core <span class="math notranslate nohighlight">\(2\)</span> vertices survive that step. They lie on cycles, or on the
-chains joining them.</p></li>
-<li><p>Core <span class="math notranslate nohighlight">\(3\)</span> and above mark dense regions where every vertex keeps three or
-more neighbors however much of the graph is peeled away.</p></li>
+<li><p>Hörnpunkter med kärntal <span class="math notranslate nohighlight">\(1\)</span> skalas bort i det första steget. De är slutnoder i den avskalade grafen och gränsar till högst en annan hörnpunkt i den inducerade delgrafen.</p></li>
+<li><p>Hörnpunkter med kärntal <span class="math notranslate nohighlight">\(2\)</span> överlever det steget. De ligger på cykler eller på kedjorna som binder samman dem.</p></li>
+<li><p>Kärntal <span class="math notranslate nohighlight">\(3\)</span> och högre markerar täta områden där varje hörnpunkt behåller tre eller fler grannar, oavsett hur mycket av grafen som skalas bort.</p></li>
 </ul>
-<p>Parallel edges between the same pair of vertices are collapsed into a single
-edge before the peeling starts, so edge multiplicity does not inflate core
-numbers.</p>
+<p>Parallella kanter mellan samma par av hörnpunkter slås ihop till en enda kant innan avskalningen börjar, så antalet parallella kanter påverkar inte kärntalen.</p>
 <ul class="simple">
-<li><p>Three parallel edges between two vertices give both vertices core <span class="math notranslate nohighlight">\(1\)</span>,
-the same as a single edge.</p></li>
+<li><p>Tre parallella kanter mellan två hörnpunkter ger båda hörnpunkterna kärntalet <span class="math notranslate nohighlight">\(1\)</span>, precis som en enda kant.</p></li>
 </ul>
-<p>Self loop: a vertex is not a neighbor of its own vertex, so it is dropped before
-peeling and does not contribute to that vertex’s degree.</p>
+<p>Självslinga: en hörnpunkt är inte granne med sig själv, så slingan tas bort före avskalningen och bidrar inte till hörnpunktens grad.</p>
 <ul class="simple">
-<li><p>A vertex whose only edge is a self loop has no real neighbors left, So the
-core number is 0.</p></li>
+<li><p>En hörnpunkt vars enda kant är en självslinga har inga verkliga grannar kvar, så kärntalet är 0.</p></li>
 </ul>
 <p class="rubric">Egenskaper</p>
 <ul class="simple">
 <li><p>Fungerar för oledade grafer.</p></li>
-<li><p>Loops and parallel edges are removed.</p>
+<li><p>Slingor och parallella kanter tas bort.</p>
 <ul>
-<li><p>All vertices are kept</p></li>
+<li><p>Alla hörnpunkter behålls</p></li>
 </ul>
 </li>
-<li><p>Costs are ignored</p></li>
-<li><p>Each vertex receives exactly one core number</p></li>
-<li><p>Results:</p>
+<li><p>Kostnader ignoreras</p></li>
+<li><p>Varje hörnpunkt får exakt ett kärntal</p></li>
+<li><p>Resultat:</p>
 <ul>
-<li><p>Number of returned rows: <span class="math notranslate nohighlight">\(|V|\)</span>.</p></li>
-<li><p>Ordered by <code class="docutils literal notranslate"><span class="pre">node</span></code> ascending.</p></li>
-<li><p>No rows returned when no edges found. Emits a <code class="docutils literal notranslate"><span class="pre">NOTICE</span></code></p></li>
+<li><p>Antal returnerade rader: <span class="math notranslate nohighlight">\(|V|\)</span>.</p></li>
+<li><p>Sorterat stigande efter <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p></li>
+<li><p>Inga rader returneras när inga kanter hittas. Avger ett <code class="docutils literal notranslate"><span class="pre">NOTICE</span></code></p></li>
 </ul>
 </li>
-<li><p>Running time: <span class="math notranslate nohighlight">\(O(|E| + |E| + |V| log |V|)\)</span></p>
+<li><p>Körtid: <span class="math notranslate nohighlight">\(O(|E| + |E| + |V| log |V|)\)</span></p>
 <ul>
-<li><p>Loop and parallel removal: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
-<li><p>Peeling algorithm: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
-<li><p>Sorting:  <span class="math notranslate nohighlight">\(|V| log |V|\)</span></p></li>
+<li><p>Borttagning av slingor och parallella kanter: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
+<li><p>Avskalningsalgoritm: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
+<li><p>Sortering: <span class="math notranslate nohighlight">\(|V| log |V|\)</span></p></li>
 </ul>
 </li>
 </ul>
@@ -299,12 +284,12 @@ core number is 0.</p></li>
 <div class="line">pgr_coreNumbers(<a class="reference internal" href="#edges-sql">Edges SQL</a>)</div>
 </div>
 <div class="line-block">
-<div class="line">Returns set of <code class="docutils literal notranslate"><span class="pre">(seq,</span> <span class="pre">node,</span> <span class="pre">core)</span></code></div>
+<div class="line">Returnerar mängden <code class="docutils literal notranslate"><span class="pre">(seq,</span> <span class="pre">node,</span> <span class="pre">core)</span></code></div>
 </div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Exempel<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Core numbers on a subgraph of <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p>
+<dd class="field-odd"><p>Kärntal för en delgraf av <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p>
 </dd>
 </dl>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_coreNumbers</span><span class="p">(</span>
@@ -326,19 +311,13 @@ core number is 0.</p></li>
 </pre></div>
 </div>
 <p class="rubric">Förklaring</p>
-<p>Vertices are colored by core number in the diagrams below:
-<code class="docutils literal notranslate"><span class="pre">deepskyblue</span></code> for core <span class="math notranslate nohighlight">\(1\)</span> and <code class="docutils literal notranslate"><span class="pre">green</span></code> for core <span class="math notranslate nohighlight">\(2\)</span>.</p>
+<p>Hörnpunkterna färgsätts efter kärntal i diagrammen nedan: <code class="docutils literal notranslate"><span class="pre">deepskyblue</span></code> för kärntal <span class="math notranslate nohighlight">\(1\)</span> och <code class="docutils literal notranslate"><span class="pre">green</span></code> för kärntal <span class="math notranslate nohighlight">\(2\)</span>.</p>
 <ul class="simple">
-<li><p>All returned vertices have core number <span class="math notranslate nohighlight">\(1\)</span>; they belong to the 1-core but
-not to any higher core.</p></li>
-<li><p>Vertices <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(15\)</span> are terminal nodes in this subgraph (degree
-<span class="math notranslate nohighlight">\(1\)</span>).</p></li>
-<li><p>Vertices <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, and <span class="math notranslate nohighlight">\(10\)</span> have higher degree here, but
-peeling degree-<span class="math notranslate nohighlight">\(1\)</span> vertices first removes the entire subgraph before a
-2-core can form.</p></li>
+<li><p>Alla returnerade hörnpunkter har kärntal <span class="math notranslate nohighlight">\(1\)</span>; de tillhör 1-kärnan men ingen högre kärna.</p></li>
+<li><p>Hörnpunkterna <span class="math notranslate nohighlight">\(5\)</span> och <span class="math notranslate nohighlight">\(15\)</span> är slutnoder i denna delgraf (grad <span class="math notranslate nohighlight">\(1\)</span>).</p></li>
+<li><p>Hörnpunkterna <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span> och <span class="math notranslate nohighlight">\(10\)</span> har högre grad här, men när hörnpunkter med grad <span class="math notranslate nohighlight">\(1\)</span> skalas bort först försvinner hela delgrafen innan en 2-kärna kan bildas.</p></li>
 </ul>
-<p>The following diagram shows edges <span class="math notranslate nohighlight">\(\{1, \ldots, 7\}\)</span> from
-<a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a>; every vertex label shows <code class="docutils literal notranslate"><span class="pre">node</span> <span class="pre">(core)</span></code>.</p>
+<p>Följande diagram visar kanterna <span class="math notranslate nohighlight">\(\{1, \ldots, 7\}\)</span> från <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a>; varje hörnpunkts etikett visar <code class="docutils literal notranslate"><span class="pre">node</span> <span class="pre">(core)</span></code>.</p>
 <div class="graphviz"><img src="_images/graphviz-5568440d896992799f51000b24c8ef55f412ed69.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;fixedsize=true;fontsize=8];
     1,3,5,6,7,10,11,15 [color=deepskyblue];
@@ -358,10 +337,7 @@ peeling degree-<span class="math notranslate nohighlight">\(1\)</span> vertices 
     1 -- 3 [label=&quot;6&quot;];
     3 -- 7 [label=&quot;7&quot;];
 }" class="graphviz" /></div>
-<p>The next subgraph uses edges <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span>, the same set as the main
-example of <a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a>. Every vertex is still core
-<span class="math notranslate nohighlight">\(1\)</span> because the structure is a tree-like path with terminal nodes at
-<span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(15\)</span>.</p>
+<p>Nästa delgraf använder kanterna <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span>, samma mängd som huvudsakliga exemplet för <a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a>. Varje hörnpunkt har fortfarande kärntal <span class="math notranslate nohighlight">\(1\)</span>, eftersom strukturen är en trädliknande väg med slutnoderna <span class="math notranslate nohighlight">\(5\)</span> och <span class="math notranslate nohighlight">\(15\)</span>.</p>
 <div class="graphviz"><img src="_images/graphviz-66ca7d76aeca9fe56e3ad34387ee0b9c14b47295.png" alt="graph G {
     5,7,15,6,10 [shape=circle;style=filled;width=.5;fixedsize=true;fontsize=8];
     5,7,15,6,10 [color=deepskyblue];
@@ -375,11 +351,8 @@ example of <a class="reference internal" href="pgr_betweennessCentrality.html"><
     10 -- 15 [label=&quot;3&quot;];
     6 -- 7 [label=&quot;4&quot;];
 }" class="graphviz" /></div>
-<p class="rubric">K-core peeling (illustration)</p>
-<p>On edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span>, vertices <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(15\)</span> are removed first
-because they have degree <span class="math notranslate nohighlight">\(1\)</span>. After further peeling, vertices
-<span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(10\)</span>, and <span class="math notranslate nohighlight">\(11\)</span> remain as the 2-core (shown in
-green below).</p>
+<p class="rubric">Avskalning av k-kärna (illustration)</p>
+<p>För kanter med <span class="math notranslate nohighlight">\(id &lt; 10\)</span> tas hörnpunkterna <span class="math notranslate nohighlight">\(5\)</span> och <span class="math notranslate nohighlight">\(15\)</span> bort först eftersom de har grad <span class="math notranslate nohighlight">\(1\)</span>. Efter ytterligare avskalning återstår hörnpunkterna <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(10\)</span> och <span class="math notranslate nohighlight">\(11\)</span> som 2-kärnan (visas i grönt nedan).</p>
 <div class="graphviz"><img src="_images/graphviz-60a535036fe635284972a6bd572271706f876adf.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;fixedsize=true;fontsize=8];
     1,3,5,15,16 [color=deepskyblue];
@@ -494,7 +467,7 @@ green below).</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Sequential value starting from 1.</p></td>
+<td><p>Löpnummer som börjar på 1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
@@ -502,8 +475,7 @@ green below).</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">core</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Core number of the vertex: the largest <span class="math notranslate nohighlight">\(k\)</span> for which the vertex
-belongs to the <span class="math notranslate nohighlight">\(k\)</span>-core.</p></td>
+<td><p>Hörnpunktens kärntal: det största <span class="math notranslate nohighlight">\(k\)</span> för vilket hörnpunkten tillhör <span class="math notranslate nohighlight">\(k\)</span>-kärnan.</p></td>
 </tr>
 </tbody>
 </table>
@@ -512,23 +484,20 @@ belongs to the <span class="math notranslate nohighlight">\(k\)</span>-core.</p>
 <h2>Ytterligare exempel<a class="headerlink" href="#additional-examples" title="Länk till denna rubrik">¶</a></h2>
 <p>Exemplen i detta avsnitt är baserade på <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a>-nätverket.</p>
 <section id="sample-network-overview">
-<h3>Sample network overview<a class="headerlink" href="#sample-network-overview" title="Länk till denna rubrik">¶</a></h3>
+<h3>Översikt över exempelnätverk<a class="headerlink" href="#sample-network-overview" title="Länk till denna rubrik">¶</a></h3>
 <figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="_images/Fig1-originalData.png"><img alt="_images/Fig1-originalData.png" height="433" src="_images/Fig1-originalData.png" width="476" />
 </a>
 <figcaption>
-<p><span class="caption-text">Directed sample network. <code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> treats every edge as undirected,
-so <code class="docutils literal notranslate"><span class="pre">cost</span></code> and <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> are not used in the calculation.</span><a class="headerlink" href="#id1" title="Länk till denna bild">¶</a></p>
+<p><span class="caption-text">Riktat exempelnätverk. <code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> behandlar varje kant som oriktad, så <code class="docutils literal notranslate"><span class="pre">cost</span></code> och <code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code> används inte i beräkningen.</span><a class="headerlink" href="#id1" title="Länk till denna bild">¶</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="comparing-with-pgr-betweennesscentrality-on-the-same-edges">
-<h3>Comparing with <a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a> on the same edges<a class="headerlink" href="#comparing-with-pgr-betweennesscentrality-on-the-same-edges" title="Länk till denna rubrik">¶</a></h3>
-<p>Both functions use the same <code class="docutils literal notranslate"><span class="pre">Edges</span> <span class="pre">SQL</span></code> format. The betweenness example on
-edges <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span> measures shortest-path influence; core numbers
-measure peeling resilience.</p>
+<h3>Jämförelse med <a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a> för samma kanter<a class="headerlink" href="#comparing-with-pgr-betweennesscentrality-on-the-same-edges" title="Länk till denna rubrik">¶</a></h3>
+<p>Båda funktionerna använder samma format för <code class="docutils literal notranslate"><span class="pre">Edges</span> <span class="pre">SQL</span></code>. Exemplet för betweenness på kanterna <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span> mäter påverkan på kortaste vägar, medan kärntal mäter motståndskraft mot avskalning.</p>
 <section id="core-numbers-on-edges-1-2-3-4">
-<h4>1) Core numbers on edges <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span><a class="headerlink" href="#core-numbers-on-edges-1-2-3-4" title="Länk till denna rubrik">¶</a></h4>
+<h4>1) Kärntal för kanterna <span class="math notranslate nohighlight">\(\{1, 2, 3, 4\}\)</span><a class="headerlink" href="#core-numbers-on-edges-1-2-3-4" title="Länk till denna rubrik">¶</a></h4>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_coreNumbers</span><span class="p">(</span>
 <span class="s1">'SELECT id, source, target, cost, reverse_cost</span>
 <span class="n">FROM</span> <span class="n">edges</span> <span class="n">WHERE</span> <span class="nb">id</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="s1">'</span>
@@ -546,29 +515,24 @@ measure peeling resilience.</p>
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>Vertices <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(15\)</span> are terminal (core <span class="math notranslate nohighlight">\(1\)</span>).</p></li>
-<li><p>Vertex <span class="math notranslate nohighlight">\(6\)</span> has degree <span class="math notranslate nohighlight">\(3\)</span> in this subgraph but still has core
-<span class="math notranslate nohighlight">\(1\)</span>, because removing <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(15\)</span> first leaves no subgraph
-where every vertex has degree at least <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
-<li><p>Compare with <a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a> on the same edges: vertex
-<span class="math notranslate nohighlight">\(6\)</span> has the highest betweenness, but core number does not rank vertices
-by path importance.</p></li>
+<li><p>Hörnpunkterna <span class="math notranslate nohighlight">\(5\)</span> och <span class="math notranslate nohighlight">\(15\)</span> är slutnoder (kärntal <span class="math notranslate nohighlight">\(1\)</span>).</p></li>
+<li><p>Hörnpunkt <span class="math notranslate nohighlight">\(6\)</span> har grad <span class="math notranslate nohighlight">\(3\)</span> i denna delgraf men har ändå kärntal <span class="math notranslate nohighlight">\(1\)</span>, eftersom när <span class="math notranslate nohighlight">\(5\)</span> och <span class="math notranslate nohighlight">\(15\)</span> först tas bort återstår ingen delgraf där varje hörnpunkt har grad minst <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
+<li><p>Jämför med <a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a> för samma kanter: hörnpunkt <span class="math notranslate nohighlight">\(6\)</span> har högst betweenness, men kärntalet rangordnar inte hörnpunkter efter vägars betydelse.</p></li>
 </ul>
 </section>
 </section>
 <section id="subgraph-with-core-2-vertices">
-<h3>Subgraph with core-<span class="math notranslate nohighlight">\(2\)</span> vertices<a class="headerlink" href="#subgraph-with-core-2-vertices" title="Länk till denna rubrik">¶</a></h3>
-<p>Adding edges <span class="math notranslate nohighlight">\(5\)</span> through <span class="math notranslate nohighlight">\(9\)</span> connects the inner vertices into a
-2-core. The undirected layout below shows the same network.</p>
+<h3>Delgraf med hörnpunkter med kärntal <span class="math notranslate nohighlight">\(2\)</span><a class="headerlink" href="#subgraph-with-core-2-vertices" title="Länk till denna rubrik">¶</a></h3>
+<p>När kanterna <span class="math notranslate nohighlight">\(5\)</span> till <span class="math notranslate nohighlight">\(9\)</span> läggs till kopplas de inre hörnpunkterna samman till en 2-kärna. Den oriktade layouten nedan visar samma nätverk.</p>
 <figure class="align-default" id="id2">
 <a class="reference internal image-reference" href="_images/Fig6-undirected.png"><img alt="_images/Fig6-undirected.png" height="435" src="_images/Fig6-undirected.png" width="482" />
 </a>
 <figcaption>
-<p><span class="caption-text">Undirected view of the sample network</span><a class="headerlink" href="#id2" title="Länk till denna bild">¶</a></p>
+<p><span class="caption-text">Oriktad vy av exempelnätverket</span><a class="headerlink" href="#id2" title="Länk till denna bild">¶</a></p>
 </figcaption>
 </figure>
 <section id="core-numbers-on-edges-id-10">
-<h4>2) Core numbers on edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span><a class="headerlink" href="#core-numbers-on-edges-id-10" title="Länk till denna rubrik">¶</a></h4>
+<h4>2) Kärntal för kanter med <span class="math notranslate nohighlight">\(id &lt; 10\)</span><a class="headerlink" href="#core-numbers-on-edges-id-10" title="Länk till denna rubrik">¶</a></h4>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_coreNumbers</span><span class="p">(</span>
 <span class="s1">'SELECT id, source, target, cost, reverse_cost</span>
 <span class="n">FROM</span> <span class="n">edges</span> <span class="n">WHERE</span> <span class="nb">id</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="s1">'</span>
@@ -590,21 +554,17 @@ by path importance.</p></li>
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>Vertices <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(10\)</span>, and <span class="math notranslate nohighlight">\(11\)</span> have core <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
-<li><p>Vertices <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(3\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, <span class="math notranslate nohighlight">\(15\)</span>, and <span class="math notranslate nohighlight">\(16\)</span> are
-attached by tree-like branches and remain core <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
-<li><p>Edge <span class="math notranslate nohighlight">\(8\)</span> (between <span class="math notranslate nohighlight">\(7\)</span> and <span class="math notranslate nohighlight">\(11\)</span>) closes a cycle with edges
-<span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(2\)</span>, and <span class="math notranslate nohighlight">\(5\)</span>, which is why the inner four vertices
-survive peeling.</p></li>
+<li><p>Hörnpunkterna <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(10\)</span> och <span class="math notranslate nohighlight">\(11\)</span> har kärntal <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
+<li><p>Hörnpunkterna <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(3\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, <span class="math notranslate nohighlight">\(15\)</span> och <span class="math notranslate nohighlight">\(16\)</span> är anslutna via trädliknande grenar och har fortsatt kärntal <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
+<li><p>Kant <span class="math notranslate nohighlight">\(8\)</span> (mellan <span class="math notranslate nohighlight">\(7\)</span> och <span class="math notranslate nohighlight">\(11\)</span>) sluter en cykel tillsammans med kanterna <span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(2\)</span> och <span class="math notranslate nohighlight">\(5\)</span>, vilket gör att de fyra inre hörnpunkterna överlever avskalningen.</p></li>
 </ul>
 </section>
 </section>
 <section id="filtering-results-in-sql">
-<h3>Filtering results in SQL<a class="headerlink" href="#filtering-results-in-sql" title="Länk till denna rubrik">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> always returns every vertex. To keep only the dense core,
-wrap the call in a standard SQL query.</p>
+<h3>Filtrera resultat i SQL<a class="headerlink" href="#filtering-results-in-sql" title="Länk till denna rubrik">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_coreNumbers</span></code> returnerar alltid varje hörnpunkt. För att endast behålla den täta kärnan omsluter du anropet med en vanlig SQL-fråga.</p>
 <section id="vertices-with-core-geq-2-on-edges-id-10">
-<h4>3) Vertices with core <span class="math notranslate nohighlight">\(\geq 2\)</span> on edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span><a class="headerlink" href="#vertices-with-core-geq-2-on-edges-id-10" title="Länk till denna rubrik">¶</a></h4>
+<h4>3) Hörnpunkter med kärntal <span class="math notranslate nohighlight">\(\geq 2\)</span> för kanter med <span class="math notranslate nohighlight">\(id &lt; 10\)</span><a class="headerlink" href="#vertices-with-core-geq-2-on-edges-id-10" title="Länk till denna rubrik">¶</a></h4>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">node</span><span class="p">,</span> <span class="n">core</span>
 <span class="n">FROM</span> <span class="n">pgr_coreNumbers</span><span class="p">(</span>
 <span class="s1">'SELECT id, source, target, cost, reverse_cost</span>
@@ -623,15 +583,15 @@ wrap the call in a standard SQL query.</p>
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">WHERE</span> <span class="pre">core</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code> clause keeps only the 2-core vertices.</p></li>
-<li><p>Use it to export only the hub vertices for further analysis.</p></li>
+<li><p>Satsen <code class="docutils literal notranslate"><span class="pre">WHERE</span> <span class="pre">core</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code> behåller endast hörnpunkterna i 2-kärnan.</p></li>
+<li><p>Använd den för att endast exportera navhörnpunkterna för fortsatt analys.</p></li>
 </ul>
 </section>
 </section>
 <section id="full-sample-graph">
-<h3>Full sample graph<a class="headerlink" href="#full-sample-graph" title="Länk till denna rubrik">¶</a></h3>
+<h3>Fullständig exempelgraf<a class="headerlink" href="#full-sample-graph" title="Länk till denna rubrik">¶</a></h3>
 <section id="core-numbers-on-all-edges">
-<h4>4) Core numbers on all edges<a class="headerlink" href="#core-numbers-on-all-edges" title="Länk till denna rubrik">¶</a></h4>
+<h4>4) Kärntal för alla kanter<a class="headerlink" href="#core-numbers-on-all-edges" title="Länk till denna rubrik">¶</a></h4>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_coreNumbers</span><span class="p">(</span>
 <span class="s1">'SELECT id, source, target, cost, reverse_cost</span>
 <span class="n">FROM</span> <span class="n">edges</span><span class="s1">'</span>
@@ -661,21 +621,17 @@ wrap the call in a standard SQL query.</p>
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>The full network has <span class="math notranslate nohighlight">\(17\)</span> vertices and maximum core number <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
-<li><p>Terminal branches (vertices <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(3\)</span>, <span class="math notranslate nohighlight">\(4\)</span>,
-<span class="math notranslate nohighlight">\(5\)</span>, <span class="math notranslate nohighlight">\(9\)</span>, <span class="math notranslate nohighlight">\(13\)</span>, <span class="math notranslate nohighlight">\(14\)</span>) remain core <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
-<li><p>The 2-core is vertices <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(8\)</span>, <span class="math notranslate nohighlight">\(10\)</span>,
-<span class="math notranslate nohighlight">\(11\)</span>, <span class="math notranslate nohighlight">\(12\)</span>, <span class="math notranslate nohighlight">\(15\)</span>, <span class="math notranslate nohighlight">\(16\)</span> and <span class="math notranslate nohighlight">\(17\)</span>: the central
-block of the city network. Vertex <span class="math notranslate nohighlight">\(9\)</span> hangs off <span class="math notranslate nohighlight">\(8\)</span> by edge
-<span class="math notranslate nohighlight">\(14\)</span> alone, so it is peeled first and stays core <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
+<li><p>Det fullständiga nätverket har <span class="math notranslate nohighlight">\(17\)</span> hörnpunkter och maximalt kärntal <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
+<li><p>Ändgrenar (hörnpunkterna <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(3\)</span>, <span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, <span class="math notranslate nohighlight">\(9\)</span>, <span class="math notranslate nohighlight">\(13\)</span>, <span class="math notranslate nohighlight">\(14\)</span>) har fortsatt kärntal <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
+<li><p>2-kärnan består av hörnpunkterna <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(8\)</span>, <span class="math notranslate nohighlight">\(10\)</span>, <span class="math notranslate nohighlight">\(11\)</span>, <span class="math notranslate nohighlight">\(12\)</span>, <span class="math notranslate nohighlight">\(15\)</span>, <span class="math notranslate nohighlight">\(16\)</span> och <span class="math notranslate nohighlight">\(17\)</span>: stadens centrala nätblock. Hörnpunkt <span class="math notranslate nohighlight">\(9\)</span> är endast ansluten till <span class="math notranslate nohighlight">\(8\)</span> genom kant <span class="math notranslate nohighlight">\(14\)</span>, så den skalas bort först och har fortsatt kärntal <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
 </ul>
 </section>
 </section>
 <section id="small-graphs">
-<h3>Small graphs<a class="headerlink" href="#small-graphs" title="Länk till denna rubrik">¶</a></h3>
+<h3>Små grafer<a class="headerlink" href="#small-graphs" title="Länk till denna rubrik">¶</a></h3>
 <section id="single-edge-two-terminal-nodes">
-<h4>5) Single edge (two terminal nodes)<a class="headerlink" href="#single-edge-two-terminal-nodes" title="Länk till denna rubrik">¶</a></h4>
-<p>Both endpoints have core number <span class="math notranslate nohighlight">\(1\)</span>.</p>
+<h4>5) Enstaka kant (två slutnoder)<a class="headerlink" href="#single-edge-two-terminal-nodes" title="Länk till denna rubrik">¶</a></h4>
+<p>Båda ändpunkterna har kärntal <span class="math notranslate nohighlight">\(1\)</span>.</p>
 <div class="graphviz"><img src="_images/graphviz-c08df860a963f80ba86de703afedf7744df9c3f1.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;color=deepskyblue;fixedsize=true;fontsize=8];
     5 [label=&quot;5 (1)&quot;];
@@ -696,15 +652,13 @@ block of the city network. Vertex <span class="math notranslate nohighlight">\(9
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>Edge <span class="math notranslate nohighlight">\(1\)</span> from <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> connects vertices <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(6\)</span>.</p></li>
-<li><p>Each endpoint has degree <span class="math notranslate nohighlight">\(1\)</span>, so both are peeled immediately at
-<span class="math notranslate nohighlight">\(k = 1\)</span>.</p></li>
+<li><p>Kant <span class="math notranslate nohighlight">\(1\)</span> från <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> förbinder hörnpunkterna <span class="math notranslate nohighlight">\(5\)</span> och <span class="math notranslate nohighlight">\(6\)</span>.</p></li>
+<li><p>Varje ändpunkt har grad <span class="math notranslate nohighlight">\(1\)</span>, så båda skalas bort omedelbart vid <span class="math notranslate nohighlight">\(k = 1\)</span>.</p></li>
 </ul>
 </section>
 <section id="triangle-all-vertices-core-2">
-<h4>6) Triangle (all vertices core <span class="math notranslate nohighlight">\(2\)</span>)<a class="headerlink" href="#triangle-all-vertices-core-2" title="Länk till denna rubrik">¶</a></h4>
-<p>In a triangle every vertex has degree <span class="math notranslate nohighlight">\(2\)</span>, so all three belong to the
-2-core.</p>
+<h4>6) Triangel (alla hörnpunkter har kärntal <span class="math notranslate nohighlight">\(2\)</span>)<a class="headerlink" href="#triangle-all-vertices-core-2" title="Länk till denna rubrik">¶</a></h4>
+<p>I en triangel har varje hörnpunkt grad <span class="math notranslate nohighlight">\(2\)</span>, så alla tre tillhör 2-kärnan.</p>
 <div class="graphviz"><img src="_images/graphviz-1323435d596ae9bf8a8cc23327d8ab9ceefc8f2b.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;color=green;fixedsize=true;fontsize=8];
     1 [label=&quot;1 (2)&quot;];
@@ -732,15 +686,13 @@ $$SELECT * FROM (VALUES
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">VALUES</span></code> clause builds a minimal three-edge graph inline.</p></li>
-<li><p>No vertex can be peeled before <span class="math notranslate nohighlight">\(k = 2\)</span>, so every core number is
-<span class="math notranslate nohighlight">\(2\)</span>.</p></li>
+<li><p>Satsen <code class="docutils literal notranslate"><span class="pre">VALUES</span></code> bygger en minimal graf med tre kanter direkt i frågan.</p></li>
+<li><p>Ingen hörnpunkt kan skalas bort före <span class="math notranslate nohighlight">\(k = 2\)</span>, så varje kärntal är <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
 </ul>
 </section>
 <section id="square-cycle-from-sampledata-all-vertices-core-2">
-<h4>7) Square cycle from <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> (all vertices core <span class="math notranslate nohighlight">\(2\)</span>)<a class="headerlink" href="#square-cycle-from-sampledata-all-vertices-core-2" title="Länk till denna rubrik">¶</a></h4>
-<p>Edges <span class="math notranslate nohighlight">\(\{2, 4, 5, 8\}\)</span> form a 4-cycle on vertices
-<span class="math notranslate nohighlight">\(\{6, 7, 10, 11\}\)</span>.</p>
+<h4>7) Fyrkantig cykel från <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> (alla hörnpunkter har kärntal <span class="math notranslate nohighlight">\(2\)</span>)<a class="headerlink" href="#square-cycle-from-sampledata-all-vertices-core-2" title="Länk till denna rubrik">¶</a></h4>
+<p>Kanterna <span class="math notranslate nohighlight">\(\{2, 4, 5, 8\}\)</span> bildar en 4-cykel med hörnpunkterna <span class="math notranslate nohighlight">\(\{6, 7, 10, 11\}\)</span>.</p>
 <div class="graphviz"><img src="_images/graphviz-5ea4ceea1ca49150c3be2a4bef1b88812e669552.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;color=green;fixedsize=true;fontsize=8];
     6 [label=&quot;6 (2)&quot;];
@@ -768,15 +720,13 @@ $$SELECT * FROM (VALUES
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>This is the 2-core heart of example 2) before branches are attached.</p></li>
-<li><p>Every vertex has degree <span class="math notranslate nohighlight">\(2\)</span> in the cycle, so all core numbers are
-<span class="math notranslate nohighlight">\(2\)</span>.</p></li>
+<li><p>Detta är 2-kärnan i exempel 2) innan grenar ansluts.</p></li>
+<li><p>Varje hörnpunkt har grad <span class="math notranslate nohighlight">\(2\)</span> i cykeln, så alla kärntal är <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
 </ul>
 </section>
 <section id="star-graph-hub-and-spokes-all-core-1">
-<h4>8) Star graph (hub and spokes, all core <span class="math notranslate nohighlight">\(1\)</span>)<a class="headerlink" href="#star-graph-hub-and-spokes-all-core-1" title="Länk till denna rubrik">¶</a></h4>
-<p>A star has a central hub connected to leaf vertices. Every vertex is peeled at
-<span class="math notranslate nohighlight">\(k = 1\)</span>.</p>
+<h4>8) Stjärngraf (nav och ekrar, alla har kärntal <span class="math notranslate nohighlight">\(1\)</span>)<a class="headerlink" href="#star-graph-hub-and-spokes-all-core-1" title="Länk till denna rubrik">¶</a></h4>
+<p>En stjärna har ett centralt nav som är anslutet till lövhörnpunkter. Varje hörnpunkt skalas bort vid <span class="math notranslate nohighlight">\(k = 1\)</span>.</p>
 <div class="graphviz"><img src="_images/graphviz-b27d5982680b27751ca80e75c0931bded0693656.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;color=deepskyblue;fixedsize=true;fontsize=8];
     1 [label=&quot;1 (1)&quot;];
@@ -810,17 +760,15 @@ $$SELECT * FROM (VALUES
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>The hub has degree <span class="math notranslate nohighlight">\(4\)</span>, but removing the four leaves leaves an isolated
-vertex, so the hub never belongs to a 2-core.</p></li>
-<li><p>Star-like cul-de-sac layouts in road networks often produce core <span class="math notranslate nohighlight">\(1\)</span>
-vertices throughout.</p></li>
+<li><p>Navet har grad <span class="math notranslate nohighlight">\(4\)</span>, men när de fyra löven tas bort återstår en isolerad hörnpunkt, så navet tillhör aldrig en 2-kärna.</p></li>
+<li><p>Stjärnliknande återvändsgator i vägnät ger ofta enbart hörnpunkter med kärntal <span class="math notranslate nohighlight">\(1\)</span>.</p></li>
 </ul>
 </section>
 </section>
 <section id="empty-edge-set">
-<h3>Empty edge set<a class="headerlink" href="#empty-edge-set" title="Länk till denna rubrik">¶</a></h3>
+<h3>Tom kantmängd<a class="headerlink" href="#empty-edge-set" title="Länk till denna rubrik">¶</a></h3>
 <section id="no-edges-in-the-sql-query">
-<h4>9) No edges in the SQL query<a class="headerlink" href="#no-edges-in-the-sql-query" title="Länk till denna rubrik">¶</a></h4>
+<h4>9) Inga kanter i SQL-frågan<a class="headerlink" href="#no-edges-in-the-sql-query" title="Länk till denna rubrik">¶</a></h4>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_coreNumbers</span><span class="p">(</span>
 <span class="s1">'SELECT id, source, target, cost, reverse_cost</span>
 <span class="n">FROM</span> <span class="n">edges</span> <span class="n">WHERE</span> <span class="nb">id</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="s1">'</span>
@@ -836,21 +784,17 @@ vertices throughout.</p></li>
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>When the inner query returns no edges, a notice is emitted and the result is
-empty.</p></li>
-<li><p>No exception is raised.</p></li>
+<li><p>När den inre frågan inte returnerar några kanter avges ett meddelande och resultatet är tomt.</p></li>
+<li><p>Inget undantag utlöses.</p></li>
 </ul>
 </section>
 </section>
 <section id="core-numbers-and-planarity">
-<h3>Core numbers and planarity<a class="headerlink" href="#core-numbers-and-planarity" title="Länk till denna rubrik">¶</a></h3>
-<p>Vertices with higher core numbers often lie in densely connected regions. The
-workflow below computes core numbers, filters the 2-core, and checks whether the
-subgraph can be drawn without edge crossings using <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a>.</p>
+<h3>Kärntal och planaritet<a class="headerlink" href="#core-numbers-and-planarity" title="Länk till denna rubrik">¶</a></h3>
+<p>Hörnpunkter med högre kärntal ligger ofta i tät sammankopplade områden. Arbetsflödet nedan beräknar kärntal, filtrerar 2-kärnan och kontrollerar med <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a> om delgrafen kan ritas utan korsande kanter.</p>
 <section id="planarity-of-the-subgraph-with-edges-id-10">
-<h4>10) Planarity of the subgraph with edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span><a class="headerlink" href="#planarity-of-the-subgraph-with-edges-id-10" title="Länk till denna rubrik">¶</a></h4>
-<p>First compute core numbers (example 2)), then filter the 2-core (example 3)),
-then test planarity:</p>
+<h4>10) Planaritet för delgrafen med kanter där <span class="math notranslate nohighlight">\(id &lt; 10\)</span><a class="headerlink" href="#planarity-of-the-subgraph-with-edges-id-10" title="Länk till denna rubrik">¶</a></h4>
+<p>Beräkna först kärntal (exempel 2), filtrera sedan 2-kärnan (exempel 3) och testa därefter planariteten:</p>
 <div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="c1">-- Step 1: core numbers on edges id &lt; 10</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pgr_coreNumbers</span><span class="p">(</span>
 <span class="s1">'SELECT id, source, target, cost, reverse_cost</span>
@@ -874,20 +818,14 @@ then test planarity:</p>
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>The subgraph with edges <span class="math notranslate nohighlight">\(id &lt; 10\)</span> is planar (<code class="docutils literal notranslate"><span class="pre">pgr_isPlanar</span></code> returns
-<code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></li>
-<li><p>The four vertices with core <span class="math notranslate nohighlight">\(2\)</span> lie in the densest part of this subgraph.</p></li>
-<li><p>Planarity and core number measure different properties: a graph can be planar
-while still having a mix of core-<span class="math notranslate nohighlight">\(1\)</span> and core-<span class="math notranslate nohighlight">\(2\)</span> vertices.</p></li>
+<li><p>Delgrafen med kanter där <span class="math notranslate nohighlight">\(id &lt; 10\)</span> är plan (<code class="docutils literal notranslate"><span class="pre">pgr_isPlanar</span></code> returnerar <code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></li>
+<li><p>De fyra hörnpunkterna med kärntal <span class="math notranslate nohighlight">\(2\)</span> ligger i den tätaste delen av denna delgraf.</p></li>
+<li><p>Planaritet och kärntal mäter olika egenskaper: en graf kan vara plan även om den innehåller en blandning av hörnpunkter med kärntal <span class="math notranslate nohighlight">\(1\)</span> och <span class="math notranslate nohighlight">\(2\)</span>.</p></li>
 </ul>
 </section>
 <section id="complete-graph-k-4-all-vertices-core-3">
-<h4>11) Complete graph <span class="math notranslate nohighlight">\(K_4\)</span> (all vertices core <span class="math notranslate nohighlight">\(3\)</span>)<a class="headerlink" href="#complete-graph-k-4-all-vertices-core-3" title="Länk till denna rubrik">¶</a></h4>
-<p>The examples above reach at most core <span class="math notranslate nohighlight">\(2\)</span>, because the
-<a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> network has degeneracy <span class="math notranslate nohighlight">\(2\)</span>. Higher cores need a denser
-graph. In the complete graph <span class="math notranslate nohighlight">\(K_4\)</span> every vertex is adjacent to the other
-three, so no vertex can ever be peeled at <span class="math notranslate nohighlight">\(k \leq 3\)</span> and the whole graph
-is its own 3-core.</p>
+<h4>11) Komplett graf <span class="math notranslate nohighlight">\(K_4\)</span> (alla hörnpunkter har kärntal <span class="math notranslate nohighlight">\(3\)</span>)<a class="headerlink" href="#complete-graph-k-4-all-vertices-core-3" title="Länk till denna rubrik">¶</a></h4>
+<p>Exemplen ovan når som mest kärntal <span class="math notranslate nohighlight">\(2\)</span>, eftersom nätverket <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> har degenerationsgrad <span class="math notranslate nohighlight">\(2\)</span>. Högre kärntal kräver en tätare graf. I den kompletta grafen <span class="math notranslate nohighlight">\(K_4\)</span> är varje hörnpunkt granne med de tre andra, så ingen hörnpunkt kan skalas bort vid <span class="math notranslate nohighlight">\(k \leq 3\)</span> och hela grafen utgör sin egen 3-kärna.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>SELECT * FROM pgr_coreNumbers(
 $$SELECT * FROM (VALUES
   (1, 1::BIGINT, 2::BIGINT, 1::FLOAT, 1::FLOAT),
@@ -910,12 +848,9 @@ $$SELECT * FROM (VALUES
 </div>
 <p class="rubric">Förklaring</p>
 <ul class="simple">
-<li><p>Every vertex has degree <span class="math notranslate nohighlight">\(3\)</span>, so nothing is removed while peeling at
-<span class="math notranslate nohighlight">\(k = 1\)</span>, <span class="math notranslate nohighlight">\(2\)</span> or <span class="math notranslate nohighlight">\(3\)</span>: all four vertices have core <span class="math notranslate nohighlight">\(3\)</span>.</p></li>
-<li><p>In general the complete graph <span class="math notranslate nohighlight">\(K_n\)</span> has core number <span class="math notranslate nohighlight">\(n - 1\)</span> for
-every vertex, which is the maximum possible core number on <span class="math notranslate nohighlight">\(n\)</span> vertices.</p></li>
-<li><p>The degeneracy of this graph is <span class="math notranslate nohighlight">\(3\)</span>, compared with <span class="math notranslate nohighlight">\(2\)</span> for the
-<a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> network.</p></li>
+<li><p>Varje hörnpunkt har grad <span class="math notranslate nohighlight">\(3\)</span>, så inget tas bort vid avskalning för <span class="math notranslate nohighlight">\(k = 1\)</span>, <span class="math notranslate nohighlight">\(2\)</span> eller <span class="math notranslate nohighlight">\(3\)</span>: alla fyra hörnpunkter har kärntal <span class="math notranslate nohighlight">\(3\)</span>.</p></li>
+<li><p>Allmänt har den kompletta grafen <span class="math notranslate nohighlight">\(K_n\)</span> kärntalet <span class="math notranslate nohighlight">\(n - 1\)</span> för varje hörnpunkt, vilket är högsta möjliga kärntal för <span class="math notranslate nohighlight">\(n\)</span> hörnpunkter.</p></li>
+<li><p>Degenerationsgraden för denna graf är <span class="math notranslate nohighlight">\(3\)</span>, jämfört med <span class="math notranslate nohighlight">\(2\)</span> för nätverket <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a>.</p></li>
 </ul>
 <div class="graphviz"><img src="_images/graphviz-a6b9edc6dd2e840f6a548995dd164d0a845e288d.png" alt="graph G {
     node [shape=circle;style=filled;width=.5;fixedsize=true;fontsize=8];
@@ -939,9 +874,8 @@ every vertex, which is the maximum possible core number on <span class="math not
 <ul class="simple">
 <li><p><a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p></li>
 <li><p><a class="reference internal" href="metrics-family.html"><span class="doc">Metrics - Familj av funktioner</span></a></p></li>
-<li><p>Batagelj, V. and Zaversnik, M. (2003). <a class="reference external" href="https://arxiv.org/abs/cs/0310049">An O(m) Algorithm for Cores Decomposition
-of Networks</a></p></li>
-<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Degeneracy_(graph_theory)">Wikipedia: Degeneracy (graph theory)</a></p></li>
+<li><p>Batagelj, V. och Zaversnik, M. (2003). <a class="reference external" href="https://arxiv.org/abs/cs/0310049">En O(m)-algoritm för kärndecomposition av nätverk</a></p></li>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Degeneracy_(graph_theory)">Wikipedia: Degenerationsgrad (grafteori)</a></p></li>
 </ul>
 <p class="rubric">Index och tabeller</p>
 <ul class="simple">
@@ -964,7 +898,7 @@ of Networks</a></p></li>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 26, 2026.<br/>
+      Senast uppdaterad den nov. 30, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

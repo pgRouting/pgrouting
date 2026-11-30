@@ -173,9 +173,9 @@
 <p class="admonition-title">Experiment</p>
 <div class="admonition warning">
 <p class="admonition-title">Varning</p>
-<p>Possible server crash</p>
+<p>Möjlig serverkrasch</p>
 <ul class="simple">
-<li><p>These functions might create a server crash</p></li>
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -218,15 +218,14 @@
 <section id="description">
 <h2>Beskrivning<a class="headerlink" href="#description" title="Länk till denna rubrik">¶</a></h2>
 <p>Shortest Path for Directed Acyclic Graph(DAG) är en grafsökningsalgoritm som löser problemet med kortaste vägen för viktad riktad acyklisk graf, vilket ger en kortaste väg från ett startvertex (<code class="docutils literal notranslate"><span class="pre">start_vid</span></code>) till ett slutvertex (<code class="docutils literal notranslate"><span class="pre">end_vid</span></code>).</p>
-<p>This implementation can only be used with a directed graph with no cycles
-i.e. directed acyclic graph.</p>
+<p>Denna implementation kan endast användas med en riktad graf utan cykler, det vill säga en riktad acyklisk graf.</p>
 <p>Algoritmen förlitar sig på topologisk sortering av DAG för att införa en linjär ordning på topparna och är därmed effektivare för DAG än både Dijkstra- och Bellman-Ford-algoritmen.</p>
 <p>De viktigaste egenskaperna är:</p>
 <ul class="simple">
-<li><p>Process is valid for weighted directed acyclic graphs only.</p>
+<li><p>Processen gäller endast viktade riktade acykliska grafer.</p>
 <ul>
-<li><p>Avoids one edge cycle: <cite>reverse_cost</cite> column is used when <span class="math notranslate nohighlight">\(cost &lt; 0\)</span>.</p></li>
-<li><p>If the graph is not DAG, will throw a PostgreSQL <cite>ERROR</cite>.</p></li>
+<li><p>Undviker cykel med en kant: kolumnen <cite>reverse_cost</cite> används när <span class="math notranslate nohighlight">\(cost &lt; 0\)</span>.</p></li>
+<li><p>Om grafen inte är en DAG utlöses ett PostgreSQL-<cite>ERROR</cite>.</p></li>
 </ul>
 </li>
 <li><p>Värden returneras när det finns en sökväg.</p>
@@ -498,7 +497,7 @@ i.e. directed acyclic graph.</p>
 <h3>Kanter SQL<a class="headerlink" href="#edges-sql" title="Länk till denna rubrik">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p><cite>reverse_cost</cite> column is used when <span class="math notranslate nohighlight">\(cost &lt; 0\)</span> to avoid edge cycle.</p>
+<p>Kolumnen <cite>reverse_cost</cite> används när <span class="math notranslate nohighlight">\(cost &lt; 0\)</span> för att undvika kantcykler.</p>
 </div>
 <table class="docutils align-default" style="width: 81">
 <colgroup>
@@ -737,7 +736,7 @@ i.e. directed acyclic graph.</p>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 26, 2026.<br/>
+      Senast uppdaterad den nov. 30, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

@@ -105,12 +105,12 @@
 <li><a class="reference internal" href="#available-functions-but-not-official-pgrouting-functions">Tillgängliga funktioner men inte officiella pgRouting-funktioner</a></li>
 <li><a class="reference internal" href="#release-notes"><span class="xref std std-doc">release_notes</span></a><ul>
 <li><a class="reference internal" href="#pgrouting-4-1-0-release-notes">Versionsinformation för pgRouting 4.1.0</a><ul>
-<li><a class="reference internal" href="#build">4.1.0 Build</a></li>
-<li><a class="reference internal" href="#summary-of-changes-by-function">4.1.0 Summary of changes by function</a></li>
-<li><a class="reference internal" href="#new-experimental-functions">4.1.0 New experimental functions.</a></li>
-<li><a class="reference internal" href="#code-enhancements">4.1.0 Code enhancements</a></li>
-<li><a class="reference internal" href="#bug-fixes">4.1.0 Bug Fixes</a></li>
-<li><a class="reference internal" href="#requirements">4.1.0 Requirements</a></li>
+<li><a class="reference internal" href="#build">4.1.0 Bygge</a></li>
+<li><a class="reference internal" href="#summary-of-changes-by-function">4.1.0 Sammanfattning av ändringar per funktion</a></li>
+<li><a class="reference internal" href="#new-experimental-functions">4.1.0 Nya experimentella funktioner.</a></li>
+<li><a class="reference internal" href="#code-enhancements">4.1.0 Kodförbättringar</a></li>
+<li><a class="reference internal" href="#bug-fixes">4.1.0 Felrättningar</a></li>
+<li><a class="reference internal" href="#requirements">4.1.0 Krav</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#all-releases">Alla utgåvor</a><ul>
@@ -432,21 +432,21 @@ table information.</p></li>
 <p>To see all issues &amp; pull requests closed by this release see the
 <a class="extlink-milestone reference external" href="https://github.com/pgRouting/pgrouting/issues?utf8=%E2%9C%93&amp;q=milestone%3A%22Release%204.1.0%22">Milestone 4.1.0</a></p>
 <section id="build">
-<h4>4.1.0 Build<a class="headerlink" href="#build" title="Länk till denna rubrik">¶</a></h4>
+<h4>4.1.0 Bygge<a class="headerlink" href="#build" title="Länk till denna rubrik">¶</a></h4>
 <ul>
 <li><p>PostgreSQL:</p>
-<p>Minimum requirement: 14</p>
+<p>Minimikrav: 14</p>
 </li>
-<li><p>Boost library:</p>
-<p>Minimum requirement: 1.74</p>
+<li><p>Boost-bibliotek:</p>
+<p>Minimikrav: 1.74</p>
 </li>
 <li><p>cmake:</p>
-<p>Minimum requirement: 3.22</p>
+<p>Minimikrav: 3.22</p>
 </li>
 </ul>
 </section>
 <section id="summary-of-changes-by-function">
-<h4>4.1.0 Summary of changes by function<a class="headerlink" href="#summary-of-changes-by-function" title="Länk till denna rubrik">¶</a></h4>
+<h4>4.1.0 Sammanfattning av ändringar per funktion<a class="headerlink" href="#summary-of-changes-by-function" title="Länk till denna rubrik">¶</a></h4>
 <ul class="simple">
 <li><p>pgr_coreNumbers</p>
 <ul>
@@ -455,15 +455,14 @@ table information.</p></li>
 </li>
 <li><p>pgr_edgeColoring</p>
 <ul>
-<li><p>Fix the way it builds the graph</p></li>
+<li><p>Rätta hur grafen byggs</p></li>
 </ul>
 </li>
 <li><p>pgr_hawickCircuits</p>
 <ul>
-<li><p>New optional parameters: <code class="docutils literal notranslate"><span class="pre">min_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">self_loops</span></code> and
-<code class="docutils literal notranslate"><span class="pre">u_turn_on_edge</span></code>.</p></li>
-<li><p>New signatures to select starting vertices.</p></li>
-<li><p>Deprecated signature: <code class="docutils literal notranslate"><span class="pre">pgr_hawickCircuits(text)</span></code>.</p></li>
+<li><p>Nya valfria parametrar: <code class="docutils literal notranslate"><span class="pre">min_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">self_loops</span></code> och <code class="docutils literal notranslate"><span class="pre">u_turn_on_edge</span></code>.</p></li>
+<li><p>Nya signaturer för att välja startpunkter.</p></li>
+<li><p>Föråldrad signatur: <code class="docutils literal notranslate"><span class="pre">pgr_hawickCircuits(text)</span></code>.</p></li>
 </ul>
 </li>
 <li><p>pgr_hawickUniqueCircuits</p>
@@ -489,7 +488,7 @@ table information.</p></li>
 </ul>
 </section>
 <section id="new-experimental-functions">
-<h4>4.1.0 New experimental functions.<a class="headerlink" href="#new-experimental-functions" title="Länk till denna rubrik">¶</a></h4>
+<h4>4.1.0 Nya experimentella funktioner.<a class="headerlink" href="#new-experimental-functions" title="Länk till denna rubrik">¶</a></h4>
 <ul class="simple">
 <li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3136">Issue #3136</a>: pgr_maxWeightedMatch</p></li>
 <li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3140">Issue #3140</a>: pgr_makeBiconnectedPlanar</p></li>
@@ -499,7 +498,7 @@ table information.</p></li>
 </ul>
 </section>
 <section id="code-enhancements">
-<h4>4.1.0 Code enhancements<a class="headerlink" href="#code-enhancements" title="Länk till denna rubrik">¶</a></h4>
+<h4>4.1.0 Kodförbättringar<a class="headerlink" href="#code-enhancements" title="Länk till denna rubrik">¶</a></h4>
 <ul class="simple">
 <li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3049">Issue #3049</a>: Use enumeration on drivers and process.</p></li>
 <li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3054">Issue #3054</a>: Change error message when edges_sql is empty</p></li>
@@ -524,13 +523,13 @@ process/driver pair</p></li>
 </ul>
 </section>
 <section id="bug-fixes">
-<h4>4.1.0 Bug Fixes<a class="headerlink" href="#bug-fixes" title="Länk till denna rubrik">¶</a></h4>
+<h4>4.1.0 Felrättningar<a class="headerlink" href="#bug-fixes" title="Länk till denna rubrik">¶</a></h4>
 <ul class="simple">
 <li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3101">Issue #3101</a>: pgr_edgeColoring not building graph correctly</p></li>
 </ul>
 </section>
 <section id="requirements">
-<h4>4.1.0 Requirements<a class="headerlink" href="#requirements" title="Länk till denna rubrik">¶</a></h4>
+<h4>4.1.0 Krav<a class="headerlink" href="#requirements" title="Länk till denna rubrik">¶</a></h4>
 <ul class="simple">
 <li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3120">Issue #3120</a>: Up min requirements: Boost to 1.74 Postgres to 14 cmake to
 3.22.</p></li>
@@ -574,7 +573,7 @@ process/driver pair</p></li>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 26, 2026.<br/>
+      Senast uppdaterad den nov. 30, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

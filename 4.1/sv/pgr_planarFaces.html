@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pgr_planarFaces - Experimental &#8212; pgRouting Manual (4.1-dev)</title>
+    <title>pgr_planarFaces – Experimentell &#8212; pgRouting Manual (4.1-dev)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -21,8 +21,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Sök" href="search.html" />
-    <link rel="next" title="Circuits - Family of Functions" href="circuits-family.html" />
-    <link rel="prev" title="pgr_makeBiconnectedPlanar - Experimental" href="pgr_makeBiconnectedPlanar.html" />
+    <link rel="next" title="Kretsar – funktionsfamilj" href="circuits-family.html" />
+    <link rel="prev" title="pgr_makeBiconnectedPlanar – Experimentell" href="pgr_makeBiconnectedPlanar.html" />
 <meta charset='utf-8'>
 <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
 <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
@@ -97,7 +97,7 @@
   <ul class="dropdown-menu localtoc"
       role="menu"
       aria-labelledby="dLabelLocalToc"><ul>
-<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> - Experimental</a><ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> – Experimentell</a><ul>
 <li><a class="reference internal" href="#description">Beskrivning</a></li>
 <li><a class="reference internal" href="#signatures">Underskrifter</a></li>
 <li><a class="reference internal" href="#parameters">Parametrar</a></li>
@@ -107,9 +107,9 @@
 </li>
 <li><a class="reference internal" href="#result-columns">Resultat kolumner</a></li>
 <li><a class="reference internal" href="#additional-examples">Ytterligare exempel</a><ul>
-<li><a class="reference internal" href="#non-planar-graphs">Non-planar graphs</a></li>
-<li><a class="reference internal" href="#planarity-of-loops">Planarity of loops</a></li>
-<li><a class="reference internal" href="#triangular-graphs">Triangular graphs</a></li>
+<li><a class="reference internal" href="#non-planar-graphs">Icke-plana grafer</a></li>
+<li><a class="reference internal" href="#planarity-of-loops">Planaritet för slingor</a></li>
+<li><a class="reference internal" href="#triangular-graphs">Triangulära grafer</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#see-also">Se även</a></li>
@@ -124,11 +124,11 @@
               
                 
   <li>
-    <a href="pgr_makeBiconnectedPlanar.html" title="Previous Chapter: pgr_makeBiconnectedPlanar - Experimental"><span class="icon-chevron-left visible-tablet"></span><span class="hidden-sm hidden-tablet">&laquo; pgr_makeBicon...</span>
+    <a href="pgr_makeBiconnectedPlanar.html" title="Previous Chapter: pgr_makeBiconnectedPlanar – Experimentell"><span class="icon-chevron-left visible-tablet"></span><span class="hidden-sm hidden-tablet">&laquo; pgr_makeBicon...</span>
     </a>
   </li>
   <li>
-    <a href="circuits-family.html" title="Next Chapter: Circuits - Family of Functions"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">Circuits - Fa... &raquo;</span>
+    <a href="circuits-family.html" title="Next Chapter: Kretsar – funktionsfamilj"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">Kretsar – fun... &raquo;</span>
     </a>
   </li>
               
@@ -164,16 +164,15 @@
 <div class="line"><br /></div>
 </div>
 <section id="pgr-planarfaces-experimental">
-<h1><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> - Experimental<a class="headerlink" href="#pgr-planarfaces-experimental" title="Länk till denna rubrik">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> - Identifies the faces of a planar embedding and lists every
-edge-face incidence for an undirected graph.</p>
+<h1><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> – Experimentell<a class="headerlink" href="#pgr-planarfaces-experimental" title="Länk till denna rubrik">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> – Identifierar ytorna i en plan inbäddning och listar varje incidens mellan kant och yta för en oriktad graf.</p>
 <div class="admonition-experimental admonition">
 <p class="admonition-title">Experiment</p>
 <div class="admonition warning">
 <p class="admonition-title">Varning</p>
-<p>Possible server crash</p>
+<p>Möjlig serverkrasch</p>
 <ul class="simple">
-<li><p>These functions might create a server crash</p></li>
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -203,56 +202,45 @@ edge-face incidence for an undirected graph.</p>
 </ul>
 <section id="description">
 <h2>Beskrivning<a class="headerlink" href="#description" title="Länk till denna rubrik">¶</a></h2>
-<p>In a planar embedding, the graph is drawn in the plane so that edges meet only
-at vertices. A face is a maximal connected region of the plane bounded by
-edges.</p>
-<p>Every bounded face is a cycle of edges enclosing an interior region.
-The exterior face, also called the unbounded face, is the region outside the
-outermost cycle.</p>
-<p>Once an embedding is fixed, each undirected edge has a left and a right
-side when walked in the direction the embedding assigns around each vertex.</p>
-<p>In a connected planar undirected graph, each edge separates exactly two faces, so it
-contributes one row on the left and one on the right.</p>
-<p><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> returns
-those incidences: <code class="docutils literal notranslate"><span class="pre">face_id</span></code> names the face, <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> is the border edge, and
-<code class="docutils literal notranslate"><span class="pre">side</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code> (left) or <code class="docutils literal notranslate"><span class="pre">2</span></code> (right) relative to the embedding.</p>
-<p>The function first computes a planar embedding with the Boyer-Myrvold planarity
-test, then walks faces with Boost <code class="docutils literal notranslate"><span class="pre">planar_face_traversal</span></code>.i</p>
+<p>I en plan inbäddning ritas grafen i planet så att kanter endast möts vid hörnpunkter. En yta är ett maximalt sammanhängande område i planet som begränsas av kanter.</p>
+<p>Varje begränsad yta är en cykel av kanter som omsluter ett inre område. Den yttre ytan, även kallad den obegränsade ytan, är området utanför den yttersta cykeln.</p>
+<p>När en inbäddning är fastställd har varje oriktad kant en vänster- och en högersida när den genomlöps i den riktning som inbäddningen anger runt varje hörnpunkt.</p>
+<p>I en sammanhängande plan oriktad graf skiljer varje kant exakt två ytor åt och bidrar därför med en rad till vänster och en till höger.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> returnerar dessa incidenser: <code class="docutils literal notranslate"><span class="pre">face_id</span></code> namnger ytan, <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> är gränskanten och <code class="docutils literal notranslate"><span class="pre">side</span></code> är <code class="docutils literal notranslate"><span class="pre">1</span></code> (vänster) eller <code class="docutils literal notranslate"><span class="pre">2</span></code> (höger) i förhållande till inbäddningen.</p>
+<p>Funktionen beräknar först en plan inbäddning med planaritetstestet Boyer-Myrvold och genomlöper sedan ytor med Boost <code class="docutils literal notranslate"><span class="pre">planar_face_traversal</span></code>.</p>
 <p class="rubric">Egenskaper</p>
 <ul class="simple">
 <li><p>Fungerar för oledade grafer.</p></li>
 <li><p>Loops and parallel edges are preserved.</p></li>
-<li><p>Costs are ignored</p>
+<li><p>Kostnader ignoreras</p>
 <ul>
 <li><p>They are used to determine the existence of an edge</p></li>
 </ul>
 </li>
-<li><p>When the graph is not planar it will emit an <code class="docutils literal notranslate"><span class="pre">ERROR</span></code></p>
+<li><p>När grafen inte är plan avges ett <code class="docutils literal notranslate"><span class="pre">ERROR</span></code></p>
 <ul>
-<li><p>Run <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a> first</p></li>
+<li><p>Kör först <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a></p></li>
 </ul>
 </li>
-<li><p>Each vertex receives exactly one core number</p></li>
-<li><p>Results:</p>
+<li><p>Varje hörnpunkt får exakt ett kärntal</p></li>
+<li><p>Resultat:</p>
 <ul>
-<li><p>The result has one row per edge-side pair</p>
+<li><p>Resultatet har en rad per par av kant och sida</p>
 <ul>
-<li><p>Graph with <span class="math notranslate nohighlight">\(|E|\)</span> edges yields <span class="math notranslate nohighlight">\(2|E|\)</span> rows.</p></li>
+<li><p>En graf med <span class="math notranslate nohighlight">\(|E|\)</span> kanter ger <span class="math notranslate nohighlight">\(2|E|\)</span> rader.</p></li>
 </ul>
 </li>
-<li><p>Number of faces:
-* Obeys Euler’s formula: <span class="math notranslate nohighlight">\(|V| - |E| + |F| = 2\)</span>
-* On a graph with <span class="math notranslate nohighlight">\(C\)</span> components: <span class="math notranslate nohighlight">\(|V| - |E| + |F| = 2C\)</span>.</p></li>
-<li><p>Number of returned rows: <span class="math notranslate nohighlight">\(|V|\)</span>.</p></li>
-<li><p>Ordered by <code class="docutils literal notranslate"><span class="pre">node</span></code> ascending.</p></li>
-<li><p>No rows returned when no edges found. Emits a <code class="docutils literal notranslate"><span class="pre">NOTICE</span></code></p></li>
+<li><p>Antal ytor: * Följer Eulers formel: <span class="math notranslate nohighlight">\(|V| - |E| + |F| = 2\)</span> * I en graf med <span class="math notranslate nohighlight">\(C\)</span> komponenter: <span class="math notranslate nohighlight">\(|V| - |E| + |F| = 2C\)</span>.</p></li>
+<li><p>Antal returnerade rader: <span class="math notranslate nohighlight">\(|V|\)</span>.</p></li>
+<li><p>Sorterat stigande efter <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p></li>
+<li><p>Inga rader returneras när inga kanter hittas. Avger ett <code class="docutils literal notranslate"><span class="pre">NOTICE</span></code></p></li>
 </ul>
 </li>
-<li><p>Running time: <span class="math notranslate nohighlight">\(O(|E| + |V|)\)</span></p>
+<li><p>Körtid: <span class="math notranslate nohighlight">\(O(|E| + |V|)\)</span></p>
 <ul>
-<li><p>Loop and parallel removal: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
-<li><p>Peeling algorithm: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
-<li><p>Sorting:  <span class="math notranslate nohighlight">\(|V| log |V|\)</span></p></li>
+<li><p>Borttagning av slingor och parallella kanter: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
+<li><p>Avskalningsalgoritm: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
+<li><p>Sortering: <span class="math notranslate nohighlight">\(|V| log |V|\)</span></p></li>
 </ul>
 </li>
 </ul>
@@ -267,12 +255,12 @@ test, then walks faces with Boost <code class="docutils literal notranslate"><sp
 <div class="line">pgr_planarFaces(<a class="reference internal" href="#edges-sql">Edges SQL</a>)</div>
 </div>
 <div class="line-block">
-<div class="line">Returns set of <code class="docutils literal notranslate"><span class="pre">(seq,</span> <span class="pre">face_id,</span> <span class="pre">edge_id,</span> <span class="pre">side)</span></code></div>
+<div class="line">Returnerar mängden <code class="docutils literal notranslate"><span class="pre">(seq,</span> <span class="pre">face_id,</span> <span class="pre">edge_id,</span> <span class="pre">side)</span></code></div>
 </div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Exempel<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Faces of the full <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a> graph</p>
+<dd class="field-odd"><p>Ytor i hela grafen <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p>
 </dd>
 </dl>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span>
@@ -321,15 +309,11 @@ test, then walks faces with Boost <code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The query returns <strong>36 rows</strong>, twice the <strong>18</strong> edges in <code class="docutils literal notranslate"><span class="pre">edges</span></code>, consistent
-with <span class="math notranslate nohighlight">\(2|E|\)</span>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">face_id</span></code> runs from <strong>1</strong> through <strong>7</strong> on this network; each id is one face
-of the embedding, including the unbounded <strong>exterior face</strong> (here <code class="docutils literal notranslate"><span class="pre">face_id</span> <span class="pre">=</span> <span class="pre">1</span></code>
-borders the outer layout of the city block).</p></li>
-<li><p>Every <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> appears <strong>twice</strong>, once with <code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">1</span></code> and once with
-<code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">2</span></code>.</p></li>
-<li><p>Rows follow the counterclockwise walk of each face in the computed embedding.</p></li>
-<li><p>Have <span class="math notranslate nohighlight">\(3\)</span> components then number if faces = <span class="math notranslate nohighlight">\(17 - 18 + 7 = 6 = 2 \times 3\)</span>.</p></li>
+<li><p>Frågan returnerar <strong>36 rader</strong>, två gånger de <strong>18</strong> kanterna i <code class="docutils literal notranslate"><span class="pre">edges</span></code>, i enlighet med <span class="math notranslate nohighlight">\(2|E|\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">face_id</span></code> går från <strong>1</strong> till <strong>7</strong> i detta nätverk; varje id är en yta i inbäddningen, inklusive den obegränsade <strong>yttre ytan</strong> (här gränsar <code class="docutils literal notranslate"><span class="pre">face_id</span> <span class="pre">=</span> <span class="pre">1</span></code> till stadskvarterets yttre layout).</p></li>
+<li><p>Varje <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> förekommer <strong>två gånger</strong>, en gång med <code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">1</span></code> och en gång med <code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">2</span></code>.</p></li>
+<li><p>Raderna följer den moturs genomlöpningen av varje yta i den beräknade inbäddningen.</p></li>
+<li><p>Med <span class="math notranslate nohighlight">\(3\)</span> komponenter blir antalet ytor <span class="math notranslate nohighlight">\(17 - 18 + 7 = 6 = 2 \times 3\)</span>.</p></li>
 </ul>
 </section>
 <section id="parameters">
@@ -422,21 +406,21 @@ borders the outer layout of the city block).</p></li>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Sequential value starting from 1.</p></td>
+<td><p>Löpnummer som börjar på 1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">face_id</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Identifier of the face in the computed embedding.</p></td>
+<td><p>Identifierare för ytan i den beräknade inbäddningen.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edge_id</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
-<td><p>Identifier of the edge that borders the face.</p></td>
+<td><p>Identifierare för kanten som gränsar till ytan.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">side</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">INTEGER</span></code></p></td>
 <td><div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">1</span></code> when the edge borders the face on the left side.</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">2</span></code> when the edge borders the face on the right side.</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">1</span></code> när kanten gränsar till ytan på vänster sida.</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">2</span></code> när kanten gränsar till ytan på höger sida.</div>
 </div>
 </td>
 </tr>
@@ -446,12 +430,8 @@ borders the outer layout of the city block).</p></li>
 <section id="additional-examples">
 <h2>Ytterligare exempel<a class="headerlink" href="#additional-examples" title="Länk till denna rubrik">¶</a></h2>
 <section id="non-planar-graphs">
-<h3>Non-planar graphs<a class="headerlink" href="#non-planar-graphs" title="Länk till denna rubrik">¶</a></h3>
-<p>Face extraction requires a planar graph. Subgraphs containing a <span class="math notranslate nohighlight">\(K_5\)</span> or
-<span class="math notranslate nohighlight">\(K_{3,3}\)</span> minor cannot be embedded without crossings; <code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code>
-raises <code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">Graph</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">planar</span></code> in that case. The <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a>
-documentation shows a non-planar subgraph of <code class="docutils literal notranslate"><span class="pre">sampledata</span></code> (edges highlighted in
-blue in the figure).</p>
+<h3>Icke-plana grafer<a class="headerlink" href="#non-planar-graphs" title="Länk till denna rubrik">¶</a></h3>
+<p>Ytextraktion kräver en plan graf. Delgrafer som innehåller en <span class="math notranslate nohighlight">\(K_5\)</span>- eller <span class="math notranslate nohighlight">\(K_{3,3}\)</span>-minor kan inte bäddas in utan korsningar; <code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> utlöser då <code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">Graph</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">planar</span></code>. Dokumentationen för <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a> visar en icke-plan delgraf av <code class="docutils literal notranslate"><span class="pre">sampledata</span></code> (kanterna är markerade blå i figuren).</p>
 <div class="graphviz"><img src="_images/graphviz-9dae6fcccae4752b018a6981ed153237732fc706.png" alt="graph G {
  node [shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
  1,2,3,4,5 [color=lightcoral];
@@ -465,7 +445,7 @@ blue in the figure).</p>
  3 -- {4, 5};
  4 -- 5;
 }" class="graphviz" /></div>
-<p>Create a <span class="math notranslate nohighlight">\(K_5\)</span> graph.</p>
+<p>Skapa en <span class="math notranslate nohighlight">\(K_5\)</span>-graf.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">TEMP</span> <span class="n">TABLE</span> <span class="n">k5</span> <span class="n">AS</span>
 <span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">cost</span>
 <span class="n">FROM</span> <span class="p">(</span><span class="n">VALUES</span>
@@ -483,7 +463,7 @@ blue in the figure).</p>
 <span class="n">SELECT</span> <span class="mi">10</span>
 </pre></div>
 </div>
-<p>Test planarity: dont execute when is not planar.</p>
+<p>Testa planaritet: kör inte när grafen inte är plan.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">pgr_isPlanar</span><span class="p">(</span><span class="s1">'SELECT id, source, target, cost FROM k5'</span><span class="p">);</span>
  <span class="n">pgr_isplanar</span>
 <span class="o">--------------</span>
@@ -492,14 +472,14 @@ blue in the figure).</p>
 
 </pre></div>
 </div>
-<p>Or get an error: (not shown)</p>
+<p>Eller få ett fel: (visas inte)</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span><span class="s1">'SELECT id, source, target, cost FROM k5'</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 <section id="planarity-of-loops">
-<h3>Planarity of loops<a class="headerlink" href="#planarity-of-loops" title="Länk till denna rubrik">¶</a></h3>
-<p>One loop graph with only one vertex:</p>
+<h3>Planaritet för slingor<a class="headerlink" href="#planarity-of-loops" title="Länk till denna rubrik">¶</a></h3>
+<p>Graf med en slinga och endast en hörnpunkt:</p>
 <div class="graphviz"><img src="_images/graphviz-23bb27bab62f42a193fc03e75f95767bc66d99f5.png" alt="graph G {
     node [shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
     1 [color=lightblue];
@@ -516,7 +496,7 @@ blue in the figure).</p>
 
 </pre></div>
 </div>
-<p>Two loop graph with only one vertex:</p>
+<p>Graf med två slingor och endast en hörnpunkt:</p>
 <div class="graphviz"><img src="_images/graphviz-d39bb1b9dc2d6991c1220eeb61f672e5d2135931.png" alt="graph G {
     node [shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
     1 [color=lightblue];
@@ -537,8 +517,8 @@ blue in the figure).</p>
 </div>
 </section>
 <section id="triangular-graphs">
-<h3>Triangular graphs<a class="headerlink" href="#triangular-graphs" title="Länk till denna rubrik">¶</a></h3>
-<p class="rubric">Triangular graph (no duplicate edges)</p>
+<h3>Triangulära grafer<a class="headerlink" href="#triangular-graphs" title="Länk till denna rubrik">¶</a></h3>
+<p class="rubric">Triangulär graf (inga duplicerade kanter)</p>
 <div class="graphviz"><img src="_images/graphviz-2978d599eb907557d554d9d800e5da4c1c50616f.png" alt="graph G {
     node [shape=circle;style=filled;width=0.5;fixedsize=true;fontsize=8];
     1,2,3 [color=lightblue];
@@ -570,13 +550,12 @@ blue in the figure).</p>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Six rows are returned: <span class="math notranslate nohighlight">\(2 \times 3\)</span> edges.</p></li>
-<li><p><span class="math notranslate nohighlight">\(face\_id = 1\)</span> is the interior face.</p></li>
-<li><p><span class="math notranslate nohighlight">\(face\_id = 2\)</span> is the exterior face.
-face.</p></li>
-<li><p>Each edge lists <code class="docutils literal notranslate"><span class="pre">1</span></code> on one face and <code class="docutils literal notranslate"><span class="pre">2</span></code> on the other.</p></li>
+<li><p>Sex rader returneras: <span class="math notranslate nohighlight">\(2 \times 3\)</span> kanter.</p></li>
+<li><p><span class="math notranslate nohighlight">\(face\_id = 1\)</span> är den inre ytan.</p></li>
+<li><p><span class="math notranslate nohighlight">\(face\_id = 2\)</span> är den yttre ytan.</p></li>
+<li><p>Varje kant listar <code class="docutils literal notranslate"><span class="pre">1</span></code> på den ena ytan och <code class="docutils literal notranslate"><span class="pre">2</span></code> på den andra.</p></li>
 </ul>
-<p class="rubric">Triangular graph (duplicate edges)</p>
+<p class="rubric">Triangulär graf (duplicerade kanter)</p>
 <div class="graphviz"><img src="_images/graphviz-3ef46441972ca0b00ed0eb62d9ef5504035e6a24.png" alt="graph G {
     node [shape=circle;style=filled;width=0.5;fixedsize=true;fontsize=8];
     1,2,3 [color=lightblue];
@@ -614,10 +593,8 @@ face.</p></li>
 <li><p><a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p></li>
 <li><p>Boost Graph Library: <a class="extlink-bgl reference external" href="https://www.boost.org/doc/libs/latest/libs/graph/doc/html/graph/algorithms/planar/planar_face_traversal.html">Planar Face Traversal</a></p></li>
 <li><p>Boost Graph Library: <a class="extlink-bgl reference external" href="https://www.boost.org/doc/libs/latest/libs/graph/doc/html/graph/algorithms/planar/boyer_myrvold.html">Boost: Boyer Myrvold planarity</a></p></li>
-<li><p>Wikipedia: <a class="reference external" href="https://en.wikipedia.org/wiki/Planar_graph">Planar graph</a></p></li>
-<li><p>Boyer, J. M. and Myrvold, W. J. (2004). On the Cutting Edge: Simplified O(n)
-Planarity Algorithms by Edge Addition. Journal of Graph Algorithms and
-Applications, 8(3), 241-273.</p></li>
+<li><p>Wikipedia: <a class="reference external" href="https://en.wikipedia.org/wiki/Planar_graph">Plan graf</a></p></li>
+<li><p>Boyer, J. M. och Myrvold, W. J. (2004). On the Cutting Edge: Simplified O(n) Planarity Algorithms by Edge Addition. Journal of Graph Algorithms and Applications, 8(3), 241–273.</p></li>
 </ul>
 <p class="rubric">Index och tabeller</p>
 <ul class="simple">
@@ -640,7 +617,7 @@ Applications, 8(3), 241-273.</p></li>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 26, 2026.<br/>
+      Senast uppdaterad den nov. 30, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>
