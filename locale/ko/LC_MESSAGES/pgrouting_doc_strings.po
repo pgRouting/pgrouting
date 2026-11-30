@@ -17572,21 +17572,3 @@ msgstr ""
 
 msgid "pgr_withPointsvia is pgr_dijkstraVia **with points**"
 msgstr ""
-
-#~ msgid ":doc:`pgr_hawickCircuits`"
-#~ msgstr ":doc:`pgr_hawickCircuits`"
-
-#~ msgid "C and C++0x compilers"
-#~ msgstr "C 와 C++0x 컴파일러"
-
-#, fuzzy
-#~ msgid "The Boost Graph Library (BGL) >= 1.56.0"
-#~ msgstr "The Boost Graph Library (BGL). Version >= 1.56"
-
-#, fuzzy
-#~ msgid "CMake >= 3.12"
-#~ msgstr "CMake >= 3.2"
-
-#, fuzzy
-#~ msgid "Planar"
-#~ msgstr "pgr_isPlanar"

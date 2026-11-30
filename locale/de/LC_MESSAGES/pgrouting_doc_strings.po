@@ -17228,7 +17228,3 @@ msgstr ""
 
 msgid "pgr_withPointsvia is pgr_dijkstraVia **with points**"
 msgstr ""
-
-#, fuzzy
-#~ msgid "Planar"
-#~ msgstr "pgr_isPlanar"
