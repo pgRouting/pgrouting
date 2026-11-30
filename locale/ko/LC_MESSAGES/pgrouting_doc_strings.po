@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pgRouting v4.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 20:40+0000\n"
+"POT-Creation-Date: 2026-11-24 16:11+0000\n"
 "PO-Revision-Date: 2025-09-22 16:28+0000\n"
 "Last-Translator: Hyung-Gyu Ryoo <hyunggyu.ryoo@gmail.com>\n"
 "Language-Team: Korean <https://weblate.osgeo.org/projects/pgrouting/pgrouting-develop/ko/>\n"
@@ -13879,6 +13879,16 @@ msgid "pgRouting 4.1"
 msgstr ""
 
 msgid "pgRouting 4.0"
+msgstr ""
+
+msgid "pgRouting 4.0.3 Release Notes"
+msgstr ""
+
+#, fuzzy
+msgid "4.0.3 Bug fixes"
+msgstr "빌드"
+
+msgid ":issue:`3180`: Undirected graph with cost != reverse_cost: aStar, bdAstar and bdDijkstra functions return every node and edge twice"
 msgstr ""
 
 msgid "pgRouting 4.0.2 Release Notes"
