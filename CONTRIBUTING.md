@@ -43,10 +43,9 @@ Any kind of contribution will automatically fall to the following Licences:
 
 ## Submitting changes
 
-Write a clear log message for your commits. One-line messages are fine for small
-changes, but bigger changes should have more information.
-
-Fill in the commit message template.
+- Write a clear log message for your commits. One-line messages are fine for small changes, but bigger changes should have more information.
+- Fill in the commit message template.
+- A pull request submitter must have their github actions running at the moment of the pull request, otherwise the PR will be closed.
 
 ## Coding conventions
 
