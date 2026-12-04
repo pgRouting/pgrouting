@@ -35,7 +35,7 @@ set(PROJECT_LIB_NAME "${PROJECT_NAME_LOWER}-${PROJECT_LIB_VERSION}")
 string(TIMESTAMP COMPILATION_DATE "%Y/%m/%d" UTC)
 
 # uncomment to show the NOTICE/WARNING of deprecated internal C functions
-# add_compile_definitions(SHOWMSG=1)
+add_compile_definitions(SHOWMSG=1)
 
 set(MINORS 4.1 4.0 3.8 3.7 3.6 3.5 3.4 3.3 3.2 3.1 3.0 2.6)
 set(OLD_SIGNATURES
