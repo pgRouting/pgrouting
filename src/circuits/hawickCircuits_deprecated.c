@@ -51,7 +51,7 @@ PGDLLEXPORT Datum _pgr_hawickcircuits(PG_FUNCTION_ARGS) {
         ereport(NOTICE, (
                     errcode(ERRCODE_WARNING_DEPRECATED_FEATURE),
                     errmsg("A stored procedure is using deprecated C internal function '%s'", __func__),
-                    errdetail("Library function '%s' was deprecated in pgRouting %s", __func__, "4.0.0"),
+                    errdetail("Library function '%s' was deprecated in pgRouting %s", __func__, "4.1.0"),
                     errhint("Consider upgrade pgRouting")));
 #endif
 
