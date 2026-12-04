@@ -128,11 +128,6 @@ met:
 
   * C++17
 
-  * Compiling with Boost 1.56 up to Boost 1.74 requires C++ Compiler with
-    C++03 or C++11 standard support
-  * Compiling with Boost 1.75 requires C++ Compiler with C++14 standard
-    support
-
 * Postgresql version >= ${POSTGRESQL_MINIMUM_VERSION}
 * The Boost Graph Library (BGL) >= ${BOOST_MINIMUM_VERSION}
 * CMake >= ${CMAKE_MINIMUM_REQUIRED_VERSION}

@@ -34,11 +34,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include <stdbool.h>
 #include "c_common/postgres_connection.h"
-
 #include "c_types/path_rt.h"
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
 #include "process/shortestPath_process.h"
 
 PGDLLEXPORT Datum _pgr_dijkstra_v4(PG_FUNCTION_ARGS);
@@ -56,7 +52,6 @@ _pgr_dijkstra_v4(PG_FUNCTION_ARGS) {
         MemoryContext   oldcontext;
         funcctx = SRF_FIRSTCALL_INIT();
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
-        char *driving_side = " ";
 
         if (PG_NARGS() == 8) {
             /*
@@ -65,7 +60,6 @@ _pgr_dijkstra_v4(PG_FUNCTION_ARGS) {
 
             pgr_process_shortestPath(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
-                NULL,
                 NULL,
 
                 PG_GETARG_ARRAYTYPE_P(1),
@@ -77,9 +71,8 @@ _pgr_dijkstra_v4(PG_FUNCTION_ARGS) {
 
                 PG_GETARG_INT64(6),
                 PG_GETARG_BOOL(7),
-                driving_side, true,
 
-                0,  // which
+                DIJKSTRA,
                 &result_tuples,
                 &result_count);
 
@@ -89,7 +82,6 @@ _pgr_dijkstra_v4(PG_FUNCTION_ARGS) {
              */
             pgr_process_shortestPath(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
-                NULL,
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
 
                 NULL, NULL,
@@ -100,9 +92,8 @@ _pgr_dijkstra_v4(PG_FUNCTION_ARGS) {
 
                 PG_GETARG_INT64(4),
                 PG_GETARG_BOOL(5),
-                driving_side, true,
 
-                0,  // which
+                DIJKSTRA,
                 &result_tuples,
                 &result_count);
         }
@@ -183,7 +174,6 @@ _pgr_dijkstra(PG_FUNCTION_ARGS) {
         MemoryContext   oldcontext;
         funcctx = SRF_FIRSTCALL_INIT();
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
-        char *driving_side = " ";
 
 #ifdef SHOWMSG
         ereport(NOTICE, (
@@ -197,7 +187,6 @@ _pgr_dijkstra(PG_FUNCTION_ARGS) {
             pgr_process_shortestPath(
                     text_to_cstring(PG_GETARG_TEXT_P(0)),
                     NULL,
-                    NULL,
                     PG_GETARG_ARRAYTYPE_P(1),
                     PG_GETARG_ARRAYTYPE_P(2),
                     PG_GETARG_BOOL(3),
@@ -205,28 +194,24 @@ _pgr_dijkstra(PG_FUNCTION_ARGS) {
                     PG_GETARG_BOOL(5),
                     PG_GETARG_INT64(6),
                     true,
-                    driving_side, true,
-                    0,  // which
+                    DIJKSTRA,
                     &result_tuples,
                     &result_count);
         } else if (PG_NARGS() == 5) {
             pgr_process_shortestPath(
                     text_to_cstring(PG_GETARG_TEXT_P(0)),
-                    NULL,
                     text_to_cstring(PG_GETARG_TEXT_P(1)),
                     NULL, NULL,
                     PG_GETARG_BOOL(2),
                     PG_GETARG_BOOL(3),
                     true, 0, true,
-                    driving_side, true,
-                    0,  // which
+                    DIJKSTRA,
                     &result_tuples,
                     &result_count);
 
         } else if (PG_NARGS() == 8) {
             pgr_process_shortestPath(
                     text_to_cstring(PG_GETARG_TEXT_P(0)),
-                    NULL,
                     NULL,
                     PG_GETARG_ARRAYTYPE_P(1),
                     PG_GETARG_ARRAYTYPE_P(2),
@@ -236,16 +221,13 @@ _pgr_dijkstra(PG_FUNCTION_ARGS) {
                     PG_GETARG_INT64(6),
                     PG_GETARG_BOOL(7),
 
-                    driving_side, true,
-
-                    0,  // which
+                    DIJKSTRA,
                     &result_tuples,
                     &result_count);
 
         } else /* (PG_NARGS() == 6) */ {
             pgr_process_shortestPath(
                     text_to_cstring(PG_GETARG_TEXT_P(0)),
-                    NULL,
                     text_to_cstring(PG_GETARG_TEXT_P(1)),
                     NULL, NULL,
                     PG_GETARG_BOOL(2),
@@ -254,9 +236,7 @@ _pgr_dijkstra(PG_FUNCTION_ARGS) {
                     PG_GETARG_INT64(4),
                     PG_GETARG_BOOL(5),
 
-                    driving_side, true,
-
-                    0,  // which
+                    DIJKSTRA,
                     &result_tuples,
                     &result_count);
         }

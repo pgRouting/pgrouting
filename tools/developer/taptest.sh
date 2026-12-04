@@ -43,7 +43,7 @@ PGPORT="${PGPORT:-5432}"
 PGUSER="${PGUSER:-$USER}"
 
 PGDATABASE="___pgr___test___"
-PGRVERSION="4.0.2"
+PGRVERSION="4.1.0"
 
 
 for v in ${PGRVERSION}

@@ -1,7 +1,7 @@
 /*PGR-GNU*****************************************************************
 File: shortestPath_process.h
 
-Copyright (c) 2007-2026 pgRouting developers
+Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Design of one process & driver file by
@@ -11,7 +11,7 @@ Mail: vicky at erosion.dev
 Copying this file (or a derivative) within pgRouting code add the following:
 
 Generated with Template by:
-Copyright (c) 2007-2026 pgRouting developers
+Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 ------
@@ -49,18 +49,19 @@ typedef struct Path_rt Path_rt;
 typedef struct ArrayType ArrayType;
 #endif
 
+#include "c_common/enums.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void pgr_process_shortestPath(
-        const char*, const char*, const char*,
+        const char*, const char*,
         ArrayType*, ArrayType*,
         bool, bool, bool,
         int64_t, bool,
-        char*, bool,
 
-        int32_t,
+        enum Which,
         Path_rt**, size_t*);
 
 #ifdef __cplusplus

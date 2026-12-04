@@ -46,7 +46,7 @@ namespace pgrouting {
 class Line_vertex {
  public:
      Line_vertex() :
-         id(0) {}
+         id(0), vertex_id(0), source(0), target(0), cost(0) {}
 
      explicit Line_vertex(const Edge_t& edge) :
          id(edge.id),
@@ -61,6 +61,11 @@ class Line_vertex {
          source(v.source),
          target(v.target),
          cost(v.cost) {}
+
+     Line_vertex& operator=(const Line_vertex&) = default;
+     Line_vertex(Line_vertex&&) = default;
+     Line_vertex& operator=(Line_vertex&&) = default;
+     ~Line_vertex() = default;
 
      void cp_members(const Line_vertex &other) {
          this->id = other.id;

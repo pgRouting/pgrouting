@@ -33,73 +33,117 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <vector>
 #include <string>
 #include <utility>
+#include <cstdint>
 
 #include "c_types/iid_t_rt.h"
+#include "cpp_common/base_graph.hpp"
 #include "cpp_common/pgdata_getters.hpp"
-#include "cpp_common/assert.hpp"
+#include "cpp_common/utilities.hpp"
 #include "cpp_common/to_postgres.hpp"
+
 #include "allpairs/allpairs.hpp"
+#include "metrics/betweennessCentrality.hpp"
+#include "planar/planarFaces.hpp"
+
+namespace pgrouting {
+namespace drivers {
 
 void
 do_allpairs(
         const std::string &edges_sql,
         bool directed,
-        int which,
+
+        Which which,
 
         IID_t_rt* &return_tuples,
         size_t &return_count,
         std::ostringstream &log,
+        std::ostringstream &notice,
         std::ostringstream &err) {
-    std::string hint;
+    std::string hint = "";
+    return_tuples = nullptr;
+    return_count = 0;
 
     try {
-        pgassert(!edges_sql.empty());
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
+            return;
+        }
 
         using pgrouting::pgget::get_edges;
         using pgrouting::to_postgres::matrix_to_tuple;
-        using pgrouting::UndirectedGraph;
+        using pgrouting::to_postgres::vector_to_tuple;
+        using pgrouting::to_postgres::get_tuples;
+
+
         using pgrouting::DirectedGraph;
+        using pgrouting::UndirectedGraph;
 
         using pgrouting::johnson;
         using pgrouting::floydWarshall;
+        using pgrouting::functions::betweennessCentrality;
+        using pgrouting::functions::planarFaces;
 
         hint = edges_sql;
         auto edges = get_edges(edges_sql, true, true);
 
         if (edges.empty()) {
-            err << "No edges found";
+            notice << "No edges found";
             log << edges_sql;
             return;
         }
 
         hint = "";
 
-        if (directed) {
-            DirectedGraph graph;
-            graph.insert_edges(edges);
+        UndirectedGraph undigraph;
+        DirectedGraph digraph;
 
-            if (which == 0) {
-                auto matrix = johnson(graph);
-                matrix_to_tuple(graph, matrix, return_count, return_tuples);
-            } else {
-                auto matrix = floydWarshall(graph);
-                matrix_to_tuple(graph, matrix, return_count, return_tuples);
+        if (directed) {
+            digraph.insert_edges(edges);
+            switch (which) {
+                case JOHNSON:
+                    matrix_to_tuple(digraph, johnson(digraph), return_count, return_tuples);
+                    break;
+                case FLOYD:
+                    matrix_to_tuple(digraph, floydWarshall(digraph), return_count, return_tuples);
+                    break;
+                case BETWEENCENTRALITY:
+                    vector_to_tuple(digraph, betweennessCentrality(digraph), return_count, return_tuples);
+                    break;
+                default:
+                    err << "allpairs_driver.cpp: Unknown function with name '" << get_name(which)
+                        << "' for directed graph";
+                    return;
             }
         } else {
-            UndirectedGraph graph;
-            graph.insert_edges(edges);
-
-            if (which == 0) {
-                auto matrix = johnson(graph);
-                matrix_to_tuple(graph, matrix, return_count, return_tuples);
+            if (which == PLANARFACES) {
+                undigraph.insert_cost1_edges(edges);
             } else {
-                auto matrix = floydWarshall(graph);
-                matrix_to_tuple(graph, matrix, return_count, return_tuples);
+                undigraph.insert_edges(edges);
+            }
+
+            switch (which) {
+                case JOHNSON:
+                    matrix_to_tuple(undigraph, johnson(undigraph), return_count, return_tuples);
+                    break;
+                case FLOYD:
+                    matrix_to_tuple(undigraph, floydWarshall(undigraph), return_count, return_tuples);
+                    break;
+                case BETWEENCENTRALITY:
+                    vector_to_tuple(undigraph, betweennessCentrality(undigraph), return_count, return_tuples);
+                    break;
+                case PLANARFACES:
+                    return_count = get_tuples(planarFaces(undigraph), return_tuples);
+                    break;
+                default:
+                    err << "allpairs_driver.cpp: Unknown function with name '" << get_name(which)
+                        << "' for undirected graph";
+                    return;
             }
         }
 
         if (return_count == 0) {
-            err << "No result generated, report this error\n";
+            notice << "No result found\n";
             return;
         }
     } catch (AssertFailedException &except) {
@@ -116,3 +160,6 @@ do_allpairs(
         err << "Caught unknown exception!";
     }
 }
+
+}  // namespace drivers
+}  // namespace pgrouting

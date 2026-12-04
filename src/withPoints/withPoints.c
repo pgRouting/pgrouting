@@ -29,17 +29,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include <stdbool.h>
 #include "c_common/postgres_connection.h"
-
 #include "c_types/path_rt.h"
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
-#include "process/shortestPath_process.h"
+#include "process/shortestPathWithPoints_process.h"
 
 PGDLLEXPORT Datum _pgr_withpoints_v4(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_withpoints_v4);
-
-
 
 PGDLLEXPORT Datum
 _pgr_withpoints_v4(PG_FUNCTION_ARGS) {
@@ -60,7 +54,7 @@ _pgr_withpoints_v4(PG_FUNCTION_ARGS) {
              * many to many
              */
 
-            pgr_process_shortestPath(
+            pgr_process_shortestPathWithPoints(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 NULL,
@@ -72,12 +66,10 @@ _pgr_withpoints_v4(PG_FUNCTION_ARGS) {
                 PG_GETARG_BOOL(7),
                 PG_GETARG_BOOL(8),
 
-                0, true,
-
-                text_to_cstring(PG_GETARG_TEXT_P(5)),
+                text_to_cstring(PG_GETARG_TEXT_P(5))[0],
                 PG_GETARG_BOOL(6),
 
-                1,  // which
+                WITHPOINTS,
                 &result_tuples,
                 &result_count);
 
@@ -85,7 +77,7 @@ _pgr_withpoints_v4(PG_FUNCTION_ARGS) {
             /*
              * Combinations
              */
-            pgr_process_shortestPath(
+            pgr_process_shortestPathWithPoints(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 text_to_cstring(PG_GETARG_TEXT_P(2)),
@@ -96,12 +88,10 @@ _pgr_withpoints_v4(PG_FUNCTION_ARGS) {
                 PG_GETARG_BOOL(6),
                 true,
 
-                0, true,
-
-                text_to_cstring(PG_GETARG_TEXT_P(4)),
+                text_to_cstring(PG_GETARG_TEXT_P(4))[0],
                 PG_GETARG_BOOL(5),
 
-                1,  // which
+                WITHPOINTS,
                 &result_tuples,
                 &result_count);
         }
@@ -195,7 +185,7 @@ _pgr_withpoints(PG_FUNCTION_ARGS) {
              * many to many
              */
 
-            pgr_process_shortestPath(
+            pgr_process_shortestPathWithPoints(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 NULL,
@@ -207,12 +197,10 @@ _pgr_withpoints(PG_FUNCTION_ARGS) {
                 PG_GETARG_BOOL(7),  // only cost
                 PG_GETARG_BOOL(8),  // normal
 
-                0, true,  // n-goals, normal
-
-                text_to_cstring(PG_GETARG_TEXT_P(5)),  // driving side
+                text_to_cstring(PG_GETARG_TEXT_P(5))[0],  // driving side
                 PG_GETARG_BOOL(6),  // details
 
-                1,  // which
+                WITHPOINTS,
                 &result_tuples,
                 &result_count);
 
@@ -220,7 +208,7 @@ _pgr_withpoints(PG_FUNCTION_ARGS) {
             /*
              * Combinations
              */
-            pgr_process_shortestPath(
+            pgr_process_shortestPathWithPoints(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 text_to_cstring(PG_GETARG_TEXT_P(2)),
@@ -231,11 +219,9 @@ _pgr_withpoints(PG_FUNCTION_ARGS) {
                 PG_GETARG_BOOL(6),
                 true,
 
-                0, true,
-
-                text_to_cstring(PG_GETARG_TEXT_P(4)),
+                text_to_cstring(PG_GETARG_TEXT_P(4))[0],
                 PG_GETARG_BOOL(5),
-                101,  // which
+                OLD_WITHPOINTS,
                 &result_tuples,
                 &result_count);
         }

@@ -46,7 +46,7 @@ class Solution {
     friend class Optimize;
     friend class PD_problem;
  protected:
-     double EPSILON;
+     static constexpr double EPSILON{1e-4};
      std::deque<Vehicle_pickDeliver> fleet;
 
      /* this solution belongs to this problem*/
@@ -66,18 +66,19 @@ class Solution {
 
      /* @brief copy constructor */
      Solution(const Solution &sol) :
-         EPSILON(0.0001),
          fleet(sol.fleet),
          trucks(sol.trucks)
     {};
 
      /* @brief copy assignment */
      Solution& operator = (const Solution& sol) {
-         EPSILON = 0.0001,
          fleet = sol.fleet;
          trucks = sol.trucks;
          return *this;
-     };
+     }
+
+     /* @brief destructor */
+     ~Solution() = default;
 
 
      Initials_code get_kind() const;

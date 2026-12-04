@@ -391,7 +391,7 @@ linkcheck_ignore = [
     r'https://www.overpass-api.de/*',
     # 443 Time out
     r'https://www.postgressql.org/*',
-    r'https://www.highgo.org/*',
+    r'https:///www.highgo.com/*',
     # 403 Client error
     'https://gis.stackexchange.com/questions/tagged/pgrouting'
 ]
@@ -404,6 +404,7 @@ rst_epilog="""
 .. |ANY-INTEGER| replace:: :abbr:`ANY-INTEGER(SMALLINT, INTEGER, BIGINT)`
 .. |ANY-NUMERICAL| replace:: :abbr:`ANY-NUMERICAL(SMALLINT, INTEGER, BIGINT, REAL, FLOAT)`
 .. |generic-result| replace:: ``(seq, path_id, path_seq, start_vid, end_vid, node, edge, cost, agg_cost)``
+.. |circuits-result| replace:: ``(seq, path_id, depth, start_vid, end_vid, pred, node, edge, cost, agg_cost)``
 .. |short-generic-result| replace:: ``(seq, path_seq, start_vid, end_vid, node, edge, cost, agg_cost)``
 .. |via-result| replace:: ``(seq, path_id, path_seq, start_vid, end_vid, node, edge, cost, agg_cost, route_agg_cost)``
 .. |matrix-result| replace:: ``(start_vid, end_vid, agg_cost)``

@@ -73,6 +73,7 @@ my $version_3_6 = qr/(3.6.[\d+])/;
 my $version_3_7 = qr/(3.7.[\d+])/;
 my $version_3_8 = qr/(3.8.[\d+])/;
 my $version_4_0 = qr/(4.0.[\d+])/;
+my $version_4_1 = qr/(4.1.[\d+])/;
 # add minor here
 
 my $version_2 = qr/(2.[\d+].[\d+])/;
@@ -82,7 +83,7 @@ my $minor_format   = qr/([\d+].[\d+]).[\d+]/;
 my $mayor_format   = qr/([\d+]).[\d+].[\d+]/;
 
 
-my $current = $version_4_0;
+my $current = $version_4_1;
 
 
 sub Usage {
@@ -328,6 +329,23 @@ sub generate_upgrade_script {
             push @commands, drop_special_case_function("pgr_bddijkstra(text,bigint,bigint,boolean)");
             push @commands, drop_special_case_function("pgr_bddijkstra(text,anyarray,bigint,boolean)");
             push @commands, drop_special_case_function("pgr_bddijkstra(text,bigint,anyarray,boolean)");
+        }
+    }
+
+    if ($old_mayor == 4) {
+        # Out parameters changed names on v4.1.0
+        # (path_seq -> depth, pred added)
+        if ($old_minor == "4.0") {
+            push @commands, drop_special_case_function("pgr_hawickcircuits(text)");
+        }
+    }
+
+    if ($old_mayor == 3) {
+        # Out parameters changed names on v4.1.0
+        # (path_seq -> depth, pred added)
+        # The v3.4 style signature exists on 3.4.0 and up
+        if ($old_minor >= "3.4" && $old_minor <= "3.8") {
+            push @commands, drop_special_case_function("pgr_hawickcircuits(text)");
         }
     }
 

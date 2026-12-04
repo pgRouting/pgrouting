@@ -25,11 +25,53 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #ifndef INCLUDE_C_COMMON_ENUMS_H_
 #define INCLUDE_C_COMMON_ENUMS_H_
 
-enum Which {
+enum Which {  // NOLINT(cppcoreguidelines-use-enum-class)
     /** undirected graph + results: vertex id  */
     SLOAN = 0, CUTCHILL, KING,
     /** directed graph + results: vertex id  */
-    TOPOSORT = 11
+    TOPOSORT = 11,
+    /** shortest_paths */
+    DIJKSTRA = 21, WITHPOINTS, OLD_WITHPOINTS, BDDIJKSTRA, EDWARDMOORE,
+    DAGSP,
+    BELLMANFORD,
+    EDGEDISJOINT,
+    BINARYBFS,
+    HAWICKCIRCUITS, OLDHAWICKCIRCUITS,
+    HAWICKUNIQUECIRCUITS,
+    KSP, OLDKSP,
+    KSPWITHPOINTS, OLDKSPWITHPOINTS,
+    /** allpairs **/
+    FLOYD = 131, JOHNSON, BETWEENCENTRALITY,
+    /** metrics **/
+    BANDWIDTH,
+    /** with edges that have x y */
+    ASTAR = 400, BDASTAR,
+    /** For spanning tree like results */
+    KRUSKAL = 500, KRUSKALDD, KRUSKALDFS, KRUSKALBFS,
+    PRIM = 510, PRIMDD, PRIMDFS, PRIMBFS,
+    DFS = 520,
+    BFS = 530,
+    DIJKSTRADD = 540,
+    /* For flow */
+    MAXFLOW, PUSHRELABEL, BOYKOV, EDMONDSKARP,
+    /* For coloring */
+    EDGECOLORING, BIPARTITE, SEQUENTIAL,
+    /* For planar */
+    MAXIMALPLANAR,
+    BICONNECTEDPLANAR,
+    PLANARFACES,
+    /* For Matching */
+    MAXWEIGHTMATCH,
+    MAXCARDINALITYMATCH,
+
+    /* For components */
+    CONNECTEDCOMPONENTS, BICONNECTEDCOMPONENTS, STRONGCOMPONENTS, ARTICULATIONPOINTS,
+    BRIDGES, MAKECONNECTED,
+    /* For vrp */
+    PICKDELIVER,
+    PICKDELIVEREUCLIDEAN,
+    /* For metrics */
+    CORENUMBERS
 };
 
 #endif  // INCLUDE_C_COMMON_ENUMS_H_

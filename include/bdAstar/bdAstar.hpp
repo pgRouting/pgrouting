@@ -43,6 +43,8 @@ namespace pgrouting {
 
 namespace bidirectional {
 
+constexpr int kHeuristicManhattan{5};
+
 template <typename G>
 class Pgr_bdAstar : public Pgr_bidirectional<G> {
     using V = typename Pgr_bidirectional<G>::V;
@@ -72,13 +74,11 @@ class Pgr_bdAstar : public Pgr_bidirectional<G> {
 
  public:
     explicit Pgr_bdAstar(G &pgraph) :
-        Pgr_bidirectional<G>(pgraph),
-        m_heuristic(5),
-        m_factor(1.0) {
+        Pgr_bidirectional<G>(pgraph) {
         m_log << "pgr_bdAstar constructor\n";
     }
 
-    virtual ~Pgr_bdAstar() = default;
+    ~Pgr_bdAstar() override = default;
 
     Path pgr_bdAstar(V start_vertex, V end_vertex,
             int heuristic,
@@ -98,7 +98,7 @@ class Pgr_bdAstar : public Pgr_bidirectional<G> {
     using Pgr_bidirectional<G>::clean_log;
 
  private:
-    void explore_forward(const Cost_Vertex_pair &node) {
+    void explore_forward(const Cost_Vertex_pair &node) override {
         typename G::EO_i out, out_end;
 
         auto current_node = node.second;
@@ -124,7 +124,7 @@ class Pgr_bdAstar : public Pgr_bidirectional<G> {
         forward_finished[current_node] = true;
     }
 
-    void explore_backward(const Cost_Vertex_pair &node) {
+    void explore_backward(const Cost_Vertex_pair &node) override {
         typename G::EI_i in, in_end;
 
         auto current_cost = node.first;
@@ -174,7 +174,7 @@ class Pgr_bdAstar : public Pgr_bidirectional<G> {
             case 4:
                 current = std::sqrt(dx * dx + dy * dy) * m_factor;
                 break;
-            case 5:
+            case kHeuristicManhattan:
                 current = (std::fabs(dx) + std::fabs(dy)) * m_factor;
                 break;
             default:
@@ -184,8 +184,8 @@ class Pgr_bdAstar : public Pgr_bidirectional<G> {
     }
 
  private:
-    int m_heuristic;
-    double m_factor;
+    int m_heuristic{kHeuristicManhattan};
+    double m_factor{1.0};
 };
 
 }  // namespace bidirectional
