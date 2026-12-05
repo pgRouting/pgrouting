@@ -55,8 +55,8 @@ jobs:
 
       - name: install deps
         run: |
-          brew install postgresql@17 postgis boost
-          brew link postgresql@17
+          brew install postgresql@18 postgis boost
+          brew link postgresql@18
 
       - name: Configure
         run: |
@@ -82,7 +82,7 @@ jobs:
       - name: Test
         run: |
           export PATH=$(brew --prefix)/Cellar/perl/$(perl -e 'print substr($^V, 1)')/bin:$PATH
-          pg_ctl -D $(brew --prefix)/var/postgresql@17 start
+          pg_ctl -D $(brew --prefix)/var/postgresql@18 start
           createuser -s postgres
           createdb ___pgr___test___
           bash ./tools/testers/pg_prove_tests.sh postgres 5432 Release
