@@ -1,7 +1,7 @@
 /*PGR-GNU*****************************************************************
 File: shortestPath_driver.cpp
 
-Copyright (c) 2015-2026 pgRouting developers
+Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Design of one process & driver file by
@@ -11,7 +11,7 @@ Mail: vicky at erosion.dev
 Copying this file (or a derivative) within pgRouting code add the following:
 
 Generated with Template by:
-Copyright (c) 2015-2026 pgRouting developers
+Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 ------
@@ -47,53 +47,20 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include "cpp_common/pgdata_getters.hpp"
 #include "cpp_common/combinations.hpp"
-#include "cpp_common/alloc.hpp"
-#include "cpp_common/assert.hpp"
+#include "cpp_common/utilities.hpp"
+#include "cpp_common/to_postgres.hpp"
 
 #include "dijkstra/dijkstra.hpp"
-#include "withPoints/withPoints.hpp"
+#include "bellman_ford/edwardMoore.hpp"
+#include "bdDijkstra/bdDijkstra.hpp"
+#include "circuits/hawick_circuits.hpp"
+#include "dagShortestPath/dagShortestPath.hpp"
+#include "bellman_ford/bellman_ford.hpp"
+#include "max_flow/maxflow.hpp"
+#include "traversal/binaryBreadthFirstSearch.hpp"
+#include "yen/yen.hpp"
 
 namespace {
-
-// TODO(vicky) This should be in its own file
-char
-estimate_drivingSide(char driving_side, int32_t which) {
-    char d_side = static_cast<char>(tolower(driving_side));
-    if (!((d_side == 'r') || (d_side == 'l') || (d_side == 'b'))) {
-        d_side = ' ';
-    }
-    if (which == 0) {
-        return ' ';
-    } else if (which == 1) {
-        if (d_side == ' ') {
-            throw std::make_pair(std::string("Invalid value of 'driving side'"),
-                    std::string("Valid value are 'r', 'l', 'b'"));
-        }
-    } else {
-        /* For the moment its old signature of pgr_withPoints */
-        if (!((d_side == 'r') || (d_side == 'l'))) d_side = 'b';
-    }
-    return d_side;
-}
-
-void
-get_new_queries(
-        const std::string &edges_sql,
-        const std::string &points_sql,
-        std::string &edges_of_points_query,
-        std::string &edges_no_points_query) {
-    edges_of_points_query = std::string("WITH ")
-        + " edges AS (" + edges_sql + "), "
-        + " points AS (" + points_sql + ")"
-        + " SELECT DISTINCT edges.* FROM edges JOIN points ON (id = edge_id)";
-
-    edges_no_points_query  = std::string("WITH ")
-        + " edges AS (" + edges_sql + "), "
-        + " points AS (" + points_sql + ")"
-        + " SELECT edges.*"
-        + " FROM edges"
-        + " WHERE NOT EXISTS (SELECT edge_id FROM points WHERE id = edge_id)";
-}
 
 void
 post_process(std::deque<pgrouting::Path> &paths, bool only_cost, bool normal, size_t n_goals, bool global) {
@@ -145,11 +112,12 @@ post_process(std::deque<pgrouting::Path> &paths, bool only_cost, bool normal, si
 
 }  // namespace
 
+namespace pgrouting {
+namespace drivers {
 
 void
 do_shortestPath(
         const std::string &edges_sql,
-        const std::string &points_sql,
         const std::string &combinations_sql,
         ArrayType *starts,
         ArrayType *ends,
@@ -157,38 +125,94 @@ do_shortestPath(
         bool directed,
         bool only_cost,
         bool normal,
+
         int64_t n_goals,
         bool global,
-        char driving_side,
-        bool details,
 
-        int32_t which,
+        /* for ksp */
+        int k,
+        bool heap_paths,
+        int64_t *start_vid,
+        int64_t *end_vid,
+
+        /* for circuits */
+        int64_t min_depth,
+        int64_t max_depth,
+        bool self_loops,
+        bool u_turn_on_edge,
+
+        Which which,
         bool &is_matrix,
+
         Path_rt* &return_tuples, size_t &return_count,
         std::ostringstream &log,
         std::ostringstream &notice,
         std::ostringstream &err) {
     using pgrouting::Path;
-    using pgrouting::pgr_alloc;
-    using pgrouting::to_pg_msg;
-    using pgrouting::pgr_free;
 
     std::string hint = "";
 
     try {
-        pgassert(!edges_sql.empty());
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
+            return;
+        }
+
+        const bool is_circuits =
+            which == HAWICKCIRCUITS || which == HAWICKUNIQUECIRCUITS;
+
+        if (is_circuits && min_depth < 0) {
+            err << "Invalid value for 'min_depth'";
+            log << "Must be positive";
+            return;
+        }
+
+        if (is_circuits && max_depth <= 0) {
+            err << "Invalid value for 'max_depth'";
+            log << "Must be positive";
+            return;
+        }
+
+        if (is_circuits && max_depth < min_depth) {
+            err << "Invalid values for 'min_depth' < 'max_depth'";
+            log << "'min_depth' can not be greater than 'max_depth'";
+            return;
+        }
+
+        if ((which == KSP || which == OLDKSP) && k <= 0) {
+            err << "Invalid value for k";
+            return;
+        }
 
         using pgrouting::pgget::get_edges;
-        using pgrouting::pgget::get_points;
+        using pgrouting::pgget::get_intSet;
         using pgrouting::utilities::get_combinations;
+        using pgrouting::to_postgres::get_tuples;
         using pgrouting::UndirectedGraph;
         using pgrouting::DirectedGraph;
 
         using pgrouting::algorithms::dijkstra;
+        using pgrouting::algorithms::bdDijkstra;
+        using pgrouting::algorithms::edwardMoore;
+        using pgrouting::algorithms::dagShortestPath;
+        using pgrouting::functions::bellmanFord;
+        using pgrouting::functions::edgeDisjoint;
+        using pgrouting::functions::binaryBreadthFirstSearch;
+        using pgrouting::functions::hawickUniqueCircuits;
+        using pgrouting::algorithms::Yen;
 
         hint = combinations_sql;
         auto combinations = get_combinations(combinations_sql, starts, ends, normal, is_matrix);
         hint = "";
+
+
+        if (which == OLDKSP && start_vid && end_vid) {
+            combinations[*start_vid].insert(*end_vid);
+        }
+
+        auto circuit_starts = get_intSet(starts);
+
+        size_t K{static_cast<size_t>(k)};
 
         if (combinations.empty() && !combinations_sql.empty()) {
             notice << "No (source, target) pairs found";
@@ -196,51 +220,9 @@ do_shortestPath(
             return;
         }
 
-        std::string enop;
-        std::string eofp;
-        std::vector<Edge_t> edges;
-        std::vector<Edge_t> edges_of_points;
-        std::vector<Point_on_edge_t> points;
-
-        if (points_sql.empty()) {
-            hint = edges_sql;
-            edges = get_edges(edges_sql, normal, false);
-            hint = "";
-        } else {
-            get_new_queries(edges_sql, points_sql, eofp, enop);
-
-            hint = points_sql;
-            points = get_points(std::string(points_sql));
-
-            hint = eofp;
-            edges_of_points = !eofp.empty()? get_edges(eofp, normal, false) : std::vector<Edge_t>();
-
-            hint = enop;
-            edges = !enop.empty()? get_edges(enop, normal, false) : std::vector<Edge_t>();
-            hint = "";
-
-            if (edges.empty() && edges_of_points.empty()) {
-                notice << "No edges found";
-                return;
-            }
-        }
-
-        /*
-         * processing points
-         */
-        pgrouting::Pg_points_graph pg_graph(points, edges_of_points,
-                normal,
-                estimate_drivingSide(driving_side, which),
-                directed);
-
-        if (pg_graph.has_error()) {
-            log << pg_graph.get_log();
-            err << pg_graph.get_error();
-            return;
-        }
-        auto new_edges = pg_graph.new_edges();
-
-        edges.insert(edges.end(), new_edges.begin(), new_edges.end());
+        hint = edges_sql;
+        auto edges = get_edges(edges_sql, normal, false);
+        hint = "";
 
         if (edges.empty()) {
             notice << "No edges found";
@@ -250,46 +232,119 @@ do_shortestPath(
 
         size_t n = n_goals <= 0? (std::numeric_limits<size_t>::max)() : static_cast<size_t>(n_goals);
 
-        std::deque<Path> paths;
-        if (directed) {
-            DirectedGraph graph;
-            graph.insert_edges(edges);
+        DirectedGraph digraph;
+        UndirectedGraph undigraph;
+
+        if (which == EDGEDISJOINT) {
+            auto results = edgeDisjoint(edges, combinations, directed);
+            return_count = get_tuples(results, edges, return_tuples);
+            return;
+        } else if (directed) {
+            switch (which) {
+                case DAGSP:
+                    digraph.insert_no_edge_cycle(edges);
+                    break;
+                case HAWICKUNIQUECIRCUITS:
+                    if (u_turn_on_edge) {
+                        digraph.insert_min_edges_no_parallel(edges, circuit_starts);
+                    } else {
+                        digraph.insert_min_edges_one_parallel(edges, circuit_starts);
+                    }
+                    break;
+                case OLDHAWICKCIRCUITS:
+                case HAWICKCIRCUITS:
+                    digraph.insert_edges(edges, circuit_starts);
+                    break;
+
+                case BDDIJKSTRA:
+                case KSP:
+                case OLDKSP:
+                    digraph.insert_min_edges_no_parallel(edges);
+                    break;
+                default:
+                    digraph.insert_edges(edges);
+            }
 
             switch (which) {
-                case 0:
-                case 101:
-                case 1: {
-                            paths =  dijkstra(graph, combinations, only_cost, n);
-                        }
+                case DIJKSTRA: {
+                    auto paths = dijkstra(digraph, combinations, only_cost, n);
+                    post_process(paths, only_cost, normal, n, global);
+                    return_count = get_tuples(paths, return_tuples);
+                    break;
+                    }
+                case BDDIJKSTRA:
+                    return_count = get_tuples(bdDijkstra(digraph, combinations, only_cost), return_tuples);
+                    break;
+                case EDWARDMOORE:
+                    return_count = get_tuples(edwardMoore(digraph, combinations), return_tuples);
+                    break;
+                case DAGSP:
+                    return_count = get_tuples(dagShortestPath(digraph, combinations, only_cost), return_tuples);
+                    break;
+                case BELLMANFORD:
+                    return_count = get_tuples(bellmanFord(digraph, combinations, only_cost), return_tuples);
+                    break;
+                case OLDHAWICKCIRCUITS:
+                case HAWICKCIRCUITS:
+                case HAWICKUNIQUECIRCUITS:
+                    return_count = get_tuples(
+                            hawickUniqueCircuits(digraph, circuit_starts,
+                                min_depth, max_depth,
+                                self_loops, u_turn_on_edge),
+                            return_tuples, which);
+                    break;
+                case BINARYBFS:
+                    return_count = get_tuples(binaryBreadthFirstSearch(digraph, combinations), return_tuples);
+                    break;
+                case OLDKSP:
+                case KSP:
+                    return_count = get_tuples(Yen(digraph, combinations, K, heap_paths), return_tuples);
+                    break;
+                default:
+                    err << "INTERNAL: wrong function call: " << which;
+                    return;
             }
         } else {
-            UndirectedGraph graph;
-            graph.insert_edges(edges);
+            if (which == BDDIJKSTRA) {
+                undigraph.insert_edges_min(edges);
+            } else if (which == KSP || which == OLDKSP) {
+                undigraph.insert_min_edges_no_parallel(edges);
+            } else {
+                undigraph.insert_edges(edges);
+            }
 
             switch (which) {
-                case 0:
-                case 101:
-                case 1: {
-                            paths =  dijkstra(graph, combinations, only_cost, n);
-                        }
+                case DIJKSTRA: {
+                    auto paths = dijkstra(undigraph, combinations, only_cost, n);
+                    post_process(paths, only_cost, normal, n, global);
+                    return_count = get_tuples(paths, return_tuples);
+                    break;
+                    }
+                case BDDIJKSTRA:
+                    return_count = get_tuples(bdDijkstra(undigraph, combinations, only_cost), return_tuples);
+                    break;
+                case EDWARDMOORE:
+                    return_count = get_tuples(edwardMoore(undigraph, combinations), return_tuples);
+                    break;
+                case BELLMANFORD:
+                    return_count = get_tuples(bellmanFord(undigraph, combinations, only_cost), return_tuples);
+                    break;
+                case BINARYBFS:
+                    return_count = get_tuples(binaryBreadthFirstSearch(undigraph, combinations), return_tuples);
+                    break;
+                case OLDKSP:
+                case KSP:
+                    return_count = get_tuples(Yen(undigraph, combinations, K, heap_paths), return_tuples);
+                    break;
+                default:
+                   err << "INTERNAL: wrong function call: " << which;
+                   return;
             }
         }
 
-        post_process(paths, only_cost, normal, n, global);
-
-        if (!details) {
-            for (auto &path : paths) path = pg_graph.eliminate_details(path);
-        }
-
-        auto count = count_tuples(paths);
-
-        if (count == 0) {
+        if (return_count == 0) {
             log << "No paths found";
-            return;
         }
-
-        return_tuples = pgr_alloc(count, return_tuples);
-        return_count = (collapse_paths(&return_tuples, paths));
     } catch (AssertFailedException &except) {
         err << except.what();
     } catch (const std::pair<std::string, std::string>& ex) {
@@ -304,3 +359,6 @@ do_shortestPath(
         err << "Caught unknown exception!";
     }
 }
+
+}  // namespace drivers
+}  // namespace pgrouting

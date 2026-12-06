@@ -22,7 +22,7 @@ pgRouting 4
    :local:
    :depth: 1
 
-pgRouting 4.0
+pgRouting 4.1
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. contents:: Contents
@@ -30,6 +30,123 @@ pgRouting 4.0
    :depth: 1
 
 .. current
+
+pgRouting 4.1.0 Release Notes
+-------------------------------------------------------------------------------
+
+To see all issues & pull requests closed by this release see the
+:milestone:`4.1.0`
+
+4.1.0 Build
+...............................................................................
+
+* PostgreSQL:
+
+  Minimum requirement: 14
+
+* Boost library:
+
+  Minimum requirement: 1.74
+
+* cmake:
+
+  Minimum requirement: 3.22
+
+4.1.0 Summary of changes by function
+...............................................................................
+
+* pgr_coreNumbers
+
+  .. include:: pgr_coreNumbers.rst
+     :start-after: Version 4.1.0
+     :end-before: Description
+
+* pgr_edgeColoring
+
+  .. include:: pgr_edgeColoring.rst
+     :start-after: Version 4.1.0
+     :end-before: .. rubric
+
+* pgr_hawickCircuits
+
+  .. include:: pgr_hawickCircuits.rst
+     :start-after: Version 4.1.0
+     :end-before: .. rubric
+
+* pgr_hawickUniqueCircuits
+
+  .. include:: pgr_hawickUniqueCircuits.rst
+     :start-after: Version 4.1.0
+     :end-before: Description
+
+* pgr_makeBiconnectedPlanar
+
+  .. include:: pgr_makeBiconnectedPlanar.rst
+     :start-after: Version 4.1.0
+     :end-before: Description
+
+* pgr_maxWeightedMatch
+
+  .. include:: pgr_maxWeightedMatch.rst
+     :start-after: Version 4.1.0
+     :end-before: Description
+
+* pgr_planarFaces
+
+  .. include:: pgr_planarFaces.rst
+     :start-after: Version 4.1.0
+     :end-before: Description
+
+4.1.0 New experimental functions.
+...............................................................................
+
+* :issue:`3136`: pgr_maxWeightedMatch
+* :issue:`3140`: pgr_makeBiconnectedPlanar
+* :issue:`3142`: pgr_coreNumbers
+* :issue:`3143`: pgr_planarFaces
+* :issue:`3171`: pgr_hawickUniqueCircuits: new functionality
+
+4.1.0 Code enhancements
+...............................................................................
+
+* :issue:`3049`: Use enumeration on drivers and process.
+* :issue:`3054`: Change error message when edges_sql is empty
+* :issue:`3055`: bdDijkstra: use the shortest_path process and driver
+* :issue:`3056`: edwardMoore: use the shortest_path process and driver
+* :issue:`3060`: dagShortestPath: use the shortest_path process and driver
+* :issue:`3064`: Astar: create and use a process and driver for Astar
+* :issue:`3075`: Spanning tree: create and use a process and driver
+* :issue:`3086`: MaxFlow: create and use a process and driver
+* :issue:`3089`: edgeDisjoint and bellmanFord use shortestPath driver and
+  process
+* :issue:`3100`: Coloring: create and use a process & driver
+* :issue:`3113`: Components: Integrate into existing process/driver pair
+* :issue:`3129`: breadthFirstSearch: Reorganize into traversal
+* :issue:`3131`: binaryBreadthFirstSearch: Integrate into existing
+  process/driver pair
+* :issue:`3154`: betweennessCentrality: use allpairs/process and driver
+* :issue:`3163`: KSP & KSP WithPoints Use ShortestPath driver files
+* :issue:`3170`: pgr_hawickCircuits: wrong Boost function referenced
+* :issue:`3176`: Boost broken links
+* :issue:`3188`: pickdeliver: Create and use process/driver pair
+
+4.1.0 Bug Fixes
+...............................................................................
+
+* :issue:`3101`: pgr_edgeColoring not building graph correctly
+
+4.1.0 Requirements
+...............................................................................
+
+* :issue:`3120`: Up min requirements: Boost to 1.74 Postgres to 14 cmake to
+  3.22.
+
+pgRouting 4.0
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. contents:: Contents
+   :local:
+   :depth: 1
 
 pgRouting 4.0.3 Release Notes
 -------------------------------------------------------------------------------
@@ -118,7 +235,7 @@ To see all issues & pull requests closed by this release see the
    :local:
    :depth: 1
 
-Build
+4.0.0 Build
 ...............................................................................
 
 * C++ standard is std17

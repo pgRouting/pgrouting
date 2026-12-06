@@ -1,20 +1,12 @@
 # This file is part of the pgRouting project.
 # Copyright (c) 2007-2026 pgRouting developers
 # License: GPL-2 See https://github.com/pgRouting/pgrouting/blob/main/LICENSE
-cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.22 FATAL_ERROR)
 
 if (${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR})
     message(FATAL_ERROR "In-source builds not allowed.
     Please make a new directory (called a build directory) and run CMake from there.
     You may need to remove CMakeCache.txt." )
-endif()
-
-if(POLICY CMP0144)
-    cmake_policy(SET CMP0144 OLD)
-endif()
-
-if(POLICY CMP0148)
-    cmake_policy(SET CMP0148 OLD)
 endif()
 
 #---------------------------------------------
@@ -29,7 +21,7 @@ include(pgr/BuildType)
 #---------------------------------------------
 #---------------------------------------------
 
-project(PGROUTING VERSION 4.0.3
+project(PGROUTING VERSION 4.1.0
     LANGUAGES C CXX )
 set(PROJECT_VERSION_DEV "")
 string(TOLOWER "${PROJECT_NAME}" PROJECT_NAME_LOWER)
@@ -43,13 +35,11 @@ set(PROJECT_LIB_NAME "${PROJECT_NAME_LOWER}-${PROJECT_LIB_VERSION}")
 string(TIMESTAMP COMPILATION_DATE "%Y/%m/%d" UTC)
 
 # uncomment to show the NOTICE/WARNING of deprecated internal C functions
-# add_compile_definitions(SHOWMSG=1)
+add_compile_definitions(SHOWMSG=1)
 
-set(MINORS 4.0 3.8 3.7 3.6 3.5 3.4 3.3 3.2 3.1 3.0 2.6)
+set(MINORS 4.1 4.0 3.8 3.7 3.6 3.5 3.4 3.3 3.2 3.1 3.0 2.6)
 set(OLD_SIGNATURES
-    4.0.2
-    4.0.1
-    4.0.0
+    4.0.3 4.0.2 4.0.1 4.0.0
     3.8.0
     3.7.3 3.7.2 3.7.1 3.7.0
     3.6.3 3.6.2 3.6.1 3.6.0
@@ -75,8 +65,8 @@ include(pgr/Configure)
 #---------------------------------------------
 set(DOXYGEN_MINIMUM_VERSION "1.7")
 set(SPHINX_MINIMUM_VERSION "4.0")
-set(POSTGRESQL_MINIMUM_VERSION "13")
-set(BOOST_MINIMUM_VERSION "1.56.0")
+set(POSTGRESQL_MINIMUM_VERSION "14")
+set(BOOST_MINIMUM_VERSION "1.74.0")
 set(POSTGIS_MINIMUM_VERSION "3.0.0")
 
 message(STATUS "DOXYGEN_MINIMUM_VERSION=${DOXYGEN_MINIMUM_VERSION}")
@@ -95,7 +85,12 @@ endif()
 # Boost
 #---------------------------------------------
 
-find_package(Boost ${BOOST_MINIMUM_VERSION} MODULE REQUIRED)
+if (POLICY CMP0167)
+    cmake_policy(SET CMP0167 NEW)
+    find_package(Boost CONFIG)
+else (POLICY CMP0167)
+    find_package(Boost ${BOOST_MINIMUM_VERSION} REQUIRED)
+endif (POLICY CMP0167)
 
 if (Boost_FOUND OR Boost_INCLUDE_DIR)
     include_directories(SYSTEM ${Boost_INCLUDE_DIRS})

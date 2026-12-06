@@ -24,9 +24,18 @@ INCLUDE_ORDER="
 -build/include_order:include/cpp_common/get_data.hpp,
 -build/include_order:src/cpp_common/report_messages.cpp,
 -build/include_order:src/dijkstra/shortestPath_process.cpp,
+-build/include_order:src/dijkstra/shortestPathWithPoints_process.cpp,
 -build/include_order:src/metrics/metrics_process.cpp,
 -build/include_order:src/ordering/ordering_process.cpp,
--build/include_order:src/allpairs/allpairs_process.cpp"
+-build/include_order:src/astar/astar_process.cpp,
+-build/include_order:src/max_flow/maxFlow_process.cpp,
+-build/include_order:src/spanningTree/spanningTree_process.cpp,
+-build/include_order:src/allpairs/allpairs_process.cpp,
+-build/include_order:src/pickDeliver/vrp_process.cpp,
+-build/include_order:src/circuits/circuits_process.cpp,
+-build/include_order:src/ksp/kPaths_process.cpp,
+-build/include_order:src/ksp/kPathsWithPoints_process.cpp,
+-build/include_order:src/coloring/coloring_process.cpp"
 
 if test -z "$DIRECTORY"; then
     echo "--------------------"

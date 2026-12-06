@@ -63,8 +63,12 @@ This Release Contributors
 Individuals in this release |release| (in alphabetical order)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Ashish Kumar,
 Ko Nagase,
+Mayur Galhate,
+Mohit Rawat,
 Regina Obe,
+Sakir Ahmed,
 Vicky Vergara
 
 And all the people that give us a little of their time making comments, finding
@@ -146,6 +150,7 @@ Mario Basa,
 Martin Wiesenhaan,
 Maxim Dubinin,
 Maoguang Wang,
+Mayur Galhate,
 Mohamed Bakli,
 Mohamed Zia,
 Mohit Rawat,
@@ -156,6 +161,7 @@ Razequl Islam,
 Regina Obe,
 Rohith Reddy,
 Saloni Kumari,
+Sakir Ahmed,
 Sarthak Agarwal,
 Shobhit Chaurasia,
 Sourabh Garg,

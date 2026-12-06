@@ -3,11 +3,106 @@ To read all history of releases go to the latest [release notes](https://docs.pg
 # pgRouting 4
 
 
+## pgRouting 4.1
+
+
+
+### pgRouting 4.1.0 Release Notes
+
+To see all issues & pull requests closed by this release see the
+[#4.1.0](https://github.com/pgRouting/pgrouting/issues?utf8=%E2%9C%93&q=milestone%3A%22Release%204.1.0%22)
+
+4.1.0 Build
+
+* PostgreSQL:
+
+  Minimum requirement: 14
+
+* Boost library:
+
+  Minimum requirement: 1.74
+
+* cmake:
+
+  Minimum requirement: 3.22
+
+4.1.0 Summary of changes by function
+
+* pgr_coreNumbers
+
+  * New experimental function.
+
+* pgr_edgeColoring
+
+  * Fix the way it builds the graph
+
+* pgr_hawickCircuits
+
+  * New optional parameters: ``min_depth``, ``max_depth``, ``self_loops`` and
+    ``u_turn_on_edge``.
+  * New signatures to select starting vertices.
+  * Deprecated signature: ``pgr_hawickCircuits(text)``.
+
+* pgr_hawickUniqueCircuits
+
+  * New experimental function.
+
+* pgr_makeBiconnectedPlanar
+
+  * New experimental function.
+
+* pgr_maxWeightedMatch
+
+  * New experimental function.
+
+* pgr_planarFaces
+
+  * New experimental function.
+
+4.1.0 New experimental functions.
+
+* [#3136](https://github.com/pgRouting/pgrouting/issues/3136): pgr_maxWeightedMatch
+* [#3140](https://github.com/pgRouting/pgrouting/issues/3140): pgr_makeBiconnectedPlanar
+* [#3142](https://github.com/pgRouting/pgrouting/issues/3142): pgr_coreNumbers
+* [#3143](https://github.com/pgRouting/pgrouting/issues/3143): pgr_planarFaces
+* [#3171](https://github.com/pgRouting/pgrouting/issues/3171): pgr_hawickUniqueCircuits: new functionality
+
+4.1.0 Code enhancements
+
+* [#3049](https://github.com/pgRouting/pgrouting/issues/3049): Use enumeration on drivers and process.
+* [#3054](https://github.com/pgRouting/pgrouting/issues/3054): Change error message when edges_sql is empty
+* [#3055](https://github.com/pgRouting/pgrouting/issues/3055): bdDijkstra: use the shortest_path process and driver
+* [#3056](https://github.com/pgRouting/pgrouting/issues/3056): edwardMoore: use the shortest_path process and driver
+* [#3060](https://github.com/pgRouting/pgrouting/issues/3060): dagShortestPath: use the shortest_path process and driver
+* [#3064](https://github.com/pgRouting/pgrouting/issues/3064): Astar: create and use a process and driver for Astar
+* [#3075](https://github.com/pgRouting/pgrouting/issues/3075): Spanning tree: create and use a process and driver
+* [#3086](https://github.com/pgRouting/pgrouting/issues/3086): MaxFlow: create and use a process and driver
+* [#3089](https://github.com/pgRouting/pgrouting/issues/3089): edgeDisjoint and bellmanFord use shortestPath driver and
+  process
+* [#3100](https://github.com/pgRouting/pgrouting/issues/3100): Coloring: create and use a process & driver
+* [#3113](https://github.com/pgRouting/pgrouting/issues/3113): Components: Integrate into existing process/driver pair
+* [#3129](https://github.com/pgRouting/pgrouting/issues/3129): breadthFirstSearch: Reorganize into traversal
+* [#3131](https://github.com/pgRouting/pgrouting/issues/3131): binaryBreadthFirstSearch: Integrate into existing
+  process/driver pair
+* [#3154](https://github.com/pgRouting/pgrouting/issues/3154): betweennessCentrality: use allpairs/process and driver
+* [#3163](https://github.com/pgRouting/pgrouting/issues/3163): KSP & KSP WithPoints Use ShortestPath driver files
+* [#3170](https://github.com/pgRouting/pgrouting/issues/3170): pgr_hawickCircuits: wrong Boost function referenced
+* [#3176](https://github.com/pgRouting/pgrouting/issues/3176): Boost broken links
+* [#3188](https://github.com/pgRouting/pgrouting/issues/3188): pickdeliver: Create and use process/driver pair
+
+4.1.0 Bug Fixes
+
+* [#3101](https://github.com/pgRouting/pgrouting/issues/3101): pgr_edgeColoring not building graph correctly
+
+4.1.0 Requirements
+
+* [#3120](https://github.com/pgRouting/pgrouting/issues/3120): Up min requirements: Boost to 1.74 Postgres to 14 cmake to
+  3.22.
+
 ## pgRouting 4.0
 
 
-
-### pgRouting 4.0.3 Release Notes
+<details> <summary>pgRouting 4.0.3 Release Notes</summary>
 
 4.0.3 Bug fixes
 
@@ -85,7 +180,7 @@ To see all issues & pull requests closed by this release see the
 [#4.0.0](https://github.com/pgRouting/pgrouting/issues?utf8=%E2%9C%93&q=milestone%3A%22Release%204.0.0%22)
 
 
-Build
+4.0.0 Build
 
 * C++ standard is std17
 

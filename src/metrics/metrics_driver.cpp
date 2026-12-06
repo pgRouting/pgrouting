@@ -36,21 +36,26 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <cstdint>
 
 #include "cpp_common/pgdata_getters.hpp"
-#include "cpp_common/assert.hpp"
 
 #include "metrics/bandwidth.hpp"
+
+namespace pgrouting {
+namespace drivers {
 
 uint64_t
 do_metrics(
         const std::string &edges_sql,
-        int which,
+        Which which,
 
         std::ostringstream &log,
         std::ostringstream &err) {
     std::string hint;
 
     try {
-        pgassert(!edges_sql.empty());
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
+            return 0;
+        }
 
         using pgrouting::pgget::get_edges;
         using pgrouting::UndirectedGraph;
@@ -73,8 +78,14 @@ do_metrics(
 
         uint64_t result = 0;
 
-        if (which == 0) {
-            result = pgrouting::metrics::bandwidth(undigraph);
+        switch (which) {
+            case BANDWIDTH:
+                {
+                    result = pgrouting::metrics::bandwidth(undigraph);
+                    break;
+                }
+            default:
+                break;
         }
 
         return result;
@@ -93,3 +104,6 @@ do_metrics(
     }
     return 0;
 }
+
+}  // namespace drivers
+}  // namespace pgrouting

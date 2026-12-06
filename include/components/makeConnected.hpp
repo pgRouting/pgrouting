@@ -50,56 +50,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 namespace pgrouting {
 namespace functions {
 
-template < class G >
-class Pgr_makeConnected : public pgrouting::Pgr_messages {
- public:
-     typedef typename G::V V;
-     typedef typename G::E E;
-     typedef typename G::E_i E_i;
-     std::vector<II_t_rt> makeConnected(G &graph) {
-                   return generatemakeConnected(graph);
-     }
+std::vector<II_t_rt>
+makeConnected(pgrouting::UndirectedGraph &graph);
 
- private:
-      std::vector< II_t_rt > generatemakeConnected(G &graph ) {
-      std::vector<size_t> component(boost::num_vertices(graph.graph));
-      auto comp = boost::connected_components(graph.graph, &component[0]);
-      comp--;
-      auto edgeCount = boost::num_edges(graph.graph);
-      size_t newEdge = 0;
-      log << "Number of Components before: " << boost::connected_components(graph.graph, &component[0]) << "\n";
-      size_t i = 0;
-
-      /* abort in case of an interruption occurs (e.g. the query is being cancelled) */
-      CHECK_FOR_INTERRUPTS();
-      try {
-         boost::make_connected(graph.graph);
-      } catch (boost::exception const& ex) {
-         (void)ex;
-         throw;
-      } catch (std::exception &e) {
-         (void)e;
-         throw;
-      } catch (...) {
-         throw;
-      }
-
-      log << "Number of Components after: " << boost::connected_components(graph.graph, &component[0]) << "\n";
-      E_i  ei, ei_end;
-      std::vector< II_t_rt > results(comp);
-      for (boost::tie(ei, ei_end) = edges(graph.graph); ei != ei_end; ++ei) {
-              int64_t src = graph[graph.source(*ei)].id;
-              int64_t tgt = graph[graph.target(*ei)].id;
-              log<< "src:" << src<< "tgt:" << tgt <<"\n";
-              if (newEdge >= edgeCount) {
-                   results[i] = {{src}, {tgt}};
-                   i++;
-              }
-              newEdge++;
-          }
-      return results;
-      }
-};
 }  // namespace functions
 }  // namespace pgrouting
 

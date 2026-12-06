@@ -40,29 +40,28 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <utility>
 #include <cstdint>
 
+#include "cpp_common/base_graph.hpp"
 #include "cpp_common/pgdata_getters.hpp"
-#include "cpp_common/assert.hpp"
+#include "cpp_common/utilities.hpp"
 #include "cpp_common/to_postgres.hpp"
+#include "cpp_common/undirectedNoCostBG.hpp"
 
 #include "ordering/sloanOrdering.hpp"
 #include "ordering/kingOrdering.hpp"
 #include "ordering/cuthillMckeeOrdering.hpp"
 #include "ordering/topologicalSort.hpp"
+#include "components/components.hpp"
+#include "max_flow/maximumcardinalitymatching.hpp"
+#include "max_flow/maxWeightedMatching.hpp"
 
-template <typename G, typename Func>
-void
-process(const std::vector<Edge_t> &edges, G &graph, Func ordering,
-        size_t &return_count,
-        int64_t* &return_tuples) {
-    using pgrouting::to_postgres::get_vertexId;
-    graph.insert_edges(edges);
-    auto results = ordering(graph);
-    get_vertexId(graph, results, return_count, return_tuples);
-}
+namespace pgrouting {
+namespace drivers {
 
 void
 do_ordering(
         const std::string &edges_sql,
+        bool directed,
+
         Which which,
 
         int64_t *&return_tuples,
@@ -72,62 +71,120 @@ do_ordering(
         std::ostringstream &notice,
         std::ostringstream &err) {
     std::string hint = "";
+    return_tuples = nullptr;
+    return_count = 0;
 
     try {
-        pgassert(!edges_sql.empty());
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
+            return;
+        }
 
         using pgrouting::pgget::get_edges;
-        using pgrouting::UndirectedGraph;
+        using pgrouting::pgget::get_basic_edges;
+        using pgrouting::to_postgres::get_vertexId;
+        using pgrouting::to_postgres::get_identifiers;
+
+
         using pgrouting::DirectedGraph;
+        using pgrouting::UndirectedGraph;
+        using pgrouting::graph::UndirectedNoCostsBG;
+        using pgrouting::graph::UndirectedHasCostBG;
 
         using pgrouting::functions::sloanOrdering;
         using pgrouting::functions::kingOrdering;
         using pgrouting::functions::cuthillMckeeOrdering;
         using pgrouting::functions::topologicalSort;
-
+        using pgrouting::algorithms::bridges;
+        using pgrouting::algorithms::articulationPoints;
+        using pgrouting::flow::maxCardinalityMatch;
+        using pgrouting::functions::maxWeightedMatch;
 
         hint = edges_sql;
-        auto edges = get_edges(edges_sql, true, false);
-        if (edges.empty()) {
+        auto bedges = (which == MAXCARDINALITYMATCH)? get_basic_edges(edges_sql) : std::vector<Edge_bool_t>();
+        auto edges  = (which != MAXCARDINALITYMATCH)? get_edges(edges_sql, true, false) : std::vector<Edge_t>();
+        auto no_edges = (which == MAXCARDINALITYMATCH)? bedges.empty() : edges.empty();
+
+        if (no_edges) {
             notice << "No edges found";
-            log << hint;
+            log << edges_sql;
             return;
         }
+
         hint = "";
 
 
-        auto vertices = which == 0 || which == 2?
+        /*
+         * Decide which algorithms needs extract vertices
+         */
+        auto vertices = which == SLOAN || which == KING?
             pgrouting::extract_vertices(edges)
             : std::vector<pgrouting::Basic_vertex>();
 
-        UndirectedGraph undigraph = which < 11? UndirectedGraph(vertices) : UndirectedGraph();
-        DirectedGraph digraph = which >= 11? DirectedGraph(vertices) : DirectedGraph();;
+        /*
+         * Initialize the graphs
+         * No need to use extract_vertices on directed graph, because
+         * SLOAN & KING are for undirected graph
+         */
+        UndirectedGraph undigraph = vertices.empty()? UndirectedGraph() : UndirectedGraph(vertices);
+        DirectedGraph digraph;
+        UndirectedHasCostBG wgraph;
+        UndirectedNoCostsBG bgraph = (which == MAXCARDINALITYMATCH)?
+            UndirectedNoCostsBG(bedges)
+            :  UndirectedNoCostsBG(std::vector<Edge_bool_t>());
 
+        std::vector<typename UndirectedGraph::V> undi_results;
+        std::vector<typename DirectedGraph::V> di_results;
 
-        switch (which) {
-            case SLOAN: {
-                            process(edges, undigraph, &sloanOrdering, return_count, return_tuples);
-                            break;
-                        }
-            case CUTCHILL: {
-                               process(edges, undigraph, &cuthillMckeeOrdering, return_count, return_tuples);
-                               break;
-                           }
-            case KING: {
-                           process(edges, undigraph, &kingOrdering, return_count, return_tuples);
-                           break;
-                       }
-            case TOPOSORT: {
-                               process(edges, digraph, &topologicalSort, return_count, return_tuples);
-                               break;
-                           }
-            default:
-                           break;
+        if (directed) {
+            digraph.insert_edges(edges);
+            switch (which) {
+                case TOPOSORT:
+                    get_vertexId(digraph, topologicalSort(digraph), return_count, return_tuples);
+                    break;
+                default:
+                    err << "ordering_driver.cpp: Unknown function with name '" << get_name(which)
+                        << "' for directed graph";
+                    return;
+            }
+        } else {
+            if (which == MAXWEIGHTMATCH) {
+                wgraph.insert_maxCost_edge_no_parallel_no_loop(edges);
+            } else if (which != MAXCARDINALITYMATCH) {
+                undigraph.insert_edges(edges);
+            }
+
+            switch (which) {
+                case SLOAN:
+                    get_vertexId(undigraph, sloanOrdering(undigraph), return_count, return_tuples);
+                    break;
+                case CUTCHILL:
+                    get_vertexId(undigraph, cuthillMckeeOrdering(undigraph), return_count, return_tuples);
+                    break;
+                case KING:
+                    get_vertexId(undigraph, kingOrdering(undigraph), return_count, return_tuples);
+                    break;
+                case ARTICULATIONPOINTS:
+                    return_count = get_identifiers(articulationPoints(undigraph), return_tuples);
+                    break;
+                case BRIDGES:
+                    return_count = get_identifiers(bridges(undigraph), return_tuples);
+                    break;
+                case MAXCARDINALITYMATCH:
+                    return_count = get_identifiers(maxCardinalityMatch(bgraph), return_tuples);
+                    break;
+                case MAXWEIGHTMATCH:
+                    return_count = get_identifiers(maxWeightedMatch(wgraph), return_tuples);
+                    break;
+                default:
+                    err << "ordering_driver.cpp: Unknown function with name '" << get_name(which)
+                        << "' for undirected graph";
+                    return;
+            }
         }
 
         if (return_count == 0) {
             notice << "No results found";
-            return;
         }
     } catch (AssertFailedException &except) {
         err << except.what();
@@ -143,3 +200,6 @@ do_ordering(
         err << "Caught unknown exception!";
     }
 }
+
+}  // namespace drivers
+}  // namespace pgrouting

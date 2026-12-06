@@ -39,18 +39,16 @@ extern "C" {
 #include <sstream>
 
 #include "cpp_common/report_messages.hpp"
+#include "cpp_common/utilities.hpp"
 #include "cpp_common/assert.hpp"
+#include "cpp_common/alloc.hpp"
+
 #include "drivers/ordering_driver.hpp"
 
-/**
- which = 0 -> sloan
- which = 1 -> cuthillmckee
- which = 2 -> king
 
- This is c++ code, linked as C code, because pgr_process_foo is called from C code
- */
 void pgr_process_ordering(
         const char* edges_sql,
+        bool directed,
         enum Which which,
         int64_t **result_tuples,
         size_t *result_count) {
@@ -64,31 +62,18 @@ void pgr_process_ordering(
     std::ostringstream notice;
 
     clock_t start_t = clock();
-    do_ordering(
+    pgrouting::drivers::do_ordering(
             edges_sql? edges_sql : "",
+            directed,
             which,
             (*result_tuples), (*result_count),
             log, notice, err);
 
-    switch (which) {
-        case SLOAN:
-            time_msg(std::string(" processing pgr_sloanOrdering").c_str(), start_t, clock());
-            break;
-        case CUTCHILL:
-            time_msg(std::string(" processing pgr_cuthillMckeeOrdering").c_str(), start_t, clock());
-            break;
-        case KING:
-            time_msg(std::string(" processing pgr_kingOrdering").c_str(), start_t, clock());
-            break;
-        case TOPOSORT:
-            time_msg(std::string(" processing pgr_topologicalSort").c_str(), start_t, clock());
-            break;
-        default:
-            break;
-    }
+    auto name = std::string("PROCESS: processing ") + pgrouting::get_name(which);
+    time_msg(name.c_str(), start_t, clock());
 
     if (!err.str().empty() && (*result_tuples)) {
-        if (*result_tuples) pfree(*result_tuples);
+        pfree(*result_tuples);
         (*result_tuples) = nullptr;
         (*result_count) = 0;
     }

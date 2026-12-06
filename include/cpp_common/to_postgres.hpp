@@ -27,15 +27,23 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #pragma once
 
 #include <vector>
+#include <deque>
+#include <map>
 #include <cstddef>
 
+#include "c_common/enums.h"
 #include "c_types/contractionHierarchies_rt.h"
 #include "c_types/iid_t_rt.h"
+#include "c_types/ii_t_rt.h"
 #include "c_types/routes_t.h"
+#include "c_types/path_rt.h"
+#include "c_types/mst_rt.h"
+#include "c_types/flow_t.h"
 
 #include "cpp_common/path.hpp"
 #include "cpp_common/base_graph.hpp"
 #include "cpp_common/alloc.hpp"
+#include "cpp_common/circuits_t.hpp"
 #include "cpp_common/identifiers.hpp"
 
 
@@ -47,6 +55,88 @@ namespace detail {
 size_t count_rows(const std::vector<std::vector<double>>&);
 
 }  // namespace detail
+
+/**
+ * @brief Via Routes save on a C array
+ */
+size_t get_viaRoute(std::deque<pgrouting::Path>&, Routes_t**);
+
+/**
+ * @brief get tuples from a Path to a Path_rt
+ */
+size_t get_tuples(const std::deque<pgrouting::Path>&, Path_rt*&);
+
+/**
+ * @brief get tuples from a Path to a MST_rt
+ */
+size_t get_tuples(const std::deque<pgrouting::Path>&, MST_rt*&);
+
+/**
+ * @brief get tuples for Flow_t
+ */
+size_t get_tuples(const std::vector<Flow_t>&, Flow_t*&);
+
+/**
+ * @brief get tuples for Path_rt
+ */
+size_t
+get_tuples(std::vector<Path_rt>&, const std::vector<Edge_t>&, Path_rt*&);
+
+/**
+ * @brief get tuples from a set of arc-distinct circuits to a Path_rt
+ */
+size_t
+get_tuples(
+        const pgrouting::types::Circuits&,
+        Path_rt*&,
+        Which);
+
+size_t
+get_tuples(const std::vector<II_t_rt>&, II_t_rt*&);
+
+size_t
+get_tuples(std::vector<std::vector<int64_t>>&, II_t_rt*&);
+
+/**
+ * @brief get tuples for IID_t_rt
+ */
+size_t
+get_tuples(const std::vector<IID_t_rt>&, IID_t_rt*&);
+
+/**
+ * @brief get tuples for spanning tree driver
+ */
+size_t get_tuples(
+        const std::vector<MST_rt>&,
+        const std::deque<pgrouting::Path>&,
+        const std::vector<std::map<int64_t, int64_t>>&,
+        MST_rt*&);
+
+/**
+ * @brief get tuples from a vector of MST_rt to a MST_rt
+ */
+size_t get_tuples(const std::vector<MST_rt>&, MST_rt*&);
+
+/**
+ * @brief get tuples from Identifiers
+ */
+template <class T>
+size_t get_identifiers(
+        const Identifiers<T> &ids,
+        int64_t* &tuples) {
+    pgassert(!tuples);
+
+    auto count = ids.size();
+    if (count == 0) return 0;
+
+    tuples = pgrouting::pgr_alloc(count, tuples);
+
+    size_t i = 0;
+    for (const auto &id : ids) {
+        tuples[i++] = id;
+    }
+    return count;
+}
 
 /** @brief Vector of vertices id are saved on a C array
  *
@@ -77,8 +167,8 @@ void get_vertexId(
  *
  * @param[in] graph Created graph with the base Graph
  * @param[in] results results[i] -> the ith element of the vector contains the results
- * @param[out] result_count The size of the vector
- * @param[out] result_tuples The C array of <bigint, bigint, float>
+ * @param[out] tupcount The size of the vector
+ * @param[out] tuples The C array of <bigint, bigint, float>
  *
  * <bigint, bigint, float> =  < i , 0, results[i] >
  *
@@ -88,19 +178,20 @@ template <class G>
 void vector_to_tuple(
             const G &graph,
             const std::vector<double> results,
-            size_t &result_count,
-            IID_t_rt **result_tuples) {
-    result_count = results.size();
-    *result_tuples = pgrouting::pgr_alloc(result_count, (*result_tuples));
+            size_t &tupcount,
+            IID_t_rt *&tuples) {
+    tupcount = results.size();
+    tuples = pgrouting::pgr_alloc(tupcount, (tuples));
 
     size_t seq = 0;
+    constexpr double kDirectedCostFactor{2.0};
     for (typename G::V v_i = 0; v_i < graph.num_vertices(); ++v_i) {
-        (*result_tuples)[seq].from_vid = graph[v_i].id;
+        (tuples)[seq].from_vid = graph[v_i].id;
         /*
          * These 2 lines are specifically for pgr_betweennessCentrality
          */
-        (*result_tuples)[seq].to_vid = 0;
-        (*result_tuples)[seq].cost = graph.is_directed()? results[v_i] / 2.0 : results[v_i];
+        (tuples)[seq].to_vid = 0;
+        (tuples)[seq].cost = graph.is_directed()? results[v_i] / kDirectedCostFactor : results[v_i];
         seq++;
     }
 }
@@ -205,11 +296,6 @@ void graph_to_tuple(
         ++sequence;
     }
 }
-
-/*
- * @brief Via Routes save on a C array
- */
-size_t get_viaRoute(std::deque<pgrouting::Path>&, Routes_t**);
 
 }  // namespace to_postgres
 }  // namespace pgrouting
