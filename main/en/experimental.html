@@ -7,15 +7,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Experimental Functions &#8212; pgRouting Manual (4.0)</title>
+    <title>Experimental Functions &#8212; pgRouting Manual (4.1)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4a28828c" />
-    <script src="_static/documentation_options.js?v=288f007c"></script>
+    <script src="_static/documentation_options.js?v=97194caa"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="_static/page_history.js?v=ee02e9fc"></script>
+    <script src="_static/page_history.js?v=6d6cd173"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -44,7 +44,7 @@
 
         <a class="brand" href="index.html">
           pgRouting</a>
-        <span class="navbar-text pull-left"><b>v4.0</b></span>
+        <span class="navbar-text pull-left"><b>v4.1</b></span>
 
         <div class="nav-collapse">
           <ul class="nav">
@@ -183,6 +183,8 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="pgr_maxFlowMinCost.html"><span class="doc">pgr_maxFlowMinCost - Experimental</span></a> - Details of flow and cost on edges.</p></li>
 <li><p><a class="reference internal" href="pgr_maxFlowMinCost_Cost.html"><span class="doc">pgr_maxFlowMinCost_Cost - Experimental</span></a> - Only the Min Cost calculation.</p></li>
+<li><p><a class="reference internal" href="pgr_maxWeightedMatch.html"><span class="doc">pgr_maxWeightedMatch - Experimental</span></a> - Calculates a maximum weighted matching in a
+graph.</p></li>
 </ul>
 <p><a class="reference internal" href="chinesePostmanProblem-family.html"><span class="doc">Chinese Postman Problem - Family of functions</span></a></p>
 <ul class="simple">
@@ -227,10 +229,23 @@ acyclic graph.</p></li>
 <li><p><a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimental</span></a> - Calculates relative betweenness centrality
 using Brandes Algorithm</p></li>
 <li><p><a class="reference internal" href="pgr_bandwidth.html"><span class="doc">pgr_bandwidth - Experimental</span></a> - Computes the bandwidth of a graph.</p></li>
+<li><p><a class="reference internal" href="pgr_coreNumbers.html"><span class="doc">pgr_coreNumbers - Experimental</span></a> - Computes the core number of each vertex.</p></li>
 </ul>
 <p><a class="reference internal" href="TRSP-family.html"><span class="doc">TRSP - Family of functions</span></a></p>
 <ul class="simple">
 <li><p><a class="reference internal" href="pgr_turnRestrictedPath.html"><span class="doc">pgr_turnRestrictedPath - Experimental</span></a> - Routing with restrictions.</p></li>
+</ul>
+<p><a class="reference internal" href="planar-family.html"><span class="doc">Planar - Family of functions</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimental</span></a> - Returns a boolean depending upon the planarity of the graph.</p></li>
+<li><p><a class="reference internal" href="pgr_makeBiconnectedPlanar.html"><span class="doc">pgr_makeBiconnectedPlanar - Experimental</span></a> - Returns edges to add to a planar graph to make each connected component biconnected.</p></li>
+<li><p><a class="reference internal" href="pgr_planarFaces.html"><span class="doc">pgr_planarFaces - Experimental</span></a> - Identifies the faces of a planar embedding and lists
+every edge-face incidence for an undirected graph.</p></li>
+</ul>
+<p><a class="reference internal" href="circuits-family.html"><span class="doc">Circuits - Family of Functions</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_hawickCircuits.html"><span class="doc">pgr_hawickCircuits - Experimental</span></a> - Hawick’s circuits algorithm.</p></li>
+<li><p><a class="reference internal" href="pgr_hawickUniqueCircuits.html"><span class="doc">pgr_hawickUniqueCircuits - Experimental</span></a> - Hawick’s unique circuits algorithm.</p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
@@ -257,18 +272,11 @@ using Brandes Algorithm</p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
-<p class="rubric">Planar Family</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimental</span></a></p></li>
-</ul>
-<div class="toctree-wrapper compound">
-</div>
 <p class="rubric">Miscellaneous Algorithms</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="pgr_lengauerTarjanDominatorTree.html"><span class="doc">pgr_lengauerTarjanDominatorTree - Experimental</span></a></p></li>
 <li><p><a class="reference internal" href="pgr_stoerWagner.html"><span class="doc">pgr_stoerWagner - Experimental</span></a></p></li>
 <li><p><a class="reference internal" href="pgr_transitiveClosure.html"><span class="doc">pgr_transitiveClosure - Experimental</span></a></p></li>
-<li><p><a class="reference internal" href="pgr_hawickCircuits.html"><span class="doc">pgr_hawickCircuits - Experimental</span></a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
@@ -295,7 +303,7 @@ using Brandes Algorithm</p></li>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Last updated on Nov 24, 2026.<br/>
+      Last updated on Dec 06, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

@@ -1,0 +1,626 @@
+
+
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>pgr_planarFaces – Experimentell &#8212; pgRouting Manual (4.1)</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4a28828c" />
+    <script src="_static/documentation_options.js?v=dc76851c"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/page_history.js?v=6d6cd173"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" />
+    <link rel="next" title="Kretsar – funktionsfamilj" href="circuits-family.html" />
+    <link rel="prev" title="pgr_makeBiconnectedPlanar – Experimentell" href="pgr_makeBiconnectedPlanar.html" />
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script type="text/javascript" src="_static/js/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery-fix.js"></script>
+<script type="text/javascript" src="_static/bootstrap-2.3.2/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="_static/bootstrap-sphinx.js"></script>
+
+  </head><body>
+
+  <div id="navbar" class="navbar navbar-fixed-top">
+    <div class="navbar-inner">
+      <div class="container">
+        <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
+        <button class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+
+        <a class="brand" href="index.html">
+          pgRouting</a>
+        <span class="navbar-text pull-left"><b>v4.1</b></span>
+
+        <div class="nav-collapse">
+          <ul class="nav">
+            <li class="divider-vertical"></li>
+            
+            
+              <li class="dropdown globaltoc-container">
+  <a role="button"
+     id="dLabelGlobalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="index.html">Site <b class="caret"></b></a>
+  <ul class="dropdown-menu globaltoc"
+      role="menu"
+      aria-labelledby="dLabelGlobalToc"><ul>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-introduction.html">Introduktion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Support</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sampledata.html">Exempeldata</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-concepts.html">pgRouting-koncept</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="routingFunctions.html">Funktionsfamiljer</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="proposed.html">Föreslagna funktioner</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="experimental.html">Experimentella funktioner</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">Versionsinformation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrationsguide</a></li>
+</ul>
+</ul>
+</li>
+              
+                <li class="dropdown">
+  <a role="button"
+     id="dLabelLocalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="#">Page <b class="caret"></b></a>
+  <ul class="dropdown-menu localtoc"
+      role="menu"
+      aria-labelledby="dLabelLocalToc"><ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> – Experimentell</a><ul>
+<li><a class="reference internal" href="#description">Beskrivning</a></li>
+<li><a class="reference internal" href="#signatures">Underskrifter</a></li>
+<li><a class="reference internal" href="#parameters">Parametrar</a></li>
+<li><a class="reference internal" href="#inner-queries">Inre frågor</a><ul>
+<li><a class="reference internal" href="#edges-sql">Kanter SQL</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#result-columns">Resultat kolumner</a></li>
+<li><a class="reference internal" href="#additional-examples">Ytterligare exempel</a><ul>
+<li><a class="reference internal" href="#non-planar-graphs">Icke-plana grafer</a></li>
+<li><a class="reference internal" href="#planarity-of-loops">Planaritet för slingor</a></li>
+<li><a class="reference internal" href="#triangular-graphs">Triangulära grafer</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#see-also">Se även</a></li>
+</ul>
+</li>
+</ul>
+</ul>
+</li>
+              
+            
+            
+              
+                
+  <li>
+    <a href="pgr_makeBiconnectedPlanar.html" title="Previous Chapter: pgr_makeBiconnectedPlanar – Experimentell"><span class="icon-chevron-left visible-tablet"></span><span class="hidden-sm hidden-tablet">&laquo; pgr_makeBicon...</span>
+    </a>
+  </li>
+  <li>
+    <a href="circuits-family.html" title="Next Chapter: Kretsar – funktionsfamilj"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">Kretsar – fun... &raquo;</span>
+    </a>
+  </li>
+              
+            
+            
+            
+            
+              <li></li>
+            
+          </ul>
+
+          
+            
+<form class="navbar-form navbar-right" action="search.html" method="get">
+ <div class="form-group">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+ </div>
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="container">
+    <div class="row">
+        <div class="body span12 content" role="main">
+            <script> document.write(get_history('pgr_planarFaces','sv'));  </script>
+            
+  <div class="line-block" id="index-0">
+<div class="line"><br /></div>
+</div>
+<section id="pgr-planarfaces-experimental">
+<h1><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> – Experimentell<a class="headerlink" href="#pgr-planarfaces-experimental" title="Länk till denna rubrik">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> – Identifierar ytorna i en plan inbäddning och listar varje incidens mellan kant och yta för en oriktad graf.</p>
+<div class="admonition-experimental admonition">
+<p class="admonition-title">Experiment</p>
+<div class="admonition warning">
+<p class="admonition-title">Varning</p>
+<p>Möjlig serverkrasch</p>
+<ul class="simple">
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Varning</p>
+<p>Experimentella funktioner</p>
+<ul class="simple">
+<li><p>De är inte officiellt i den aktuella versionen.</p></li>
+<li><p>De kommer troligen inte att officiellt vara en del av nästa utgåva:</p>
+<ul>
+<li><p>Funktionerna får inte använda sig av ANY-INTEGER och ANY-NUMERICAL</p></li>
+<li><p>Namnet kan komma att ändras.</p></li>
+<li><p>Signaturen kan komma att ändras.</p></li>
+<li><p>Funktionaliteten kan komma att ändras.</p></li>
+<li><p>pgTap-tester kan saknas.</p></li>
+<li><p>Kan behöva c/c++ granskning.</p></li>
+<li><p>Eventuell dokumentation kan behöva skrivas om.</p></li>
+<li><p>Det kan behövas mycket feedback från samhället.</p></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p class="rubric">Tillgänglighet</p>
+<p class="rubric">Version 4.1.0</p>
+<ul class="simple">
+<li><p>Ny experimentell funktion.</p></li>
+</ul>
+<section id="description">
+<h2>Beskrivning<a class="headerlink" href="#description" title="Länk till denna rubrik">¶</a></h2>
+<p>I en plan inbäddning ritas grafen i planet så att kanter endast möts vid hörnpunkter. En yta är ett maximalt sammanhängande område i planet som begränsas av kanter.</p>
+<p>Varje begränsad yta är en cykel av kanter som omsluter ett inre område. Den yttre ytan, även kallad den obegränsade ytan, är området utanför den yttersta cykeln.</p>
+<p>När en inbäddning är fastställd har varje oriktad kant en vänster- och en högersida när den genomlöps i den riktning som inbäddningen anger runt varje hörnpunkt.</p>
+<p>I en sammanhängande plan oriktad graf skiljer varje kant exakt två ytor åt och bidrar därför med en rad till vänster och en till höger.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> returnerar dessa incidenser: <code class="docutils literal notranslate"><span class="pre">face_id</span></code> namnger ytan, <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> är gränskanten och <code class="docutils literal notranslate"><span class="pre">side</span></code> är <code class="docutils literal notranslate"><span class="pre">1</span></code> (vänster) eller <code class="docutils literal notranslate"><span class="pre">2</span></code> (höger) i förhållande till inbäddningen.</p>
+<p>Funktionen beräknar först en plan inbäddning med planaritetstestet Boyer-Myrvold och genomlöper sedan ytor med Boost <code class="docutils literal notranslate"><span class="pre">planar_face_traversal</span></code>.</p>
+<p class="rubric">Egenskaper</p>
+<ul class="simple">
+<li><p>Fungerar för oledade grafer.</p></li>
+<li><p>Loops and parallel edges are preserved.</p></li>
+<li><p>Kostnader ignoreras</p>
+<ul>
+<li><p>They are used to determine the existence of an edge</p></li>
+</ul>
+</li>
+<li><p>När grafen inte är plan avges ett <code class="docutils literal notranslate"><span class="pre">ERROR</span></code></p>
+<ul>
+<li><p>Kör först <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a></p></li>
+</ul>
+</li>
+<li><p>Varje hörnpunkt får exakt ett kärntal</p></li>
+<li><p>Resultat:</p>
+<ul>
+<li><p>Resultatet har en rad per par av kant och sida</p>
+<ul>
+<li><p>En graf med <span class="math notranslate nohighlight">\(|E|\)</span> kanter ger <span class="math notranslate nohighlight">\(2|E|\)</span> rader.</p></li>
+</ul>
+</li>
+<li><p>Antal ytor: * Följer Eulers formel: <span class="math notranslate nohighlight">\(|V| - |E| + |F| = 2\)</span> * I en graf med <span class="math notranslate nohighlight">\(C\)</span> komponenter: <span class="math notranslate nohighlight">\(|V| - |E| + |F| = 2C\)</span>.</p></li>
+<li><p>Antal returnerade rader: <span class="math notranslate nohighlight">\(|V|\)</span>.</p></li>
+<li><p>Sorterat stigande efter <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p></li>
+<li><p>Inga rader returneras när inga kanter hittas. Avger ett <code class="docutils literal notranslate"><span class="pre">NOTICE</span></code></p></li>
+</ul>
+</li>
+<li><p>Körtid: <span class="math notranslate nohighlight">\(O(|E| + |V|)\)</span></p>
+<ul>
+<li><p>Borttagning av slingor och parallella kanter: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
+<li><p>Avskalningsalgoritm: <span class="math notranslate nohighlight">\(O(|E|)\)</span></p></li>
+<li><p>Sortering: <span class="math notranslate nohighlight">\(|V| log |V|\)</span></p></li>
+</ul>
+</li>
+</ul>
+<p><a class="reference external" href="https://www.boost.org/doc/libs/latest/libs/graph/doc/html/graph/"><img alt="Öka grafen inuti" height="18" src="_images/boost-inside.jpeg" /></a> Boost-graf inuti</p>
+</section>
+<section id="signatures">
+<h2>Underskrifter<a class="headerlink" href="#signatures" title="Länk till denna rubrik">¶</a></h2>
+<p class="rubric">Sammanfattning</p>
+<div class="signatures admonition">
+<p class="admonition-title"></p>
+<div class="line-block">
+<div class="line">pgr_planarFaces(<a class="reference internal" href="#edges-sql">Edges SQL</a>)</div>
+</div>
+<div class="line-block">
+<div class="line">Returnerar mängden <code class="docutils literal notranslate"><span class="pre">(seq,</span> <span class="pre">face_id,</span> <span class="pre">edge_id,</span> <span class="pre">side)</span></code></div>
+</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Exempel<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ytor i hela grafen <a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p>
+</dd>
+</dl>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span>
+  <span class="s1">'SELECT id, source, target, 1 AS cost FROM edges'</span>
+<span class="p">);</span>
+ <span class="n">seq</span> <span class="o">|</span> <span class="n">face_id</span> <span class="o">|</span> <span class="n">edge_id</span> <span class="o">|</span> <span class="n">side</span>
+<span class="o">-----+---------+---------+------</span>
+   <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">6</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">2</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">7</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">3</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">4</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">5</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">6</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">7</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">8</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">8</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">9</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">7</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">10</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">6</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">11</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">12</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">10</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">13</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">14</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">15</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">15</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">16</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">16</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">17</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">18</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">19</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">20</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">21</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>      <span class="mi">16</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">22</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>       <span class="mi">9</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">23</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>       <span class="mi">8</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">24</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">25</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">26</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">14</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">27</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">14</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">28</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">10</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">29</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">30</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>       <span class="mi">9</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">31</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>      <span class="mi">15</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">32</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">33</span> <span class="o">|</span>       <span class="mi">6</span> <span class="o">|</span>      <span class="mi">17</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">34</span> <span class="o">|</span>       <span class="mi">6</span> <span class="o">|</span>      <span class="mi">17</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">35</span> <span class="o">|</span>       <span class="mi">7</span> <span class="o">|</span>      <span class="mi">18</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">36</span> <span class="o">|</span>       <span class="mi">7</span> <span class="o">|</span>      <span class="mi">18</span> <span class="o">|</span>    <span class="mi">2</span>
+<span class="p">(</span><span class="mi">36</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Frågan returnerar <strong>36 rader</strong>, två gånger de <strong>18</strong> kanterna i <code class="docutils literal notranslate"><span class="pre">edges</span></code>, i enlighet med <span class="math notranslate nohighlight">\(2|E|\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">face_id</span></code> går från <strong>1</strong> till <strong>7</strong> i detta nätverk; varje id är en yta i inbäddningen, inklusive den obegränsade <strong>yttre ytan</strong> (här gränsar <code class="docutils literal notranslate"><span class="pre">face_id</span> <span class="pre">=</span> <span class="pre">1</span></code> till stadskvarterets yttre layout).</p></li>
+<li><p>Varje <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> förekommer <strong>två gånger</strong>, en gång med <code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">1</span></code> och en gång med <code class="docutils literal notranslate"><span class="pre">side</span> <span class="pre">=</span> <span class="pre">2</span></code>.</p></li>
+<li><p>Raderna följer den moturs genomlöpningen av varje yta i den beräknade inbäddningen.</p></li>
+<li><p>Med <span class="math notranslate nohighlight">\(3\)</span> komponenter blir antalet ytor <span class="math notranslate nohighlight">\(17 - 18 + 7 = 6 = 2 \times 3\)</span>.</p></li>
+</ul>
+</section>
+<section id="parameters">
+<h2>Parametrar<a class="headerlink" href="#parameters" title="Länk till denna rubrik">¶</a></h2>
+<table class="docutils align-default" style="width: 81">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Typ</p></th>
+<th class="head"><p>Beskrivning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#edges-sql">Kanter SQL</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TEXT</span></code></p></td>
+<td><p><a class="reference internal" href="#edges-sql">Kanter SQL</a> enligt beskrivningen nedan.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inner-queries">
+<h2>Inre frågor<a class="headerlink" href="#inner-queries" title="Länk till denna rubrik">¶</a></h2>
+<section id="edges-sql">
+<h3>Kanter SQL<a class="headerlink" href="#edges-sql" title="Länk till denna rubrik">¶</a></h3>
+<table class="docutils align-default" style="width: 81">
+<colgroup>
+<col style="width: 17.7%" />
+<col style="width: 17.7%" />
+<col style="width: 8.9%" />
+<col style="width: 55.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Kolumn</p></th>
+<th class="head"><p>Typ</p></th>
+<th class="head"><p>Standard</p></th>
+<th class="head"><p>Beskrivning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p><strong>ANY-INTEGER</strong></p></td>
+<td></td>
+<td><p>Identifierare av kanten.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source</span></code></p></td>
+<td><p><strong>ANY-INTEGER</strong></p></td>
+<td></td>
+<td><p>Identifierare för den första slutpunktsvertexen på kanten.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p><strong>ANY-INTEGER</strong></p></td>
+<td></td>
+<td><p>Identifierare för den andra slutpunktsvertexen på kanten.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cost</span></code></p></td>
+<td><p><strong>ANY-NUMERICAL</strong></p></td>
+<td></td>
+<td><p>Kantvikt (<code class="docutils literal notranslate"><span class="pre">källa</span></code>, <code class="docutils literal notranslate"><span class="pre">mål</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reverse_cost</span></code></p></td>
+<td><p><strong>ANY-NUMERICAL</strong></p></td>
+<td><p>-1</p></td>
+<td><p>Kantvikt (<code class="docutils literal notranslate"><span class="pre">mål</span></code>, <code class="docutils literal notranslate"><span class="pre">källa</span></code>)</p>
+<ul class="simple">
+<li><p>När negativ: kanten (<code class="docutils literal notranslate"><span class="pre">mål</span></code>, <code class="docutils literal notranslate"><span class="pre">källa</span></code>) existerar inte, därför är den inte en del av grafen.</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Var:</p>
+<dl class="field-list simple">
+<dt class="field-odd">ANY-TAL<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">SMALLINT</span></code>, <code class="docutils literal notranslate"><span class="pre">INTEGER</span></code>, <code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p>
+</dd>
+<dt class="field-even">ANY-NUMERICAL<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">SMALLINT</span></code>, <code class="docutils literal notranslate"><span class="pre">INTEGER</span></code>, <code class="docutils literal notranslate"><span class="pre">BIGINT</span></code>, <code class="docutils literal notranslate"><span class="pre">REAL</span></code>, <code class="docutils literal notranslate"><span class="pre">FLOAT</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="result-columns">
+<h2>Resultat kolumner<a class="headerlink" href="#result-columns" title="Länk till denna rubrik">¶</a></h2>
+<table class="docutils align-default" style="width: 81">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kolumn</p></th>
+<th class="head"><p>Typ</p></th>
+<th class="head"><p>Beskrivning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
+<td><p>Löpnummer som börjar på 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">face_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
+<td><p>Identifierare för ytan i den beräknade inbäddningen.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edge_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIGINT</span></code></p></td>
+<td><p>Identifierare för kanten som gränsar till ytan.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">side</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">INTEGER</span></code></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">1</span></code> när kanten gränsar till ytan på vänster sida.</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">2</span></code> när kanten gränsar till ytan på höger sida.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="additional-examples">
+<h2>Ytterligare exempel<a class="headerlink" href="#additional-examples" title="Länk till denna rubrik">¶</a></h2>
+<section id="non-planar-graphs">
+<h3>Icke-plana grafer<a class="headerlink" href="#non-planar-graphs" title="Länk till denna rubrik">¶</a></h3>
+<p>Ytextraktion kräver en plan graf. Delgrafer som innehåller en <span class="math notranslate nohighlight">\(K_5\)</span>- eller <span class="math notranslate nohighlight">\(K_{3,3}\)</span>-minor kan inte bäddas in utan korsningar; <code class="docutils literal notranslate"><span class="pre">pgr_planarFaces</span></code> utlöser då <code class="docutils literal notranslate"><span class="pre">ERROR:</span> <span class="pre">Graph</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">planar</span></code>. Dokumentationen för <a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a> visar en icke-plan delgraf av <code class="docutils literal notranslate"><span class="pre">sampledata</span></code> (kanterna är markerade blå i figuren).</p>
+<div class="graphviz"><img src="_images/graphviz-9dae6fcccae4752b018a6981ed153237732fc706.png" alt="graph G {
+ node [shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
+ 1,2,3,4,5 [color=lightcoral];
+ 1 [pos=&quot;0,0!&quot;];
+ 2 [pos=&quot;1,0!&quot;];
+ 3 [pos=&quot;1,1!&quot;];
+ 4 [pos=&quot;0,1!&quot;];
+ 5 [pos=&quot;0.5,1.5!&quot;];
+ 1 -- {2, 3, 4, 5};
+ 2 -- {3, 4, 5};
+ 3 -- {4, 5};
+ 4 -- 5;
+}" class="graphviz" /></div>
+<p>Skapa en <span class="math notranslate nohighlight">\(K_5\)</span>-graf.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">TEMP</span> <span class="n">TABLE</span> <span class="n">k5</span> <span class="n">AS</span>
+<span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">cost</span>
+<span class="n">FROM</span> <span class="p">(</span><span class="n">VALUES</span>
+  <span class="p">(</span><span class="mi">1</span><span class="p">::</span><span class="n">BIGINT</span><span class="p">,</span> <span class="mi">1</span><span class="p">::</span><span class="n">BIGINT</span><span class="p">,</span> <span class="mi">2</span><span class="p">::</span><span class="n">BIGINT</span><span class="p">,</span> <span class="mi">1</span><span class="p">::</span><span class="n">BIGINT</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">2</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">3</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">4</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">5</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">6</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">7</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">8</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">9</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+  <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span>  <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">AS</span> <span class="n">t</span><span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">cost</span><span class="p">);</span>
+<span class="n">SELECT</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<p>Testa planaritet: kör inte när grafen inte är plan.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">pgr_isPlanar</span><span class="p">(</span><span class="s1">'SELECT id, source, target, cost FROM k5'</span><span class="p">);</span>
+ <span class="n">pgr_isplanar</span>
+<span class="o">--------------</span>
+ <span class="n">f</span>
+<span class="p">(</span><span class="mi">1</span> <span class="n">row</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>Eller få ett fel: (visas inte)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span><span class="s1">'SELECT id, source, target, cost FROM k5'</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="planarity-of-loops">
+<h3>Planaritet för slingor<a class="headerlink" href="#planarity-of-loops" title="Länk till denna rubrik">¶</a></h3>
+<p>Graf med en slinga och endast en hörnpunkt:</p>
+<div class="graphviz"><img src="_images/graphviz-23bb27bab62f42a193fc03e75f95767bc66d99f5.png" alt="graph G {
+    node [shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
+    1 [color=lightblue];
+    1 -- 1;
+}" class="graphviz" /></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span>
+  <span class="s1">'SELECT 1 AS id, 5 AS source, 5 AS target, 2 AS cost'</span>
+<span class="p">)</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">seq</span><span class="p">;</span>
+ <span class="n">seq</span> <span class="o">|</span> <span class="n">face_id</span> <span class="o">|</span> <span class="n">edge_id</span> <span class="o">|</span> <span class="n">side</span>
+<span class="o">-----+---------+---------+------</span>
+   <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">2</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">2</span>
+<span class="p">(</span><span class="mi">2</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>Graf med två slingor och endast en hörnpunkt:</p>
+<div class="graphviz"><img src="_images/graphviz-d39bb1b9dc2d6991c1220eeb61f672e5d2135931.png" alt="graph G {
+    node [shape=circle;style=filled;width=0.3;fixedsize=true;fontsize=8];
+    1 [color=lightblue];
+    1 -- 1 -- 1;
+}" class="graphviz" /></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span>
+  <span class="s1">'SELECT 1 AS id, 5 AS source, 5 AS target, 1 AS cost, 1 AS reverse_cost'</span>
+<span class="p">)</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">seq</span><span class="p">;</span>
+ <span class="n">seq</span> <span class="o">|</span> <span class="n">face_id</span> <span class="o">|</span> <span class="n">edge_id</span> <span class="o">|</span> <span class="n">side</span>
+<span class="o">-----+---------+---------+------</span>
+   <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">2</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">3</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">4</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>    <span class="mi">2</span>
+<span class="p">(</span><span class="mi">4</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</section>
+<section id="triangular-graphs">
+<h3>Triangulära grafer<a class="headerlink" href="#triangular-graphs" title="Länk till denna rubrik">¶</a></h3>
+<p class="rubric">Triangulär graf (inga duplicerade kanter)</p>
+<div class="graphviz"><img src="_images/graphviz-2978d599eb907557d554d9d800e5da4c1c50616f.png" alt="graph G {
+    node [shape=circle;style=filled;width=0.5;fixedsize=true;fontsize=8];
+    1,2,3 [color=lightblue];
+    1 -- 2 -- 3 -- 1;
+}" class="graphviz" /></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">TEMP</span> <span class="n">TABLE</span> <span class="n">tri_edges</span> <span class="n">AS</span>
+<span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span>
+<span class="n">FROM</span> <span class="p">(</span><span class="n">VALUES</span>
+<span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+<span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">AS</span> <span class="n">t</span><span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">);</span>
+<span class="n">SELECT</span> <span class="mi">3</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span>
+  <span class="s1">'SELECT id, source, target, 1 AS cost FROM tri_edges'</span>
+<span class="p">)</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">seq</span><span class="p">;</span>
+ <span class="n">seq</span> <span class="o">|</span> <span class="n">face_id</span> <span class="o">|</span> <span class="n">edge_id</span> <span class="o">|</span> <span class="n">side</span>
+<span class="o">-----+---------+---------+------</span>
+   <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">2</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">3</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">4</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">5</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">6</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">2</span>
+<span class="p">(</span><span class="mi">6</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Sex rader returneras: <span class="math notranslate nohighlight">\(2 \times 3\)</span> kanter.</p></li>
+<li><p><span class="math notranslate nohighlight">\(face\_id = 1\)</span> är den inre ytan.</p></li>
+<li><p><span class="math notranslate nohighlight">\(face\_id = 2\)</span> är den yttre ytan.</p></li>
+<li><p>Varje kant listar <code class="docutils literal notranslate"><span class="pre">1</span></code> på den ena ytan och <code class="docutils literal notranslate"><span class="pre">2</span></code> på den andra.</p></li>
+</ul>
+<p class="rubric">Triangulär graf (duplicerade kanter)</p>
+<div class="graphviz"><img src="_images/graphviz-3ef46441972ca0b00ed0eb62d9ef5504035e6a24.png" alt="graph G {
+    node [shape=circle;style=filled;width=0.5;fixedsize=true;fontsize=8];
+    1,2,3 [color=lightblue];
+    1 -- 2 -- 3 -- 1;
+    1 -- 2 -- 3 -- 1;
+}" class="graphviz" /></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">pgr_planarFaces</span><span class="p">(</span>
+  <span class="s1">'SELECT id, source, target, 1 AS cost, 1 AS reverse_cost</span>
+  <span class="n">FROM</span> <span class="n">tri_edges</span><span class="s1">'</span>
+<span class="p">)</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">seq</span><span class="p">;</span>
+ <span class="n">seq</span> <span class="o">|</span> <span class="n">face_id</span> <span class="o">|</span> <span class="n">edge_id</span> <span class="o">|</span> <span class="n">side</span>
+<span class="o">-----+---------+---------+------</span>
+   <span class="mi">1</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">2</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">3</span> <span class="o">|</span>       <span class="mi">1</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">4</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">5</span> <span class="o">|</span>       <span class="mi">2</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">6</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>      <span class="mi">11</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">7</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">1</span>
+   <span class="mi">8</span> <span class="o">|</span>       <span class="mi">3</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">2</span>
+   <span class="mi">9</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">10</span> <span class="o">|</span>       <span class="mi">4</span> <span class="o">|</span>      <span class="mi">12</span> <span class="o">|</span>    <span class="mi">1</span>
+  <span class="mi">11</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">2</span>
+  <span class="mi">12</span> <span class="o">|</span>       <span class="mi">5</span> <span class="o">|</span>      <span class="mi">13</span> <span class="o">|</span>    <span class="mi">1</span>
+<span class="p">(</span><span class="mi">12</span> <span class="n">rows</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</section>
+</section>
+<section id="see-also">
+<h2>Se även<a class="headerlink" href="#see-also" title="Länk till denna rubrik">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a></p></li>
+<li><p><a class="reference internal" href="sampledata.html"><span class="doc">Exempeldata</span></a></p></li>
+<li><p>Boost Graph Library: <a class="extlink-bgl reference external" href="https://www.boost.org/doc/libs/latest/libs/graph/doc/html/graph/algorithms/planar/planar_face_traversal.html">Planar Face Traversal</a></p></li>
+<li><p>Boost Graph Library: <a class="extlink-bgl reference external" href="https://www.boost.org/doc/libs/latest/libs/graph/doc/html/graph/algorithms/planar/boyer_myrvold.html">Boost: Boyer Myrvold planarity</a></p></li>
+<li><p>Wikipedia: <a class="reference external" href="https://en.wikipedia.org/wiki/Planar_graph">Plan graf</a></p></li>
+<li><p>Boyer, J. M. och Myrvold, W. J. (2004). On the Cutting Edge: Simplified O(n) Planarity Algorithms by Edge Addition. Journal of Graph Algorithms and Applications, 8(3), 241–273.</p></li>
+</ul>
+<p class="rubric">Index och tabeller</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Söksida</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+        </div>
+          
+    </div>
+</div>
+<footer class="footer">
+  <div class="container">
+    <p class="pull-right">
+      <a href="#">Back to top</a>
+      
+    </p>
+    <p>
+        &copy; Copyright 2026 pgRouting developers.<br/>
+      Senast uppdaterad den dec. 06, 2026.<br/>
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
+    </p>
+  </div>
+</footer>
+  </body>
+</html>

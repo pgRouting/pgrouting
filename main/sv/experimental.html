@@ -7,15 +7,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Experimentella funktioner &#8212; pgRouting Manual (4.0)</title>
+    <title>Experimentella funktioner &#8212; pgRouting Manual (4.1)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4a28828c" />
-    <script src="_static/documentation_options.js?v=63e0c9ca"></script>
+    <script src="_static/documentation_options.js?v=dc76851c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="_static/page_history.js?v=ee02e9fc"></script>
+    <script src="_static/page_history.js?v=6d6cd173"></script>
     <script src="_static/translations.js?v=9581117f"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -45,7 +45,7 @@
 
         <a class="brand" href="index.html">
           pgRouting</a>
-        <span class="navbar-text pull-left"><b>v4.0</b></span>
+        <span class="navbar-text pull-left"><b>v4.1</b></span>
 
         <div class="nav-collapse">
           <ul class="nav">
@@ -154,9 +154,9 @@
 <p class="admonition-title">Experiment</p>
 <div class="admonition warning">
 <p class="admonition-title">Varning</p>
-<p>Possible server crash</p>
+<p>Möjlig serverkrasch</p>
 <ul class="simple">
-<li><p>These functions might create a server crash</p></li>
+<li><p>Dessa funktioner kan orsaka en serverkrasch</p></li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -184,6 +184,7 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="pgr_maxFlowMinCost.html"><span class="doc">pgr_maxFlowMinCost - Experimentell</span></a> - Details of flow and cost on edges.</p></li>
 <li><p><a class="reference internal" href="pgr_maxFlowMinCost_Cost.html"><span class="doc">pgr_maxFlowMinCost_Cost - Experimentell</span></a> - Only the Min Cost calculation.</p></li>
+<li><p><a class="reference internal" href="pgr_maxWeightedMatch.html"><span class="doc">pgr_maxWeightedMatch – Experimentell</span></a> – Beräknar en maximal viktad matchning i en graf.</p></li>
 </ul>
 <p><a class="reference internal" href="chinesePostmanProblem-family.html"><span class="doc">Problem med kinesiska brevbärare - Familj av funktioner</span></a></p>
 <ul class="simple">
@@ -228,10 +229,22 @@ acyclic graph.</p></li>
 <li><p><a class="reference internal" href="pgr_betweennessCentrality.html"><span class="doc">pgr_betweennessCentrality - Experimentell</span></a> - Calculates relative betweenness centrality
 using Brandes Algorithm</p></li>
 <li><p><a class="reference internal" href="pgr_bandwidth.html"><span class="doc">pgr_bandbredd - Experimentell</span></a> - Beräknar bandbredden för en graf.</p></li>
+<li><p><a class="reference internal" href="pgr_coreNumbers.html"><span class="doc">pgr_coreNumbers – Experimentell</span></a> – Beräknar kärntalet för varje hörnpunkt.</p></li>
 </ul>
 <p><a class="reference internal" href="TRSP-family.html"><span class="doc">TRSP - Familj av funktioner</span></a></p>
 <ul class="simple">
 <li><p><a class="reference internal" href="pgr_turnRestrictedPath.html"><span class="doc">pgr_turnRestrictedPath - Experimentell</span></a> - Routing with restrictions.</p></li>
+</ul>
+<p><a class="reference internal" href="planar-family.html"><span class="doc">Planar – funktionsfamilj</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a> – Returnerar ett booleskt värde beroende på om grafen är plan.</p></li>
+<li><p><a class="reference internal" href="pgr_makeBiconnectedPlanar.html"><span class="doc">pgr_makeBiconnectedPlanar – Experimentell</span></a> – Returnerar kanter som kan läggas till i en plan graf för att göra varje sammanhängande komponent tvåhörnssammanhängande.</p></li>
+<li><p><a class="reference internal" href="pgr_planarFaces.html"><span class="doc">pgr_planarFaces – Experimentell</span></a> – Identifierar ytorna i en plan inbäddning och listar varje incidens mellan kant och yta för en oriktad graf.</p></li>
+</ul>
+<p><a class="reference internal" href="circuits-family.html"><span class="doc">Kretsar – funktionsfamilj</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_hawickCircuits.html"><span class="doc">pgr_hawickCircuits - Experimentell</span></a> – Hawicks kretsalgoritm.</p></li>
+<li><p><a class="reference internal" href="pgr_hawickUniqueCircuits.html"><span class="doc">pgr_hawickUniqueCircuits - Experimental</span></a> - Hawick’s unique circuits algorithm.</p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
@@ -258,18 +271,11 @@ using Brandes Algorithm</p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
-<p class="rubric">Planar familj</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="pgr_isPlanar.html"><span class="doc">pgr_isPlanar - Experimentell</span></a></p></li>
-</ul>
-<div class="toctree-wrapper compound">
-</div>
 <p class="rubric">Diverse algoritmer</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="pgr_lengauerTarjanDominatorTree.html"><span class="doc">pgr_lengauerTarjanDominatorTree - Experimentell</span></a></p></li>
 <li><p><a class="reference internal" href="pgr_stoerWagner.html"><span class="doc">pgr_stoerWagner - Experimentell</span></a></p></li>
 <li><p><a class="reference internal" href="pgr_transitiveClosure.html"><span class="doc">pgr_transitiveClosure - Experimentell</span></a></p></li>
-<li><p><a class="reference internal" href="pgr_hawickCircuits.html"><span class="doc">pgr_hawickCircuits - Experimentell</span></a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
@@ -296,7 +302,7 @@ using Brandes Algorithm</p></li>
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Senast uppdaterad den nov. 24, 2026.<br/>
+      Senast uppdaterad den dec. 06, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

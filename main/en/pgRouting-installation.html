@@ -7,15 +7,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation &#8212; pgRouting Manual (4.0)</title>
+    <title>Installation &#8212; pgRouting Manual (4.1)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4a28828c" />
-    <script src="_static/documentation_options.js?v=288f007c"></script>
+    <script src="_static/documentation_options.js?v=97194caa"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="_static/page_history.js?v=ee02e9fc"></script>
+    <script src="_static/page_history.js?v=6d6cd173"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -44,7 +44,7 @@
 
         <a class="brand" href="index.html">
           pgRouting</a>
-        <span class="navbar-text pull-left"><b>v4.0</b></span>
+        <span class="navbar-text pull-left"><b>v4.1</b></span>
 
         <div class="nav-collapse">
           <ul class="nav">
@@ -168,8 +168,8 @@ about installation in this <a class="reference external" href="https://postgis.n
 <section id="short-version">
 <span id="install-short"></span><h2>Short Version<a class="headerlink" href="#short-version" title="Link to this heading">¶</a></h2>
 <p>Extracting the tar ball</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>xvfz<span class="w"> </span>pgrouting-4.0.3.tar.gz
-<span class="nb">cd</span><span class="w"> </span>pgrouting-4.0.3
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>xvfz<span class="w"> </span>pgrouting-4.1.0.tar.gz
+<span class="nb">cd</span><span class="w"> </span>pgrouting-4.1.0
 </pre></div>
 </div>
 <p>To compile assuming you have all the dependencies in your search path:</p>
@@ -192,8 +192,8 @@ psql<span class="w"> </span>routing<span class="w"> </span>-c<span class="w"> </
 <p>The pgRouting latest release can be found in
 <a class="reference external" href="https://github.com/pgRouting/pgrouting/releases/latest">https://github.com/pgRouting/pgrouting/releases/latest</a></p>
 <p>To download this release:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>-O<span class="w"> </span>pgrouting-4.0.3.tar.gz<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>https://github.com/pgRouting/pgrouting/archive/v4.0.3.tar.gz
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>-O<span class="w"> </span>pgrouting-4.1.0.tar.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>https://github.com/pgRouting/pgrouting/archive/v4.1.0.tar.gz
 </pre></div>
 </div>
 <p>Go to <a class="reference internal" href="#install-short"><span class="std std-ref">Short Version</span></a> for more instructions on extracting tar ball and
@@ -202,7 +202,7 @@ compiling pgRouting.</p>
 <p>To download the repository</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>git://github.com/pgRouting/pgrouting.git
 <span class="nb">cd</span><span class="w"> </span>pgrouting
-git<span class="w"> </span>checkout<span class="w"> </span>v4.0.3
+git<span class="w"> </span>checkout<span class="w"> </span>v4.1.0
 </pre></div>
 </div>
 <p>Go to <a class="reference internal" href="#install-short"><span class="std std-ref">Short Version</span></a> for more instructions on compiling pgRouting
@@ -225,9 +225,9 @@ pgRouting in the database.</p>
 </pre></div>
 </div>
 <p class="rubric">Upgrading the database</p>
-<p>To upgrade pgRouting in the database to version 4.0.3 use the
+<p>To upgrade pgRouting in the database to version 4.1.0 use the
 following command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ALTER</span> <span class="n">EXTENSION</span> <span class="n">pgrouting</span> <span class="n">UPDATE</span> <span class="n">TO</span> <span class="s2">"4.0.3"</span><span class="p">;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ALTER</span> <span class="n">EXTENSION</span> <span class="n">pgrouting</span> <span class="n">UPDATE</span> <span class="n">TO</span> <span class="s2">"4.1.0"</span><span class="p">;</span>
 </pre></div>
 </div>
 <p>More information can be found in
@@ -242,15 +242,11 @@ met:</p>
 <li><p>C++ standard</p>
 <ul>
 <li><p>C++17</p></li>
-<li><p>Compiling with Boost 1.56 up to Boost 1.74 requires C++ Compiler with
-C++03 or C++11 standard support</p></li>
-<li><p>Compiling with Boost 1.75 requires C++ Compiler with C++14 standard
-support</p></li>
 </ul>
 </li>
-<li><p>Postgresql version &gt;= 13</p></li>
-<li><p>The Boost Graph Library (BGL) &gt;= 1.56.0</p></li>
-<li><p>CMake &gt;= 3.12</p></li>
+<li><p>Postgresql version &gt;= 14</p></li>
+<li><p>The Boost Graph Library (BGL) &gt;= 1.74.0</p></li>
+<li><p>CMake &gt;= 3.22</p></li>
 </ul>
 <p>For user’s documentation</p>
 <ul class="simple">
@@ -275,9 +271,9 @@ support</p></li>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>build-essential<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>libboost-graph-dev<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>postgresql-13<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>postgresql-server-dev-13<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>postgresql-13-postgis
+<span class="w">   </span>postgresql-14<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>postgresql-server-dev-14<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>postgresql-14-postgis
 </pre></div>
 </div>
 <p class="rubric">Optional dependencies</p>
@@ -292,7 +288,7 @@ support</p></li>
 <p>For testing</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
 <span class="w">   </span>libtap-parser-sourcehandler-pgtap-perl
-<span class="w">   </span>postgresql-13-pgtap
+<span class="w">   </span>postgresql-14-pgtap
 </pre></div>
 </div>
 </section>
@@ -420,7 +416,7 @@ dropdb<span class="w"> </span>-U<span class="w"> </span>&lt;user&gt;<span class=
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Last updated on Nov 24, 2026.<br/>
+      Last updated on Dec 06, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>

@@ -7,15 +7,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pgr_separateTouching &#8212; pgRouting Manual (4.0)</title>
+    <title>pgr_separateTouching &#8212; pgRouting Manual (4.1)</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4a28828c" />
-    <script src="_static/documentation_options.js?v=1e3c9a03"></script>
+    <script src="_static/documentation_options.js?v=5388814a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="_static/page_history.js?v=ee02e9fc"></script>
+    <script src="_static/page_history.js?v=6d6cd173"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -45,7 +45,7 @@
 
         <a class="brand" href="index.html">
           pgRouting</a>
-        <span class="navbar-text pull-left"><b>v4.0</b></span>
+        <span class="navbar-text pull-left"><b>v4.1</b></span>
 
         <div class="nav-collapse">
           <ul class="nav">
@@ -285,15 +285,19 @@
 <span class="n">NOTICE</span><span class="p">:</span>
     <span class="n">WITH</span>
     <span class="n">edges_table</span> <span class="n">AS</span> <span class="p">(</span>
-      <span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span> <span class="n">geom</span> <span class="n">FROM</span> <span class="n">edges</span>
+      <span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span> <span class="n">geom</span><span class="p">,</span>
+             <span class="n">ST_StartPoint</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span> <span class="n">AS</span> <span class="n">startpoint</span><span class="p">,</span>
+             <span class="n">ST_EndPoint</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span> <span class="n">AS</span> <span class="n">endpoint</span>
+      <span class="n">FROM</span> <span class="p">(</span><span class="n">SELECT</span> <span class="nb">id</span><span class="p">,</span> <span class="n">geom</span> <span class="n">FROM</span> <span class="n">edges</span><span class="p">)</span> <span class="n">_edges</span>
     <span class="p">),</span>
 
     <span class="n">get_touching</span> <span class="n">AS</span> <span class="p">(</span>
-      <span class="n">SELECT</span> <span class="n">e1</span><span class="o">.</span><span class="n">id</span> <span class="n">id1</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">id</span> <span class="n">id2</span><span class="p">,</span> <span class="n">ST_Snap</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span> <span class="n">AS</span> <span class="n">geom</span><span class="p">,</span> <span class="n">e1</span><span class="o">.</span><span class="n">geom</span> <span class="n">AS</span> <span class="n">g1</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">geom</span> <span class="n">AS</span> <span class="n">g2</span>
+      <span class="n">SELECT</span> <span class="n">e1</span><span class="o">.</span><span class="n">id</span> <span class="n">id1</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">id</span> <span class="n">id2</span><span class="p">,</span> <span class="n">ST_Snap</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span> <span class="n">AS</span> <span class="n">geom</span><span class="p">,</span> <span class="n">e1</span><span class="o">.</span><span class="n">geom</span> <span class="n">AS</span> <span class="n">g1</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">geom</span> <span class="n">AS</span> <span class="n">g2</span><span class="p">,</span>
+             <span class="n">e1</span><span class="o">.</span><span class="n">startpoint</span> <span class="n">AS</span> <span class="n">sp1</span><span class="p">,</span> <span class="n">e1</span><span class="o">.</span><span class="n">endpoint</span> <span class="n">AS</span> <span class="n">ep1</span>
       <span class="n">FROM</span> <span class="n">edges_table</span> <span class="n">e1</span><span class="p">,</span> <span class="n">edges_table</span> <span class="n">e2</span>
       <span class="n">WHERE</span> <span class="n">e1</span><span class="o">.</span><span class="n">id</span> <span class="o">!=</span> <span class="n">e2</span><span class="o">.</span><span class="n">id</span> <span class="n">AND</span> <span class="n">ST_DWithin</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span> <span class="n">AND</span> <span class="n">NOT</span><span class="p">(</span>
-        <span class="n">ST_StartPoint</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span> <span class="o">=</span> <span class="n">ST_StartPoint</span><span class="p">(</span><span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span> <span class="n">OR</span> <span class="n">ST_StartPoint</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span> <span class="o">=</span> <span class="n">ST_EndPoint</span><span class="p">(</span><span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span>
-        <span class="n">OR</span> <span class="n">ST_EndPoint</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span> <span class="o">=</span> <span class="n">ST_StartPoint</span><span class="p">(</span><span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span> <span class="n">OR</span> <span class="n">ST_EndPoint</span><span class="p">(</span><span class="n">e1</span><span class="o">.</span><span class="n">geom</span><span class="p">)</span> <span class="o">=</span> <span class="n">ST_EndPoint</span><span class="p">(</span><span class="n">e2</span><span class="o">.</span><span class="n">geom</span><span class="p">))</span>
+        <span class="n">e1</span><span class="o">.</span><span class="n">startpoint</span> <span class="o">=</span> <span class="n">e2</span><span class="o">.</span><span class="n">startpoint</span> <span class="n">OR</span> <span class="n">e1</span><span class="o">.</span><span class="n">startpoint</span> <span class="o">=</span> <span class="n">e2</span><span class="o">.</span><span class="n">endpoint</span>
+        <span class="n">OR</span> <span class="n">e1</span><span class="o">.</span><span class="n">endpoint</span> <span class="o">=</span> <span class="n">e2</span><span class="o">.</span><span class="n">startpoint</span> <span class="n">OR</span> <span class="n">e1</span><span class="o">.</span><span class="n">endpoint</span> <span class="o">=</span> <span class="n">e2</span><span class="o">.</span><span class="n">endpoint</span><span class="p">)</span>
     <span class="p">),</span>
 
     <span class="n">touchings</span> <span class="n">AS</span> <span class="p">(</span>
@@ -301,8 +305,8 @@
       <span class="n">FROM</span> <span class="n">get_touching</span>
       <span class="n">WHERE</span>  <span class="n">NOT</span> <span class="p">(</span><span class="n">geom</span> <span class="o">=</span> <span class="n">g1</span><span class="p">)</span> <span class="n">OR</span>
          <span class="p">(</span><span class="n">ST_touches</span><span class="p">(</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span> <span class="n">AND</span> <span class="n">NOT</span>
-            <span class="p">(</span><span class="n">ST_Intersection</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span> <span class="o">=</span> <span class="n">ST_StartPoint</span><span class="p">(</span><span class="n">g1</span><span class="p">)</span>
-             <span class="n">OR</span> <span class="n">ST_Intersection</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span> <span class="o">=</span> <span class="n">ST_EndPoint</span><span class="p">(</span><span class="n">g1</span><span class="p">)))</span>
+            <span class="p">(</span><span class="n">ST_Intersection</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span> <span class="o">=</span> <span class="n">sp1</span>
+             <span class="n">OR</span> <span class="n">ST_Intersection</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span> <span class="o">=</span> <span class="n">ep1</span><span class="p">))</span>
     <span class="p">),</span>
 
     <span class="n">blades</span> <span class="n">AS</span> <span class="p">(</span>
@@ -458,7 +462,7 @@
     </p>
     <p>
         &copy; Copyright 2026 pgRouting developers.<br/>
-      Last updated on 11月 24, 2026.<br/>
+      Last updated on 12月 06, 2026.<br/>
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
     </p>
   </div>
