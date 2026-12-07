@@ -116,7 +116,9 @@ biconnectedComponents(pgrouting::UndirectedGraph &graph) {
 
   std::vector<std::vector<int64_t>> results(num_comps);
   for (auto ed : boost::make_iterator_range(edges(graph.graph))) {
-    results[bimap[ed]].push_back(graph[ed].id);
+    auto it = bicmp_map.find(ed);
+    if (it == bicmp_map.end()) continue;
+    results[it->second].push_back(graph[ed].id);
   }
 
   return results;
