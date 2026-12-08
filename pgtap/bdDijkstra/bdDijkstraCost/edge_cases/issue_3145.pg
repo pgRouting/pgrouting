@@ -86,10 +86,10 @@ BEGIN
   );
 
   /*
-   * Control: a straight chain where pgr_bdDijkstraCost is already correct.
+   * Control: a single path where pgr_bdDijkstraCost is already correct.
    * A fix must not change this.
    */
-  CREATE TEMP TABLE edges_3145_chain AS
+  CREATE TEMP TABLE edges_3145_single_path AS
   SELECT * FROM (VALUES
     (1::BIGINT, 1::BIGINT, 2::BIGINT, 3::FLOAT, 3::FLOAT),
     (2::BIGINT, 2::BIGINT, 3::BIGINT, 3::FLOAT, 3::FLOAT),
@@ -98,17 +98,17 @@ BEGIN
 
   RETURN QUERY SELECT set_eq(
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_bdDijkstraCost(
-      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_chain',
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
       1, 4, true)$$,
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCost(
-      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_chain',
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
       1, 4, true)$$,
-    'pgr_bdDijkstraCost: straight chain 1 -> 4 already matches pgr_dijkstraCost (cost 9)'
+    'pgr_bdDijkstraCost: single path 1 -> 4 already matches pgr_dijkstraCost'
   );
 
   DROP TABLE edges_3145_reported;
   DROP TABLE edges_3145_onehop;
-  DROP TABLE edges_3145_chain;
+  DROP TABLE edges_3145_single_path;
 
 END;
 $BODY$
