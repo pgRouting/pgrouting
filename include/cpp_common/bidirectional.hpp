@@ -207,19 +207,8 @@ class Pgr_bidirectional {
         return false;
     }
 
-    /*
-     * Records node as the meeting point when the route that goes through
-     * it is cheaper than the best one found so far. A cost equal to INF
-     * means that side has not reached the node, so it is ignored.
-     */
     void record_meeting(const V &node) {
-        /*
-         * When the start and the end are the same node there is no route
-         * to record. Both searches begin at that node and would otherwise
-         * meet at one of its neighbours and report a pointless round trip.
-         * The old code returned no path for this case and that must not
-         * change.
-         */
+        /* same start and end: no round trip through a neighbour */
         if (v_source == v_target) return;
 
         if (forward_cost[node] >= INF) return;

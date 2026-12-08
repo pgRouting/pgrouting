@@ -99,18 +99,7 @@ class Pgr_bdDijkstra : public Pgr_bidirectional<G> {
 
 
  private:
-     /*
-      * Decides only when to stop. best_cost and v_min_node are kept up to
-      * date by record_meeting as the costs are written, so there is
-      * nothing to record here.
-      *
-      * A cheaper route than the one already recorded would have to leave
-      * the forward side through a node still waiting in the forward queue
-      * and reach the backward side through a node still waiting in the
-      * backward queue. Such a route costs at least the cheapest cost
-      * waiting on each side added together. Once that sum reaches
-      * best_cost, nothing cheaper is left to find.
-      */
+     /* stop when no route through the queues can be cheaper than best_cost */
      bool found(const V &) override {
          if (forward_queue.empty() || backward_queue.empty()) return false;
          if (best_cost >= INF) return false;
