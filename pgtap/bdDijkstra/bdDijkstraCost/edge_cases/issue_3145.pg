@@ -4,7 +4,7 @@
 
 
 /*
- * Issue #3145: pgr_bdDijkstra returns a more expensive route than pgr_dijkstra
+ * Issue #3145: Bidirectional search returns a sub-optimal cost path
  *
  * pgr_bdDijkstra can return a more expensive route than pgr_dijkstra. The
  * bidirectional search only records a meeting point when both searches have
@@ -14,10 +14,6 @@
  *
  * pgr_bdDijkstraCost reports the cost of that same route, so it reports the
  * same too high number.
- *
- * Every graph here is DIRECTED, or has cost = reverse_cost on every edge, so
- * that this test is not affected by the separate problem seen on undirected
- * graphs whose cost and reverse_cost differ.
  */
 
 BEGIN;
