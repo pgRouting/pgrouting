@@ -5,15 +5,7 @@
 
 /*
  * Issue #3145: Bidirectional search returns a sub-optimal cost path
- *
- * pgr_bdDijkstra can return a more expensive route than pgr_dijkstra. The
- * bidirectional search only records a meeting point when both searches have
- * finished that node, so a cheaper meeting through a node that only one side
- * has reached is missed, and the search stops on a rule that does not prove
- * no cheaper route exists.
- *
- * pgr_bdDijkstraCost reports the cost of that same route, so it reports the
- * same too high number.
+ * This test compares pgr_bdDijkstraCost with pgr_dijkstraCost.
  */
 
 BEGIN;
