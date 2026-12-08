@@ -47,7 +47,7 @@ INSERT INTO edges_3145_onehop VALUES
 
 /*
  * Control: a single path where pgr_bdDijkstra is already correct.
- * A fix must not change this either.
+ * A fix must not change this.
  */
 CREATE TEMP TABLE edges_3145_single_path (id BIGINT, source BIGINT, target BIGINT, cost FLOAT, reverse_cost FLOAT);
 INSERT INTO edges_3145_single_path VALUES
