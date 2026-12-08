@@ -12,7 +12,7 @@ BEGIN;
 
 SET extra_float_digits=-3;
 
-SELECT CASE WHEN min_version('4.1.0') THEN plan(3) ELSE plan(1) END;
+SELECT CASE WHEN min_version('4.1.0') THEN plan(6) ELSE plan(1) END;
 
 /*
  * Reported example: three routes from 1 to 5
@@ -77,6 +77,16 @@ BEGIN
 
   RETURN QUERY SELECT set_eq(
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_bdDijkstraCostMatrix(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_reported',
+      ARRAY[1, 5]::BIGINT[], false)$$,
+    $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCostMatrix(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_reported',
+      ARRAY[1, 5]::BIGINT[], false)$$,
+    'pgr_bdDijkstraCostMatrix: undirected reported example over {1, 5} must match pgr_dijkstraCostMatrix'
+  );
+
+  RETURN QUERY SELECT set_eq(
+    $$SELECT start_vid, end_vid, agg_cost FROM pgr_bdDijkstraCostMatrix(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
       ARRAY[1, 6]::BIGINT[], true)$$,
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCostMatrix(
@@ -87,12 +97,32 @@ BEGIN
 
   RETURN QUERY SELECT set_eq(
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_bdDijkstraCostMatrix(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
+      ARRAY[1, 6]::BIGINT[], false)$$,
+    $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCostMatrix(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
+      ARRAY[1, 6]::BIGINT[], false)$$,
+    'pgr_bdDijkstraCostMatrix: undirected over {1, 6} must match pgr_dijkstraCostMatrix'
+  );
+
+  RETURN QUERY SELECT set_eq(
+    $$SELECT start_vid, end_vid, agg_cost FROM pgr_bdDijkstraCostMatrix(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
       ARRAY[1, 4]::BIGINT[], true)$$,
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCostMatrix(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
       ARRAY[1, 4]::BIGINT[], true)$$,
     'pgr_bdDijkstraCostMatrix: single path over {1, 4} already matches pgr_dijkstraCostMatrix'
+  );
+
+  RETURN QUERY SELECT set_eq(
+    $$SELECT start_vid, end_vid, agg_cost FROM pgr_bdDijkstraCostMatrix(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
+      ARRAY[1, 4]::BIGINT[], false)$$,
+    $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCostMatrix(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
+      ARRAY[1, 4]::BIGINT[], false)$$,
+    'pgr_bdDijkstraCostMatrix: undirected single path over {1, 4} already matches pgr_dijkstraCostMatrix'
   );
 
 END;

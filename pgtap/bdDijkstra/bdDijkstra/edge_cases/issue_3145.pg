@@ -12,7 +12,7 @@ BEGIN;
 
 SET extra_float_digits=-3;
 
-SELECT CASE WHEN min_version('4.1.0') THEN plan(4) ELSE plan(1) END;
+SELECT CASE WHEN min_version('4.1.0') THEN plan(7) ELSE plan(1) END;
 
 /*
  * Reported example: three routes from 1 to 5
@@ -77,12 +77,32 @@ BEGIN
 
   RETURN QUERY SELECT set_eq(
     $$SELECT seq, node, edge, cost, agg_cost FROM pgr_bdDijkstra(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_reported',
+      1, 5, false)$$,
+    $$SELECT seq, node, edge, cost, agg_cost FROM pgr_dijkstra(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_reported',
+      1, 5, false)$$,
+    'pgr_bdDijkstra: undirected reported example 1 -> 5 must match pgr_dijkstra'
+  );
+
+  RETURN QUERY SELECT set_eq(
+    $$SELECT seq, node, edge, cost, agg_cost FROM pgr_bdDijkstra(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
       1, 6, true)$$,
     $$SELECT seq, node, edge, cost, agg_cost FROM pgr_dijkstra(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
       1, 6, true)$$,
     'pgr_bdDijkstra: 1 -> 6 must match pgr_dijkstra'
+  );
+
+  RETURN QUERY SELECT set_eq(
+    $$SELECT seq, node, edge, cost, agg_cost FROM pgr_bdDijkstra(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
+      1, 6, false)$$,
+    $$SELECT seq, node, edge, cost, agg_cost FROM pgr_dijkstra(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
+      1, 6, false)$$,
+    'pgr_bdDijkstra: undirected 1 -> 6 must match pgr_dijkstra'
   );
 
   /*
@@ -108,6 +128,16 @@ BEGIN
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
       1, 4, true)$$,
     'pgr_bdDijkstra: single path 1 -> 4 already matches pgr_dijkstra'
+  );
+
+  RETURN QUERY SELECT set_eq(
+    $$SELECT seq, node, edge, cost, agg_cost FROM pgr_bdDijkstra(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
+      1, 4, false)$$,
+    $$SELECT seq, node, edge, cost, agg_cost FROM pgr_dijkstra(
+      'SELECT id, source, target, cost, reverse_cost FROM edges_3145_single_path',
+      1, 4, false)$$,
+    'pgr_bdDijkstra: undirected single path 1 -> 4 already matches pgr_dijkstra'
   );
 
 END;
