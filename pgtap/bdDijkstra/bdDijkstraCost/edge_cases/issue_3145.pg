@@ -55,7 +55,7 @@ BEGIN
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCost(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_reported',
       1, 5, true)$$,
-    'pgr_bdDijkstraCost: reported example 1 -> 5 must match pgr_dijkstraCost (cost 11 via 1 -> 4 -> 5)'
+    'pgr_bdDijkstraCost: reported example 1 -> 5 must match pgr_dijkstraCost'
   );
 
   /*
@@ -82,7 +82,7 @@ BEGIN
     $$SELECT start_vid, end_vid, agg_cost FROM pgr_dijkstraCost(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
       1, 6, true)$$,
-    'pgr_bdDijkstraCost: 1 -> 6 must match pgr_dijkstraCost (cost 4 in a single step)'
+    'pgr_bdDijkstraCost: 1 -> 6 must match pgr_dijkstraCost'
   );
 
   /*

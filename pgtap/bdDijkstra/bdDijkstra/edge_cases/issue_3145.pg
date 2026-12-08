@@ -52,7 +52,7 @@ BEGIN
     $$SELECT seq, node, edge, cost, agg_cost FROM pgr_dijkstra(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_reported',
       1, 5, true)$$,
-    'pgr_bdDijkstra: reported example 1 -> 5 must match pgr_dijkstra (cost 11 via 1 -> 4 -> 5)'
+    'pgr_bdDijkstra: reported example 1 -> 5 must match pgr_dijkstra'
   );
 
   /*
@@ -79,7 +79,7 @@ BEGIN
     $$SELECT seq, node, edge, cost, agg_cost FROM pgr_dijkstra(
       'SELECT id, source, target, cost, reverse_cost FROM edges_3145_onehop',
       1, 6, true)$$,
-    'pgr_bdDijkstra: 1 -> 6 must match pgr_dijkstra (cost 4 in a single step)'
+    'pgr_bdDijkstra: 1 -> 6 must match pgr_dijkstra'
   );
 
   /*
