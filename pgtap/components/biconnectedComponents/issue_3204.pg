@@ -4,7 +4,7 @@
 
 BEGIN;
 
-SELECT plan(2);
+SELECT plan(4);
 
 PREPARE only_loop AS
 SELECT * FROM pgr_biconnectedComponents(
@@ -22,6 +22,21 @@ PREPARE edge_and_loop_ok AS
 SELECT * FROM (VALUES (1::BIGINT, 1::BIGINT, 1::BIGINT)) AS t(seq, component, edge);
 
 SELECT results_eq('edge_and_loop', 'edge_and_loop_ok', '3204: self-loop is not returned with the other edge');
+
+PREPARE loop_second AS
+SELECT seq, component, edge FROM pgr_biconnectedComponents(
+  $$SELECT 1 AS id, 1 AS source, 2 AS target, 1.0::float8 AS cost
+    UNION ALL
+    SELECT 2, 2, 2, 1.0$$);
+
+PREPARE loop_first AS
+SELECT seq, component, edge FROM pgr_biconnectedComponents(
+  $$SELECT 2 AS id, 2 AS source, 2 AS target, 1.0::float8 AS cost
+    UNION ALL
+    SELECT 1, 1, 2, 1.0$$);
+
+SELECT results_eq('loop_second', 'edge_and_loop_ok', '3204: self-loop on the other vertex is not returned');
+SELECT results_eq('loop_first', 'edge_and_loop_ok', '3204: same graph with the loop row first');
 
 SELECT finish();
 ROLLBACK;
