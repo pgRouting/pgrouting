@@ -191,7 +191,7 @@ class Pgr_bidirectional {
 
 
 
-    bool found(const V &node) {
+    virtual bool found(const V &node) {
         /*
          * Update common node
          */
@@ -205,6 +205,20 @@ class Pgr_bidirectional {
             }
         }
         return false;
+    }
+
+    void record_meeting(const V &node) {
+        /* same start and end: no round trip through a neighbour */
+        if (v_source == v_target) return;
+
+        if (forward_cost[node] >= INF) return;
+        if (backward_cost[node] >= INF) return;
+
+        auto total = forward_cost[node] + backward_cost[node];
+        if (total < best_cost) {
+            best_cost = total;
+            v_min_node = node;
+        }
     }
 
     virtual
