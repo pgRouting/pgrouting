@@ -473,7 +473,7 @@ Pg_points_graph::create_new_edges() {
                         last_rcost = deltarFraction * edge.reverse_cost;
                         Edge_t new_edge = {
                             edge.id,
-                            prev_target,
+                            prev_rtarget,
                             point.vertex_id,
                             -1,
                             last_rcost};

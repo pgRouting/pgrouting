@@ -1,0 +1,68 @@
+/* :file: This file is part of the pgRouting project.
+:copyright: Copyright (c) 2026-2026 pgRouting developers
+:license: Creative Commons Attribution-Share Alike 3.0 https://creativecommons.org/licenses/by-sa/3.0 */
+
+BEGIN;
+
+SET extra_float_digits=-3;
+
+SELECT CASE WHEN min_version('4.1.0') THEN plan(4) ELSE plan(1) END;
+
+CREATE OR REPLACE FUNCTION test_cases()
+RETURNS SETOF TEXT AS
+$BODY$
+BEGIN
+
+  IF NOT min_version('4.1.0') THEN
+    RETURN QUERY SELECT skip(1, 'pgr_withPoints: Fix implemented on 4.1.0');
+    RETURN;
+  END IF;
+
+  /* Two way edge 1 (1 -> 2) with cost = reverse_cost = 10
+     Points on the same edge: -1 at fraction 0.3 and -2 at fraction 0.6
+     Point -2 is on both sides, so it is 6 away from vertex 1
+   */
+
+  -- both points on both sides
+  PREPARE q1 AS
+  SELECT agg_cost::TEXT FROM pgr_withPoints(
+    $$SELECT 1 AS id, 1 AS source, 2 AS target, 10::float AS cost, 10::float AS reverse_cost$$,
+    $$SELECT * FROM (VALUES (1, 1, 0.3, 'b'::CHAR), (2, 1, 0.6, 'b'::CHAR)) AS t (pid, edge_id, fraction, side)$$,
+    -2, 1, 'r', true) WHERE edge < 0;
+
+  RETURN QUERY SELECT results_eq('q1', ARRAY['6']::TEXT[], 'Cost from -2 to 1: points on both sides');
+
+  -- first point on the left side, driving on the right
+  PREPARE q2 AS
+  SELECT agg_cost::TEXT FROM pgr_withPoints(
+    $$SELECT 1 AS id, 1 AS source, 2 AS target, 10::float AS cost, 10::float AS reverse_cost$$,
+    $$SELECT * FROM (VALUES (1, 1, 0.3, 'l'::CHAR), (2, 1, 0.6, 'b'::CHAR)) AS t (pid, edge_id, fraction, side)$$,
+    -2, 1, 'r', true) WHERE edge < 0;
+
+  RETURN QUERY SELECT results_eq('q2', ARRAY['6']::TEXT[], 'Cost from -2 to 1: first point on the left side');
+
+  -- first point on the right side, driving on the right
+  PREPARE q3 AS
+  SELECT agg_cost::TEXT FROM pgr_withPoints(
+    $$SELECT 1 AS id, 1 AS source, 2 AS target, 10::float AS cost, 10::float AS reverse_cost$$,
+    $$SELECT * FROM (VALUES (1, 1, 0.3, 'r'::CHAR), (2, 1, 0.6, 'b'::CHAR)) AS t (pid, edge_id, fraction, side)$$,
+    -2, 1, 'r', true) WHERE edge < 0;
+
+  RETURN QUERY SELECT results_eq('q3', ARRAY['6']::TEXT[], 'Cost from -2 to 1: first point on the right side');
+
+  PREPARE q4 AS
+  SELECT agg_cost::TEXT FROM pgr_withPoints(
+    $$SELECT 1 AS id, 1 AS source, 2 AS target, 10::float AS cost, 10::float AS reverse_cost$$,
+    $$SELECT * FROM (VALUES (1, 1, 0.3, 'r'::CHAR), (2, 1, 0.6, 'b'::CHAR)) AS t (pid, edge_id, fraction, side)$$,
+    1, -2, 'r', true) WHERE edge < 0;
+
+  RETURN QUERY SELECT results_eq('q4', ARRAY['6']::TEXT[], 'Cost from 1 to -2: first point on the right side');
+
+END;
+$BODY$
+language plpgsql;
+
+SELECT test_cases();
+
+SELECT * FROM finish();
+ROLLBACK;
