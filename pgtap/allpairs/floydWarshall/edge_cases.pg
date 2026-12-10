@@ -6,7 +6,7 @@
 BEGIN;
 
 UPDATE edges SET cost = sign(cost), reverse_cost = sign(reverse_cost);
-SELECT plan(15);
+SELECT plan(17);
 
 SELECT test_agg_cost('pgr_floydWarshall', true);
 SELECT test_agg_cost('pgr_floydWarshall', false);
@@ -25,6 +25,24 @@ SELECT * FROM pgr_floydWarshall(
 
 SELECT lives_ok('q2', 'SHOULD WORK: without id with flag');
 SELECT lives_ok('q3', 'SHOULD WORK: without id, with flag');
+
+PREPARE q_empty AS
+SELECT * FROM pgr_floydWarshall(
+    'SELECT id, source, target, cost FROM edges WHERE id < 0'
+);
+
+PREPARE q_disconnected AS
+SELECT * FROM pgr_floydWarshall(
+    'SELECT id, source, target, cost FROM edges WHERE id IN (1, 17)'
+);
+
+SELECT is_empty('q_empty', 'SHOULD BE EMPTY: empty edge set without underflow');
+SELECT set_eq(
+    'q_disconnected',
+    'VALUES (5::BIGINT, 6::BIGINT, 1::FLOAT8), (2::BIGINT, 4::BIGINT, 1::FLOAT8)',
+    'SHOULD WORK: disconnected components return exact off-diagonal pairs'
+);
+
 
 SELECT finish();
 ROLLBACK;
