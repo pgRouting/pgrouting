@@ -85,6 +85,12 @@ To see all issues & pull requests closed by this release see the
      :start-after: Version 4.1.0
      :end-before: Description
 
+* pgr_makeMaximalPlanar
+
+  .. include:: pgr_makeMaximalPlanar.rst
+     :start-after: Version 4.1.0
+     :end-before: Description
+
 * pgr_maxWeightedMatch
 
   .. include:: pgr_maxWeightedMatch.rst
@@ -102,6 +108,7 @@ To see all issues & pull requests closed by this release see the
 
 * :issue:`3136`: pgr_maxWeightedMatch
 * :issue:`3140`: pgr_makeBiconnectedPlanar
+* :issue:`3141`: pgr_makeMaximalPlanar
 * :issue:`3142`: pgr_coreNumbers
 * :issue:`3143`: pgr_planarFaces
 * :issue:`3171`: pgr_hawickUniqueCircuits: new functionality
