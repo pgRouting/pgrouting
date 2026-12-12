@@ -51,6 +51,10 @@ To see all issues & pull requests closed by this release see the
 
   * New experimental function.
 
+* pgr_makeMaximalPlanar
+
+  * New experimental function.
+
 * pgr_maxWeightedMatch
 
   * New experimental function.
@@ -63,6 +67,7 @@ To see all issues & pull requests closed by this release see the
 
 * [#3136](https://github.com/pgRouting/pgrouting/issues/3136): pgr_maxWeightedMatch
 * [#3140](https://github.com/pgRouting/pgrouting/issues/3140): pgr_makeBiconnectedPlanar
+* [#3141](https://github.com/pgRouting/pgrouting/issues/3141): pgr_makeMaximalPlanar
 * [#3142](https://github.com/pgRouting/pgrouting/issues/3142): pgr_coreNumbers
 * [#3143](https://github.com/pgRouting/pgrouting/issues/3143): pgr_planarFaces
 * [#3171](https://github.com/pgRouting/pgrouting/issues/3171): pgr_hawickUniqueCircuits: new functionality
