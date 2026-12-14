@@ -112,11 +112,13 @@ Additional Examples
      </tr>
    </table>
 
-.. image:: images/mwm_graph.png
-   :width: 0
+.. only:: html
 
-.. image:: images/mwm_result.png
-   :width: 0
+   .. image:: images/mwm_graph.png
+      :width: 0
+
+   .. image:: images/mwm_result.png
+      :width: 0
 
 :Example: Maximum weighted matching on a custom 5-vertex graph.
 

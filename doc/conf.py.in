@@ -284,6 +284,12 @@ latex_elements = {
 # The font size ('10pt', '11pt' or '12pt').
 'pointsize': '10pt',
 
+# Keep long, unbroken tokens in SQL and result examples inside the page margins.
+'sphinxsetup': 'verbatimforcewraps=true, verbatimmaxoverfull=0',
+
+# Some algorithm descriptions contain more than four nested bullet lists.
+'maxlistdepth': '8',
+
 # Additional stuff for the LaTeX preamble.
 #'preamble': '',
 }
