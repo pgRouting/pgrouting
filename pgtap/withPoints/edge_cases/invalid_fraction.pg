@@ -23,7 +23,7 @@ SELECT throws_ok($$
     'SELECT id, source, target, cost, reverse_cost FROM edges',
     'SELECT 1 AS pid, 1 AS edge_id, 1.5::FLOAT AS fraction',
     -1, 10)$$,
-  'XX000', $$Invalid value of 'fraction': 1.500000$$,
+  'XX000', $$Invalid value of 'fraction', expected a value between 0 and 1$$,
   'fraction bigger than 1');
 
 RETURN QUERY
@@ -32,7 +32,7 @@ SELECT throws_ok($$
     'SELECT id, source, target, cost, reverse_cost FROM edges',
     'SELECT 1 AS pid, 1 AS edge_id, -0.2::FLOAT AS fraction',
     -1, 10)$$,
-  'XX000', $$Invalid value of 'fraction': -0.200000$$,
+  'XX000', $$Invalid value of 'fraction', expected a value between 0 and 1$$,
   'fraction smaller than 0');
 
 RETURN QUERY
@@ -41,7 +41,7 @@ SELECT throws_ok($$
     'SELECT id, source, target, cost, reverse_cost FROM edges',
     'SELECT 1 AS pid, 1 AS edge_id, ''NaN''::FLOAT AS fraction',
     -1, 10)$$,
-  'XX000', $$Invalid value of 'fraction': NaN$$,
+  'XX000', $$Invalid value of 'fraction', expected a value between 0 and 1$$,
   'fraction is NaN');
 
 RETURN QUERY
