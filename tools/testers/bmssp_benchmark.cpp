@@ -133,8 +133,11 @@ int main(int argc, char* argv[]) {
             ? std::vector<std::string>{"320"}
             : std::vector<std::string>(argv + 1, argv + argc);
         for (const auto& size : widths) {
-            const int width = std::stoi(size);
-            if (width < 2 || width > 1500) throw std::runtime_error("width must be between 2 and 1500");
+            std::size_t parsed = 0;
+            const int width = std::stoi(size, &parsed);
+            if (parsed != size.size() || width < 2 || width > 1500) {
+                throw std::runtime_error("width must be an integer between 2 and 1500");
+            }
 
             const int vertices = width * width;
             std::mt19937 random(2945);
