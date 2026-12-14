@@ -113,7 +113,8 @@ Result columns
     :end-before: return_cost_end
 
 The four-argument signature adds ``path_id`` (``INTEGER``), the cost rank of the
-path within its vertex pair, starting at 1.
+path within its vertex pair, starting at 1. Use ``(start_vid, end_vid, path_id)``
+as the unique key for storing these results in a table.
 
 Additional Examples
 -------------------------------------------------------------------------------
