@@ -287,6 +287,9 @@ latex_elements = {
 # Keep long, unbroken tokens in SQL and result examples inside the page margins.
 'sphinxsetup': 'verbatimforcewraps=true, verbatimmaxoverfull=0',
 
+# Some algorithm descriptions contain more than four nested bullet lists.
+'maxlistdepth': '8',
+
 # Additional stuff for the LaTeX preamble.
 #'preamble': '',
 }
