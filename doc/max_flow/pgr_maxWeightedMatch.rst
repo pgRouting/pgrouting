@@ -112,11 +112,27 @@ Additional Examples
      </tr>
    </table>
 
-.. image:: images/mwm_graph.png
-   :width: 0
+.. only:: html
 
-.. image:: images/mwm_result.png
-   :width: 0
+   .. image:: images/mwm_graph.png
+      :width: 0
+
+   .. image:: images/mwm_result.png
+      :width: 0
+
+.. only:: latex
+
+   .. figure:: images/mwm_graph.png
+      :width: 60%
+      :alt: Sample graph before maximum weighted matching
+
+      Graph before matching.
+
+   .. figure:: images/mwm_result.png
+      :width: 60%
+      :alt: Sample graph with the maximum weighted matching highlighted
+
+      Graph after matching, with selected edges highlighted.
 
 :Example: Maximum weighted matching on a custom 5-vertex graph.
 
