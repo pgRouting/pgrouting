@@ -63,7 +63,7 @@ IS 'pgr_pickDeliverEuclidean
  - EXPERIMENTAL
  - Parameters:
    - orders SQL with columns:
-     - id, demand, p_x, p_t, d_x, d_y, p_open, p_close, d_open, d_close
+     - id, demand, p_x, p_y, d_x, d_y, p_open, p_close, d_open, d_close
      - optional columns:
        - p_service := 0
        - d_service := 0
@@ -82,5 +82,5 @@ IS 'pgr_pickDeliverEuclidean
    - max_cycles: default := 10
    - initial_sol: default := 4
 - Documentation:
-   - ${PROJECT_DOC_LINK}/pgr_pickDeliver.html
+   - ${PROJECT_DOC_LINK}/pgr_pickDeliverEuclidean.html
 ';
