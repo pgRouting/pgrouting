@@ -5,7 +5,7 @@
 
 BEGIN;
 
-SELECT plan(12);
+SELECT plan(13);
 
 UPDATE edges SET cost = sign(cost) + 0.001 * id * id, reverse_cost = sign(reverse_cost) + 0.001 * id * id;
 
@@ -78,7 +78,7 @@ SELECT edge, cost FROM pgr_prim($$
 
 SELECT set_eq('prim_self_loop_1',
     $$VALUES (1, 10.0), (2, 10.0), (3, 10.0)$$,
-    '5: pgr_prim ignores cheaper self-loops and returns full MST');
+    '6: pgr_prim ignores cheaper self-loops and returns full MST');
 
 -- Issue #3215: Crash reproducer (self-loop cheaper than incoming edge)
 PREPARE prim_self_loop_2 AS
@@ -89,7 +89,7 @@ SELECT edge, cost FROM pgr_prim($$
 
 SELECT set_eq('prim_self_loop_2',
     $$VALUES (1, 2.0)$$,
-    '6: pgr_prim does not crash on cheaper self-loop with reverse_cost');
+    '7: pgr_prim does not crash on cheaper self-loop with reverse_cost');
 
 -- Cheaper self-loop + parallel edges
 PREPARE prim_self_loop_parallel AS
@@ -100,35 +100,35 @@ SELECT edge, cost FROM pgr_prim($$
 
 SELECT set_eq('prim_self_loop_parallel',
     $$VALUES (2, 5.0)$$,
-    '7: pgr_prim ignores cheaper self-loop and picks cheapest parallel edge');
+    '8: pgr_prim ignores cheaper self-loop and picks cheapest parallel edge');
 
 -- Graph with only a self-loop: 0 rows across prim, primBFS, primDFS, primDD (matching kruskal*)
 PREPARE prim_only_self_loop AS
 SELECT * FROM pgr_prim($$
     SELECT 1 AS id, 5 AS source, 5 AS target, 1.0 AS cost, 1.0 AS reverse_cost$$);
-SELECT is_empty('prim_only_self_loop', '8: pgr_prim returns empty set for self-loop-only graph');
+SELECT is_empty('prim_only_self_loop', '9: pgr_prim returns empty set for self-loop-only graph');
 
 PREPARE prim_bfs_only_self_loop AS
 SELECT * FROM pgr_primBFS($$
     SELECT 1 AS id, 5 AS source, 5 AS target, 1.0 AS cost, 1.0 AS reverse_cost$$, 5);
-SELECT is_empty('prim_bfs_only_self_loop', '9: pgr_primBFS returns empty set for self-loop-only graph');
+SELECT is_empty('prim_bfs_only_self_loop', '10: pgr_primBFS returns empty set for self-loop-only graph');
 
 PREPARE prim_dfs_only_self_loop AS
 SELECT * FROM pgr_primDFS($$
     SELECT 1 AS id, 5 AS source, 5 AS target, 1.0 AS cost, 1.0 AS reverse_cost$$, 5);
-SELECT is_empty('prim_dfs_only_self_loop', '10: pgr_primDFS returns empty set for self-loop-only graph');
+SELECT is_empty('prim_dfs_only_self_loop', '11: pgr_primDFS returns empty set for self-loop-only graph');
 
 PREPARE prim_dd_only_self_loop AS
 SELECT * FROM pgr_primDD($$
     SELECT 1 AS id, 5 AS source, 5 AS target, 1.0 AS cost, 1.0 AS reverse_cost$$, 5, 10.0);
-SELECT is_empty('prim_dd_only_self_loop', '11: pgr_primDD returns empty set for self-loop-only graph');
+SELECT is_empty('prim_dd_only_self_loop', '12: pgr_primDD returns empty set for self-loop-only graph');
 
 PREPARE prim_self_loop_missing_root AS
 SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_primBFS($$
     SELECT 1 AS id, 5 AS source, 5 AS target, 1.0 AS cost, 1.0 AS reverse_cost$$, 99);
 SELECT results_eq('prim_self_loop_missing_root',
     $$VALUES (0::BIGINT, 99::BIGINT, 99::BIGINT, -1::BIGINT, 0.0::FLOAT, 0.0::FLOAT)$$,
-    '12: pgr_primBFS returns root row when root is absent from self-loop-only graph');
+    '13: pgr_primBFS returns root row when root is absent from self-loop-only graph');
 
 
 SELECT * FROM finish();
