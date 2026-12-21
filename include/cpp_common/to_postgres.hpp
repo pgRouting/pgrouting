@@ -33,6 +33,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include "c_common/enums.h"
 #include "c_types/contractionHierarchies_rt.h"
+#include "c_types/ia_rt.h"
 #include "c_types/iid_t_rt.h"
 #include "c_types/ii_t_rt.h"
 #include "c_types/routes_t.h"
@@ -239,6 +240,42 @@ void matrix_to_tuple(
 
   Currently works for pgr_contractionHierarchies
 */
+/** @brief get tuples from a transitive closure graph to an IA_rt
+ *
+ * @param[in] graph Created graph with the base Graph
+ * @param[in] tc Transitive closure of graph
+ * @param[out] tuples The C array of <vertex id, adjacent vertex ids, size>
+ */
+template <class G>
+size_t
+get_tuples(
+        const G &graph,
+        const boost::adjacency_list<> &tc,
+        IA_rt *&tuples) {
+    size_t count = boost::num_vertices(tc);
+    tuples = pgr_alloc(count, tuples);
+
+    size_t sequence = 0;
+    boost::graph_traits<boost::adjacency_list<>>::vertex_iterator i, end;
+    boost::graph_traits<boost::adjacency_list<>>::adjacency_iterator ai, a_end;
+    for (boost::tie(i, end) = boost::vertices(tc); i != end; ++i) {
+        auto u = *i;
+        int64_t *target_array = nullptr;
+        auto uid = graph.graph[u].id;
+        boost::tie(ai, a_end) = adjacent_vertices(u, tc);
+        size_t adj_siz = static_cast<size_t>(a_end - ai);
+        target_array = pgr_alloc(adj_siz, target_array);
+        int number = 0;
+        for (; ai != a_end; ++ai) {
+            auto v = *ai;
+            target_array[number++] = graph.graph[v].id;
+        }
+        tuples[sequence] = {uid, target_array, number};
+        ++sequence;
+    }
+    return count;
+}
+
 template <class G>
 void graph_to_tuple(
         G &graph,

@@ -34,10 +34,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "transformation/transitiveClosure.hpp"
 
 #include "cpp_common/pgdata_getters.hpp"
-#include "cpp_common/identifiers.hpp"
 #include "cpp_common/alloc.hpp"
-#include "cpp_common/path.hpp"
 #include "cpp_common/base_graph.hpp"
+#include "cpp_common/to_postgres.hpp"
 
 #include "c_types/ia_rt.h"
 
@@ -49,43 +48,6 @@ pgr_transitiveClosure(
         G &graph) {
     Pgr_transitiveClosure< G > fn_transitiveClosure;
     return fn_transitiveClosure.transitiveClosure(graph);
-}
-
-
-template <typename G>
-void get_postgres_result(
-        G &graph,
-        IA_rt **return_tuples,
-        size_t *count) {
-    using pgrouting::pgr_alloc;
-    boost::adjacency_list <> TC;
-    TC = pgr_transitiveClosure(graph);
-    (*count) = boost::num_vertices(TC);
-    (*return_tuples) = pgr_alloc((*count), (*return_tuples));
-    size_t sequence = 0;
-    boost::graph_traits < boost::adjacency_list <> >::vertex_iterator i, end;
-    boost::graph_traits < boost::adjacency_list <> >::adjacency_iterator ai, a_end;
-    for (boost::tie(i, end) = boost::vertices(TC); i != end; ++i) {
-            auto u = *i;
-            int64_t* target_array = nullptr;
-            auto uid = graph.graph[u].id;
-            boost::tie(ai, a_end) = adjacent_vertices(u, TC);
-            size_t adj_siz = static_cast<size_t>(a_end - ai);
-            target_array = pgr_alloc(adj_siz , target_array);
-            int number = 0;
-            for (; ai != a_end; ++ai) {
-                auto v = *ai;
-                int64_t vid = graph.graph[v].id;
-                target_array[number++] = vid;
-            }
-
-        (*return_tuples)[sequence] = {
-            uid,
-            target_array,
-            number};
-
-         ++sequence;
-    }
 }
 
 }  // namespace
@@ -130,10 +92,11 @@ pgr_do_transitiveClosure(
         pgrouting::DirectedGraph digraph;
         digraph.insert_edges(edges);
 
-        get_postgres_result(
+        boost::adjacency_list<> tc = pgr_transitiveClosure(digraph);
+        (*return_count) = pgrouting::to_postgres::get_tuples(
                 digraph,
-                return_tuples,
-                return_count);
+                tc,
+                (*return_tuples));
 
         *log_msg = to_pg_msg(log);
         *notice_msg = to_pg_msg(notice);
