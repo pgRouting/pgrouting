@@ -31,7 +31,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <vector>
 #include <algorithm>
 
-#include "transitiveClosure/transitiveClosure.hpp"
+#include "transformation/transitiveClosure.hpp"
 
 #include "cpp_common/pgdata_getters.hpp"
 #include "cpp_common/identifiers.hpp"
@@ -39,7 +39,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "cpp_common/path.hpp"
 #include "cpp_common/base_graph.hpp"
 
-#include "c_types/transitiveClosure_rt.h"
+#include "c_types/ia_rt.h"
 
 namespace {
 
@@ -55,7 +55,7 @@ pgr_transitiveClosure(
 template <typename G>
 void get_postgres_result(
         G &graph,
-        TransitiveClosure_rt **return_tuples,
+        IA_rt **return_tuples,
         size_t *count) {
     using pgrouting::pgr_alloc;
     boost::adjacency_list <> TC;
@@ -65,7 +65,6 @@ void get_postgres_result(
     size_t sequence = 0;
     boost::graph_traits < boost::adjacency_list <> >::vertex_iterator i, end;
     boost::graph_traits < boost::adjacency_list <> >::adjacency_iterator ai, a_end;
-    int ii = 1;
     for (boost::tie(i, end) = boost::vertices(TC); i != end; ++i) {
             auto u = *i;
             int64_t* target_array = nullptr;
@@ -81,7 +80,6 @@ void get_postgres_result(
             }
 
         (*return_tuples)[sequence] = {
-            ii++,
             uid,
             target_array,
             number};
@@ -100,7 +98,7 @@ void
 pgr_do_transitiveClosure(
         const char *edges_sql,
 
-        TransitiveClosure_rt **return_tuples,
+        IA_rt **return_tuples,
         size_t *return_count,
         char **log_msg,
         char **notice_msg,

@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: transitiveClosure_rt.h
+File: ia_rt.h
 
 Copyright (c) 2015-2026 pgRouting developers
 Mail: project@pgrouting.org
@@ -27,8 +27,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  ********************************************************************PGR-GNU*/
 /*! @file */
 
-#ifndef INCLUDE_C_TYPES_TRANSITIVECLOSURE_RT_H_
-#define INCLUDE_C_TYPES_TRANSITIVECLOSURE_RT_H_
+#ifndef INCLUDE_C_TYPES_IA_RT_H_
+#define INCLUDE_C_TYPES_IA_RT_H_
 #pragma once
 
 /* for int64_t */
@@ -38,14 +38,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #   include <stdint.h>
 #endif
 
-/**************************************************************************
- * return type for contraction
- * ***********************************************************************/
-struct TransitiveClosure_rt {
-    int seq;
+struct IA_rt {
     int64_t vid;
     int64_t *target_array;
     int target_array_size;
 };
 
-#endif  // INCLUDE_C_TYPES_TRANSITIVECLOSURE_RT_H_
+#endif  // INCLUDE_C_TYPES_IA_RT_H_
