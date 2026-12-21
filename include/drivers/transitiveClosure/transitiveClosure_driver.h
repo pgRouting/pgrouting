@@ -32,10 +32,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #ifdef __cplusplus
 #   include <cstddef>
-using TransitiveClosure_rt = struct TransitiveClosure_rt;
+using IA_rt = struct IA_rt;
 #else
 #   include <stddef.h>
-typedef struct TransitiveClosure_rt TransitiveClosure_rt;
+typedef struct IA_rt IA_rt;
 #endif
 
 #ifdef __cplusplus
@@ -45,7 +45,7 @@ extern "C" {
 void pgr_do_transitiveClosure(
         const char*,
 
-        TransitiveClosure_rt**, size_t*,
+        IA_rt**, size_t*,
         char**, char**, char**);
 
 #ifdef __cplusplus
