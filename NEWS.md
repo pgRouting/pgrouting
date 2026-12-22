@@ -278,7 +278,6 @@ Summary of changes by function
 
 * pgr_contraction
 
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_contraction(text,bigint[],integer,bigint[],boolean)
 
@@ -326,11 +325,6 @@ Summary of changes by function
 * pgr_edwardMoore
 
   * Output columns standardized to ``(seq, path_seq, start_vid, end_vid, node, edge, cost, agg_cost)``
-  .. rubric:: Version 3.2.0
-  * New experimental signature:
-    * pgr_edwardMoore(Combinations)
-  .. rubric:: Version 3.0.0
-  * New experimental function.
 
 * pgr_kingOrdering
 
@@ -342,7 +336,6 @@ Summary of changes by function
 
 * pgr_maxCardinalityMatch
 
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_maxCardinalityMatch(text,boolean)
 
@@ -373,7 +366,6 @@ Summary of changes by function
 * pgr_trsp
 
   * Function promoted to official.
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_trsp(text,integer,integer,boolean,boolean,text)
     * pgr_trsp(text,integer,double precision,integer,double precision,boolean,boolean,text)
@@ -381,7 +373,6 @@ Summary of changes by function
 * pgr_trspVia
 
   * Function promoted to official.
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_trspviavertices(text,anyarray,boolean,boolean,text)
 
@@ -410,7 +401,6 @@ Summary of changes by function
 
   * Results change depending on input order
   * Only for undirected graphs
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_tsp(text,bigint,bigint,double precision,integer,integer,integer,double
       precision,double precision,double precision,boolean)
@@ -418,7 +408,6 @@ Summary of changes by function
 * pgr_TSPeuclidean
 
   * Results change depending on input order
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_tspeuclidean(text,bigint,bigint,double precision,integer,integer,
       integer,double precision,double precision,double precision,boolean)
@@ -433,7 +422,6 @@ Summary of changes by function
   * **Driving side** parameter is positional unnamed and compulsory.
     * Valid values depend on kind of graph
   * Output columns standardized to ``(seq, path_seq, start_vid, end_vid, node, edge, cost, agg_cost)``
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_withpoints(text,text,anyarray,anyarray,boolean,character,boolean)
     * pgr_withpoints(text,text,anyarray,bigint,boolean,character,boolean)
@@ -466,7 +454,6 @@ Summary of changes by function
 * pgr_withPointsDD
 
   * Function promoted to official.
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_withpointsdd(text,text,bigint,double precision,boolean,character,boolean)
     * pgr_withpointsdd(text,text,anyarray,double precision,boolean,character,boolean,boolean)
@@ -474,7 +461,6 @@ Summary of changes by function
 * pgr_withPointsKSP
 
   * Function promoted to official.
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_withpointsksp(text,text,bigint,bigint,integer,boolean,boolean,character,boolean)
 
@@ -483,7 +469,6 @@ Summary of changes by function
   * Function promoted to official.
   * **Driving side** parameter is positional unnamed and compulsory.
     * Valid values depend on kind of graph
-  .. Breaking change
   * Breaking change, signatures no longer available:
     * pgr_withpointsvia(text,text,anyarray,boolean,boolean,boolean,character,boolean)
 

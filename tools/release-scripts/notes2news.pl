@@ -179,10 +179,12 @@ sub find_stuff {
         next if $skipping and $line !~ /$mstart/;
         $skipping = 0;
         next if $line =~ /$mstart/;
+        last if $line =~ /$mend/;
         $line =~ s/[\|]+//g;
         $line =~ s/($check)/$conversions{$1}/go;
-        print $ofh "  $line" if $line !~ /$mend/ && $line ne "\n";
-        last if $line =~ /$mend/;
+        $line =~ s/^\.\. rubric::\s*(.+)$/**$1**/;
+        next if $line =~ /^\.\.(?:\s|$)/;
+        print $ofh "  $line" if $line ne "\n";
     }
     close($fh);
 }
