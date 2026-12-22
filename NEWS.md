@@ -7,7 +7,14 @@ To read all history of releases go to the latest [release notes](https://docs.pg
 
 
 
-### pgRouting 4.1.0 Release Notes
+
+### pgRouting 4.2.0 Release Notes
+
+No Changes Yet
+
+</details>
+
+<details> <summary>pgRouting 4.1.0 Release Notes</summary>
 
 To see all issues & pull requests closed by this release see the
 [#4.1.0](https://github.com/pgRouting/pgrouting/issues?utf8=%E2%9C%93&q=milestone%3A%22Release%204.1.0%22)
@@ -98,6 +105,8 @@ To see all issues & pull requests closed by this release see the
 
 * [#3120](https://github.com/pgRouting/pgrouting/issues/3120): Up min requirements: Boost to 1.74 Postgres to 14 cmake to
   3.22.
+
+</details>
 
 ## pgRouting 4.0
 
