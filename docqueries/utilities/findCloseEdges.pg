@@ -5,7 +5,7 @@ SET extra_float_digits=-3;
 /* -- q1 */
 SELECT
   edge_id, fraction, side, distance,
-  distance, ST_AsText(geom) AS point, ST_AsText(edge) As edge
+  ST_AsText(geom) AS point, ST_AsText(edge) As edge
 FROM pgr_findCloseEdges(
   $$SELECT id, geom FROM edges$$,
   (SELECT geom FROM pointsOfInterest WHERE pid = 5),
