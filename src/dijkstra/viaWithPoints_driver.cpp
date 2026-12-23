@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: trspVia_withPoints_driver.cpp
+File: viaWithPoints_driver.cpp
 
 Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
@@ -26,19 +26,19 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#include "drivers/trsp/trspVia_withPoints_driver.h"
+#include "drivers/viaWithPoints_driver.hpp"
 
+#include <algorithm>
 #include <sstream>
 #include <deque>
 #include <vector>
-#include <algorithm>
 #include <string>
 
 #include "c_types/routes_t.h"
 #include "cpp_common/restriction_t.hpp"
 #include "cpp_common/pgdata_getters.hpp"
 #include "cpp_common/combinations.hpp"
-
+#include "cpp_common/utilities.hpp"
 #include "cpp_common/to_postgres.hpp"
 #include "cpp_common/assert.hpp"
 #include "cpp_common/rule.hpp"
@@ -97,7 +97,7 @@ do_viaWithPoints(
         const std::string &edges_sql,
         const std::string &restrictions_sql,
         const std::string &points_sql,
-        const std::string &edges_of_points_sql,
+
         ArrayType *viaArr,
 
         bool directed,
@@ -133,19 +133,28 @@ do_viaWithPoints(
             return;
         }
 
+        if (points_sql.empty()) {
+            err << "Empty points SQL";
+        }
+
         auto via = get_intArray(viaArr, false);
+
+        std::string enop;
+        std::string eofp;
+
+        pgrouting::get_new_queries(edges_sql, points_sql, eofp, enop);
 
         hint = points_sql;
         auto points = get_points(points_sql);
 
-        hint = edges_of_points_sql;
-        auto edges_of_points = get_edges(edges_of_points_sql, true, false);
+        hint = eofp;
+        auto edges_of_points = !eofp.empty()? get_edges(eofp, true, false) : std::vector<Edge_t>();
 
-        hint = edges_sql;
-        auto edges = get_edges(edges_sql, true, false);
+        hint = enop;
+        auto edges = !enop.empty()? get_edges(enop, true, false) : std::vector<Edge_t>();
         hint = "";
 
-        if (edges.size() + edges_of_points.size() == 0) {
+        if (edges.empty() && edges_of_points.empty()) {
             notice << "No edges found";
             log << edges_sql;
             return;
@@ -159,10 +168,9 @@ do_viaWithPoints(
         /*
          * processing points
          */
-        pgrouting::Pg_points_graph pg_graph(
-                points, edges_of_points,
+        pgrouting::Pg_points_graph pg_graph(points, edges_of_points,
                 true,
-                driving_side,
+                pgrouting::estimate_drivingSide(driving_side, which),
                 directed);
 
         if (pg_graph.has_error()) {
@@ -170,15 +178,25 @@ do_viaWithPoints(
             err << pg_graph.get_error();
             return;
         }
+        auto new_edges = pg_graph.new_edges();
+
+        edges.insert(edges.end(), new_edges.begin(), new_edges.end());
+
+        if (edges.empty()) {
+            notice << "No edges found";
+            log << edges_sql;
+            return;
+        }
+        hint = "";
 
         DirectedGraph digraph;
         UndirectedGraph undigraph;
 
         std::deque<Path> paths;
+
         if (directed) {
             digraph.insert_edges(edges);
-            digraph.insert_edges(pg_graph.new_edges());
-            pgrouting::dijkstraVia(
+                pgrouting::dijkstraVia(
                     digraph,
                     via,
                     paths,
@@ -187,7 +205,6 @@ do_viaWithPoints(
                     log);
         } else {
             undigraph.insert_edges(edges);
-            undigraph.insert_edges(pg_graph.new_edges());
             pgrouting::dijkstraVia(
                     undigraph,
                     via,

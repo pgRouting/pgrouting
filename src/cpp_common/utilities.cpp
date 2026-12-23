@@ -139,6 +139,10 @@ get_name(Which which) {
             return "pgr_hawickUniqueCircuits";
         case OLDHAWICKCIRCUITS:
             return "pgr_hawickCircuits(deprecated)";
+        case DIJKSTRAVIAWP:
+            return "pgr_dijkstraVia_WithPoints";
+        case TRSPVIAWP:
+            return "pgr_trspVia_withPoints";
         case DIJKSTRAVIA:
             return "pgr_dijkstraVia";
         case TRSPVIA:

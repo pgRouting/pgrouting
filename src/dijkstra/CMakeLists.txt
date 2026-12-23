@@ -11,6 +11,7 @@ ADD_LIBRARY(dijkstra OBJECT
     shortestPathWithPoints_driver.cpp
     shortestPathWithPoints_process.cpp
 
+    viaWithPoints_driver.cpp
     via_driver.cpp
     via_process.cpp
 )

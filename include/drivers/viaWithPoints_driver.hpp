@@ -45,7 +45,7 @@ namespace drivers {
 
 void do_via(
         const std::string&, const std::string&,
-        const std::string&, const std::string&,
+        const std::string&,
         ArrayType*,
 
         bool,
