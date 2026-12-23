@@ -13,6 +13,4 @@ ADD_LIBRARY(dijkstra OBJECT
 
     via_driver.cpp
     via_process.cpp
-
-    dijkstraVia_driver.cpp
 )
