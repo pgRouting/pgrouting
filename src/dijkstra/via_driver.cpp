@@ -178,7 +178,7 @@ do_via(
         /*
          * Exit with the current results when there are no restrictions
          */
-        if (restrictions.empty()) {
+        if (which == DIJKSTRAVIA || restrictions.empty()) {
             return_count = get_viaRoute(paths, &return_tuples);
             return;
         }

@@ -27,57 +27,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include <stdbool.h>
 #include "c_common/postgres_connection.h"
+
 #include "c_types/routes_t.h"
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
-#include "drivers/trsp/trspVia_driver.h"
+#include "process/via_process.h"
 
 PGDLLEXPORT Datum _pgr_trspvia(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_trspvia);
-
-static
-void
-process(
-        char* edges_sql,
-        char* restrictions_sql,
-        ArrayType *vias,
-        bool directed,
-        bool strict,
-        bool U_turn_on_edge,
-        Routes_t **result_tuples,
-        size_t *result_count) {
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    clock_t start_t = clock();
-    pgr_do_trspVia(
-            edges_sql,
-            restrictions_sql,
-            vias,
-            directed,
-            strict,
-            U_turn_on_edge,
-            result_tuples,
-            result_count,
-            &log_msg,
-            &notice_msg,
-            &err_msg);
-    time_msg("processing pgr_trspVia", start_t, clock());
-
-    if (err_msg && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = NULL;
-        (*result_count) = 0;
-    }
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    pgr_SPI_finish();
-}
-
 
 PGDLLEXPORT Datum
 _pgr_trspvia(PG_FUNCTION_ARGS) {
@@ -92,25 +47,26 @@ _pgr_trspvia(PG_FUNCTION_ARGS) {
         funcctx = SRF_FIRSTCALL_INIT();
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
 
-        process(
+        pgr_process_via(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 PG_GETARG_ARRAYTYPE_P(2),
                 PG_GETARG_BOOL(3),
                 PG_GETARG_BOOL(4),
                 PG_GETARG_BOOL(5),
+
+                TRSPVIA,
                 &result_tuples,
                 &result_count);
 
         funcctx->max_calls = result_count;
-
         funcctx->user_fctx = result_tuples;
-        if (get_call_result_type(fcinfo, NULL, &tuple_desc)
-                != TYPEFUNC_COMPOSITE)
+        if (get_call_result_type(fcinfo, NULL, &tuple_desc) != TYPEFUNC_COMPOSITE) {
             ereport(ERROR,
                     (errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
                      errmsg("function returning record called in context "
                          "that cannot accept type record")));
+        }
 
         funcctx->tuple_desc = tuple_desc;
         MemoryContextSwitchTo(oldcontext);
