@@ -4,7 +4,7 @@
 
 BEGIN;
 
-SELECT CASE WHEN min_lib_version('4.1.0') THEN plan(4) ELSE plan(1) END;
+SELECT CASE WHEN min_lib_version('4.1.0') THEN plan(5) ELSE plan(1) END;
 
 CREATE OR REPLACE FUNCTION edge_cases()
 RETURNS SETOF TEXT AS
@@ -47,6 +47,16 @@ SELECT * FROM pgr_bridges(
 
 RETURN QUERY
 SELECT is_empty('only_loop', 'A self-loop is not a bridge');
+
+PREPARE chain_parallel_and_loop AS
+SELECT * FROM pgr_bridges(
+  'SELECT * FROM (VALUES (1, 1, 2, 1.0::FLOAT), (2, 1, 2, 1.0), (3, 2, 3, 1.0),
+                         (4, 3, 4, 1.0), (5, 4, 4, 1.0))
+   AS t(id, source, target, cost)');
+
+RETURN QUERY
+SELECT set_eq('chain_parallel_and_loop', 'VALUES (3::BIGINT), (4::BIGINT)',
+  'Parallel edges, then a chain ending in a self-loop');
 
 END;
 $BODY$
