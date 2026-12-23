@@ -45,16 +45,21 @@ extern "C" {
 #include "cpp_common/alloc.hpp"
 
 #include "drivers/via_driver.hpp"
+#include "drivers/viaWithPoints_driver.hpp"
 
 
 void pgr_process_via(
         const char *edges_sql,
         const char *restrictions_sql,
+        const char *points_sql,
         ArrayType* viaArr,
 
         bool directed,
         bool strict,
         bool U_turn_on_edge,
+
+        char driving_side,
+        bool details,
 
         enum Which which,
         Routes_t** return_tuples, size_t* return_count) {
@@ -68,19 +73,46 @@ void pgr_process_via(
     std::ostringstream notice;
 
     clock_t start_t = clock();
-    pgrouting::drivers::do_via(
-            edges_sql? edges_sql : "",
-            restrictions_sql? restrictions_sql : "",
-            viaArr,
+    switch (which) {
+        case DIJKSTRAVIA:
+        case TRSPVIA:
+            pgrouting::drivers::do_via(
+                    edges_sql? edges_sql : "",
+                    restrictions_sql? restrictions_sql : "",
+                    viaArr,
 
-            directed,
-            strict,
-            U_turn_on_edge,
+                    directed,
+                    strict,
+                    U_turn_on_edge,
 
-            which,
+                    which,
 
-            (*return_tuples), (*return_count),
-            log, notice, err);
+                    (*return_tuples), (*return_count),
+                    log, notice, err);
+            break;
+        case DIJKSTRAVIAWP:
+        case TRSPVIAWP:
+            pgrouting::drivers::do_viaWithPoints(
+                    edges_sql? edges_sql : "",
+                    restrictions_sql? restrictions_sql : "",
+                    points_sql? points_sql : "",
+                    viaArr,
+
+                    directed,
+                    strict,
+                    U_turn_on_edge,
+                    driving_side,
+                    details,
+
+                    which,
+
+                    (*return_tuples), (*return_count),
+                    log, notice, err);
+            break;
+        default:
+            err << "Unknown via function";
+    }
+
 
     auto name = std::string(" processing ") + pgrouting::get_name(which);
     time_msg(name.c_str(), start_t, clock());

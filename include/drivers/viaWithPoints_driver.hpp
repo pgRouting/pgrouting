@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: via_driver.hpp
+File: viaWithPoints_driver.hpp
 
 Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
@@ -26,9 +26,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_VIA_DRIVER_HPP_
-#define INCLUDE_DRIVERS_VIA_DRIVER_HPP_
-
+#ifndef INCLUDE_DRIVERS_VIAWITHPOINTS_DRIVER_HPP_
+#define INCLUDE_DRIVERS_VIAWITHPOINTS_DRIVER_HPP_
+#pragma once
 
 #include <cstddef>
 #include <cstdint>
@@ -43,14 +43,12 @@ using ArrayType = struct ArrayType;
 namespace pgrouting {
 namespace drivers {
 
-void do_via(
-        const std::string&, const std::string&,
-        const std::string&,
+void do_viaWithPoints(
+        const std::string&, const std::string&, const std::string&,
         ArrayType*,
 
-        bool,
-        bool,
-        bool,
+        bool, bool, bool,
+        char, bool,
 
         Which,
         Routes_t*&, size_t&,
@@ -59,4 +57,4 @@ void do_via(
 }  // namespace drivers
 }  // namespace pgrouting
 
-#endif  // INCLUDE_DRIVERS_VIA_DRIVER_HPP_
+#endif  // INCLUDE_DRIVERS_VIAWITHPOINTS_DRIVER_HPP_

@@ -52,10 +52,14 @@ _pgr_dijkstravia(PG_FUNCTION_ARGS) {
         pgr_process_via(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 NULL,
+                NULL,
                 PG_GETARG_ARRAYTYPE_P(1),
                 PG_GETARG_BOOL(2),
                 PG_GETARG_BOOL(3),
                 PG_GETARG_BOOL(4),
+
+                ' ',
+                false,
 
                 DIJKSTRAVIA,
                 &result_tuples,

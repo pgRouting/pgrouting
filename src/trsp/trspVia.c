@@ -50,10 +50,14 @@ _pgr_trspvia(PG_FUNCTION_ARGS) {
         pgr_process_via(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
+                NULL,
                 PG_GETARG_ARRAYTYPE_P(2),
                 PG_GETARG_BOOL(3),
                 PG_GETARG_BOOL(4),
                 PG_GETARG_BOOL(5),
+
+                ' ',
+                false,
 
                 TRSPVIA,
                 &result_tuples,

@@ -52,10 +52,14 @@ extern "C" {
 void pgr_process_via(
         const char*,
         const char*,
+        const char*,
         ArrayType*,
 
         bool,
         bool,
+        bool,
+
+        char,
         bool,
 
         enum Which,
