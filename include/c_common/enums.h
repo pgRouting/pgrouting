@@ -72,6 +72,9 @@ enum Which {  // NOLINT(cppcoreguidelines-use-enum-class)
     /* For vrp */
     PICKDELIVER,
     PICKDELIVEREUCLIDEAN,
+    /* For via */
+    DIJKSTRAVIA,
+    TRSPVIA,
     /* For metrics */
     CORENUMBERS,
     /* for closure */
