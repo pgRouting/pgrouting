@@ -27,85 +27,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include <stdbool.h>
 #include "c_common/postgres_connection.h"
+
 #include "c_types/routes_t.h"
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
-#include "drivers/withPoints/get_new_queries.h"
-#include "drivers/trsp/trspVia_withPoints_driver.h"
+#include "process/via_process.h"
 
 PGDLLEXPORT Datum _pgr_trspvia_withpoints_v4(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_trspvia_withpoints_v4);
-
-static
-void
-process(
-        char* edges_sql,
-        char* restrictions_sql,
-        char* points_sql,
-        ArrayType *vias,
-        bool directed,
-
-        bool strict,
-        bool U_turn_on_edge,
-
-        char *driving_side,
-        bool details,
-
-        Routes_t **result_tuples,
-        size_t *result_count) {
-    char d_side = estimate_drivingSide(driving_side[0]);
-    if (d_side == ' ') {
-        pgr_throw_error("Invalid value of 'driving side'", "Valid value are 'r', 'l', 'b'");
-        return;
-    }
-
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    char *edges_of_points_query = NULL;
-    char *edges_no_points_query = NULL;
-    get_new_queries(edges_sql, points_sql, &edges_of_points_query, &edges_no_points_query);
-
-    clock_t start_t = clock();
-    pgr_do_trspVia_withPoints(
-            edges_no_points_query,
-            restrictions_sql,
-            points_sql,
-            edges_of_points_query,
-            vias,
-
-            directed,
-
-            d_side,
-            details,
-
-            strict,
-            U_turn_on_edge,
-
-            result_tuples, result_count,
-            &log_msg, &notice_msg, &err_msg);
-    time_msg("processing pgr_trspVia_withPoints", start_t, clock());
-
-    if (err_msg && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = NULL;
-        (*result_count) = 0;
-    }
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    if (edges_of_points_query) {
-        pfree(edges_of_points_query); edges_of_points_query = NULL;
-    }
-    if (edges_no_points_query) {
-        pfree(edges_no_points_query); edges_no_points_query = NULL;
-    }
-
-    pgr_SPI_finish();
-}
 
 PGDLLEXPORT Datum
 _pgr_trspvia_withpoints_v4(PG_FUNCTION_ARGS) {
@@ -121,7 +48,7 @@ _pgr_trspvia_withpoints_v4(PG_FUNCTION_ARGS) {
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
 
 
-        process(
+        pgr_process_via(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 text_to_cstring(PG_GETARG_TEXT_P(2)),
@@ -131,9 +58,10 @@ _pgr_trspvia_withpoints_v4(PG_FUNCTION_ARGS) {
                 PG_GETARG_BOOL(5),
                 PG_GETARG_BOOL(6),
 
-                text_to_cstring(PG_GETARG_TEXT_P(7)),
+                text_to_cstring(PG_GETARG_TEXT_P(7))[0],
                 PG_GETARG_BOOL(8),
 
+                TRSPVIAWP,
                 &result_tuples, &result_count);
 
         funcctx->max_calls = result_count;
@@ -222,7 +150,7 @@ _pgr_trspvia_withpoints(PG_FUNCTION_ARGS) {
                     errhint("Consider upgrade pgRouting")));
 #endif
 
-        process(
+        pgr_process_via(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 text_to_cstring(PG_GETARG_TEXT_P(1)),
                 text_to_cstring(PG_GETARG_TEXT_P(2)),
@@ -232,11 +160,11 @@ _pgr_trspvia_withpoints(PG_FUNCTION_ARGS) {
                 PG_GETARG_BOOL(5),
                 PG_GETARG_BOOL(6),
 
-                text_to_cstring(PG_GETARG_TEXT_P(7)),
+                text_to_cstring(PG_GETARG_TEXT_P(7))[0],
                 PG_GETARG_BOOL(8),
 
-                &result_tuples,
-                &result_count);
+                TRSPVIAWP,
+                &result_tuples, &result_count);
 
         funcctx->max_calls = result_count;
         funcctx->user_fctx = result_tuples;

@@ -252,6 +252,8 @@ do_viaWithPoints(
             for (auto &path : paths) path = pg_graph.eliminate_details(path);
         }
 
+        return_count = get_viaRoute(paths, &return_tuples);
+
         if (return_count == 0) {
             log << "No paths found";
         }
