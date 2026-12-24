@@ -239,13 +239,17 @@ EXCEPTION WHEN OTHERS THEN
 END
 $BODY$ LANGUAGE plpgsql;
 
-SELECT is(pg_temp.error_hint('EXECUTE vehiles5'),
+SELECT CASE WHEN min_lib_version('4.1.0') THEN
+  is(pg_temp.error_hint('EXECUTE vehiles5'),
     'end_close was found, also column is expected end_open',
-    'vehiles5, hint: end_close found, end_open expected');
+    'vehiles5, hint: end_close found, end_open expected')
+  ELSE skip(1, 'Hint fixed on 4.1.0') END;
 
-SELECT is(pg_temp.error_hint('EXECUTE vehiles6'),
+SELECT CASE WHEN min_lib_version('4.1.0') THEN
+  is(pg_temp.error_hint('EXECUTE vehiles6'),
     'end_open was found, also column is expected end_close',
-    'vehiles6, hint: end_open found, end_close expected');
+    'vehiles6, hint: end_open found, end_close expected')
+  ELSE skip(1, 'Hint fixed on 4.1.0') END;
 
 ---------------------
 --  start_open > start_close
