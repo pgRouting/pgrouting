@@ -431,14 +431,14 @@ Vehicle_t fetch_vehicle(
             && column_found(info[11].colNumber)) {
         throw std::make_pair(
                 std::string("Column '") + info[10].name + "' not Found",
-                info[10].name + " was found, also column is expected " + info[11].name);
+                info[11].name + " was found, also column is expected " + info[10].name);
     }
 
     if (column_found(info[10].colNumber)
             && !(column_found(info[11].colNumber))) {
         throw std::make_pair(
                 std::string("Column '") + info[11].name + "' not Found",
-                info[11].name + " was found, also column is expected " + info[10].name);
+                info[10].name + " was found, also column is expected " + info[11].name);
     }
     vehicle.end_open_t = column_found(info[10].colNumber) ?
         getFloat8(tuple, tupdesc, info[10]) :
