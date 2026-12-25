@@ -183,8 +183,15 @@ Identifiers<int64_t> bridges(pgrouting::UndirectedGraph &graph) {
         throw;
     }
 
+    /*
+     * Add the leaf vertices: only one edge, not counting self-loops
+     */
     for (auto v : boost::make_iterator_range(vertices(graph.graph))) {
-        if (boost::out_degree(v, graph.graph) == 1) {
+        size_t degree = 0;
+        for (auto e : boost::make_iterator_range(boost::out_edges(v, graph.graph))) {
+            if (boost::target(e, graph.graph) != v) ++degree;
+        }
+        if (degree == 1) {
             art_points.push_back(v);
         }
     }
