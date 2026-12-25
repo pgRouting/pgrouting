@@ -184,7 +184,14 @@ Identifiers<int64_t> bridges(pgrouting::UndirectedGraph &graph) {
     }
 
     for (auto v : boost::make_iterator_range(vertices(graph.graph))) {
-        if (boost::out_degree(v, graph.graph) == 1) {
+        size_t degree = 0;
+        for (auto e : boost::make_iterator_range(out_edges(v, graph.graph))) {
+            if (target(e, graph.graph) != v) {
+                ++degree;
+            }
+        }
+
+        if (degree == 1) {
             art_points.push_back(v);
         }
     }
