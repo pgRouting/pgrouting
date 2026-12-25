@@ -195,7 +195,7 @@ class Pgr_binaryBreadthFirstSearch {
         /* TODO(v4) add correct predecessor node */
         path.push_back({target, -1, 0, current_cost[current_node], 0});
 
-        do {
+        while (true) {
             E e = from_edge[current_node];
             auto from = graph.source(e);
 
@@ -203,7 +203,8 @@ class Pgr_binaryBreadthFirstSearch {
             path.push_back({graph[from].id, graph[e].id, graph[e].cost, current_cost[from], 0});
 
             current_node = from;
-        } while (from_edge[current_node] != default_edge);
+            if (from_edge[current_node] == default_edge) break;
+        }
 
         std::reverse(path.begin(), path.end());
         return path;
