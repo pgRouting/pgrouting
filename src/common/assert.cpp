@@ -28,7 +28,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "cpp_common/assert.hpp"
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <stddef.h>
 
 #ifdef __GLIBC__
@@ -36,6 +35,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #endif
 
 #include <array>
+#include <cstdlib>
+#include <memory>
 #include <string>
 #include <exception>
 
@@ -47,14 +48,15 @@ std::string get_backtrace() {
         int i = 0, trace_size = 0;
 
         trace_size = backtrace(trace.data(), max_trace_size);
-        char** funcNames = backtrace_symbols(trace.data(), trace_size);
+        std::unique_ptr<char*, decltype(&std::free)> funcNames(
+            backtrace_symbols(trace.data(), trace_size), &std::free);
 
         std::string message = "\n*** Execution path***\n";
-        for (i = 0; i < trace_size; ++i) {
-            message += "[bt]" + static_cast<std::string>(funcNames[i]) + "\n";
+        if (funcNames) {
+            for (i = 0; i < trace_size; ++i) {
+                message += "[bt]" + static_cast<std::string>(funcNames.get()[i]) + "\n";
+            }
         }
-
-        free(funcNames);
         return message;
 #else
         return "";
