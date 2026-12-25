@@ -1,0 +1,41 @@
+/* :file: This file is part of the pgRouting project.
+:copyright: Copyright (c) 2026 pgRouting developers
+:license: Creative Commons Attribution-Share Alike 3.0 https://creativecommons.org/licenses/by-sa/3.0 */
+
+BEGIN;
+
+SELECT plan(2);
+
+CREATE TEMP TABLE parallel_edges (
+    id BIGINT,
+    source BIGINT,
+    target BIGINT,
+    cost FLOAT,
+    reverse_cost FLOAT
+);
+
+INSERT INTO parallel_edges VALUES
+    (1, 1, 2, 10, 2),
+    (2, 1, 2, 3, 8),
+    (3, 1, 2, 6, 5);
+
+SELECT results_eq(
+    'SELECT edge, cost FROM pgr_dijkstra(
+        ''SELECT * FROM parallel_edges'',
+        1, 2, true)
+        WHERE edge <> -1',
+    'SELECT 2::BIGINT, 3::FLOAT',
+    'Select the cheapest forward parallel edge'
+);
+
+SELECT results_eq(
+    'SELECT edge, cost FROM pgr_dijkstra(
+        ''SELECT * FROM parallel_edges'',
+        2, 1, true)
+        WHERE edge <> -1',
+    'SELECT 1::BIGINT, 2::FLOAT',
+    'Select the cheapest reverse parallel edge'
+);
+
+SELECT * FROM finish();
+ROLLBACK;
