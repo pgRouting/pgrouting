@@ -1,0 +1,570 @@
+
+
+<!DOCTYPE html>
+
+<html lang="zh-Hans" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>目录 &#8212; pgRouting Manual (4.2)</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=5a695559" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4a28828c" />
+    <script src="_static/documentation_options.js?v=d4057767"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/page_history.js?v=6fb567fd"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="介绍" href="pgRouting-introduction.html" />
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script type="text/javascript" src="_static/js/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery-fix.js"></script>
+<script type="text/javascript" src="_static/bootstrap-2.3.2/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="_static/bootstrap-sphinx.js"></script>
+
+  </head><body>
+
+  <div id="navbar" class="navbar navbar-fixed-top">
+    <div class="navbar-inner">
+      <div class="container">
+        <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
+        <button class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+
+        <a class="brand" href="#">
+          pgRouting</a>
+        <span class="navbar-text pull-left"><b>v4.2</b></span>
+
+        <div class="nav-collapse">
+          <ul class="nav">
+            <li class="divider-vertical"></li>
+            
+            
+              <li class="dropdown globaltoc-container">
+  <a role="button"
+     id="dLabelGlobalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="#">Site <b class="caret"></b></a>
+  <ul class="dropdown-menu globaltoc"
+      role="menu"
+      aria-labelledby="dLabelGlobalToc"><ul>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-introduction.html">介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-installation.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">支持</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sampledata.html">示例数据</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-concepts.html">pgRouting 概念</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="routingFunctions.html">函数族</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="proposed.html">提议的功能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental.html">实验性函数</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">发布说明</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">迁移指南</a></li>
+</ul>
+</ul>
+</li>
+              
+                <li class="dropdown">
+  <a role="button"
+     id="dLabelLocalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="#">Page <b class="caret"></b></a>
+  <ul class="dropdown-menu localtoc"
+      role="menu"
+      aria-labelledby="dLabelLocalToc"><ul>
+<li><a class="reference internal" href="#">目录</a><ul>
+<li><a class="reference internal" href="#general">常规</a><ul>
+</ul>
+</li>
+<li><a class="reference internal" href="#pgrouting-concepts">Pgrouting 概念</a></li>
+<li><a class="reference internal" href="#routingfunctions"><span class="xref std std-doc">routingFunctions</span></a></li>
+<li><a class="reference internal" href="#functions-by-categories">按类别划分的函数</a></li>
+<li><a class="reference internal" href="#available-functions-but-not-official-pgrouting-functions">可用函数，但不是官方 pgRouting 函数</a></li>
+<li><a class="reference internal" href="#release-notes"><span class="xref std std-doc">release_notes</span></a><ul>
+<li><a class="reference internal" href="#pgrouting-4-2-0-release-notes">pgRouting 4.2.0 Release Notes</a></li>
+<li><a class="reference internal" href="#pgrouting-4-1-0-release-notes">pgRouting 4.1.0 Release Notes</a><ul>
+<li><a class="reference internal" href="#build">4.1.0 Build</a></li>
+<li><a class="reference internal" href="#summary-of-changes-by-function">4.1.0 Summary of changes by function</a></li>
+<li><a class="reference internal" href="#new-experimental-functions">4.1.0 New experimental functions.</a></li>
+<li><a class="reference internal" href="#code-enhancements">4.1.0 Code enhancements</a></li>
+<li><a class="reference internal" href="#bug-fixes">4.1.0 Bug Fixes</a></li>
+<li><a class="reference internal" href="#requirements">4.1.0 Requirements</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#all-releases">所有版本</a><ul>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</ul>
+</li>
+              
+            
+            
+              
+                
+  <li>
+    <a href="pgRouting-introduction.html" title="Next Chapter: 介绍"><span class="icon-chevron-right visible-tablet"></span><span class="hidden-sm hidden-tablet">介绍 &raquo;</span>
+    </a>
+  </li>
+              
+            
+            
+            
+            
+              <li></li>
+            
+          </ul>
+
+          
+            
+<form class="navbar-form navbar-right" action="search.html" method="get">
+ <div class="form-group">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+ </div>
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="container">
+    <div class="row">
+        <div class="body span12 content" role="main">
+            <script> document.write(get_history('index','zh-Hans'));  </script>
+            
+  <div class="line-block">
+<div class="line"><br /></div>
+</div>
+<section id="table-of-contents">
+<h1>目录<a class="headerlink" href="#table-of-contents" title="Link to this heading">¶</a></h1>
+<p>pgRouting 扩展了 <a class="reference external" href="https://postgis.net">PostGIS</a>/<a class="reference external" href="https://www.postgresql.org">PostgreSQL</a> 地理空间数据库，以提供地理空间路由和其他网络分析功能。</p>
+<p>这是pgRouting v4.2.0 手册 。</p>
+<img alt="知识共享署名 - 相同方式共享 3.0 许可证" class="align-left" src="_images/ccbysa.png" />
+<p>pgRouting 手册根据 <a class="reference external" href="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-Share Alike 3.0 License</a> 。 您可以随意使用本材料，但我们要求您将功劳归功于 pgRouting 项目，并尽可能提供返回 <a class="reference external" href="https://pgrouting.org">https://pgrouting.org</a> 的链接。 有关 pgRouting 中使用的其他许可证，请参阅 <a class="reference internal" href="pgRouting-introduction.html#license"><span class="std std-ref">许可</span></a> 。</p>
+<section id="general">
+<h2>常规<a class="headerlink" href="#general" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-introduction.html">介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-introduction.html#licensing">许可</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-introduction.html#contributors">贡献者</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-introduction.html#more-information">更多信息</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-installation.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#short-version">简洁版本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#get-the-sources">获取源码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#enabling-and-upgrading-in-the-database">在数据库中启用和升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#dependencies">依赖</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#configuring">配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#building">构建</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#testing">测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-installation.html#see-also">另请参阅</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">支持</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="support.html#reporting-problems">报告问题</a></li>
+<li class="toctree-l2"><a class="reference internal" href="support.html#mailing-list-matrix-gis-stackexchange">Mailing List, Matrix, GIS StackExchange</a></li>
+<li class="toctree-l2"><a class="reference internal" href="support.html#commercial-support">商业支持</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<ul class="simple">
+<li><p>本手册示例中使用的 <a class="reference internal" href="sampledata.html"><span class="doc">示例数据</span></a> 。</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="pgrouting-concepts">
+<h2>Pgrouting 概念<a class="headerlink" href="#pgrouting-concepts" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pgRouting-concepts.html">pgRouting 概念</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#graphs">图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#graphs-without-geometries">没有几何信息的图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#graphs-with-geometries">具有几何图形的图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#check-the-routing-topology">检查路由拓扑</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#function-s-structure">函数的结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#function-s-overloads">函数的重载</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#inner-queries">内部查询</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#parameters">参数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#result-columns">结果列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#performance-tips">性能技巧</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#how-to-contribute">如何贡献</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pgRouting-concepts.html#see-also">另请参阅</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="routingfunctions">
+<h2><a class="reference internal" href="routingFunctions.html"><span class="doc">函数族</span></a><a class="headerlink" href="#routingfunctions" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+</div>
+<p><a class="reference internal" href="allpairs-family.html"><span class="doc">All Pairs - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_floydWarshall.html"><span class="doc">pgr_floydWarshall</span></a> - Floyd-Warshall 算法。</p></li>
+<li><p><a class="reference internal" href="pgr_johnson.html"><span class="doc">pgr_johnson</span></a> - Johnson算法</p></li>
+</ul>
+<p><a class="reference internal" href="aStar-family.html"><span class="doc">A* - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_aStar.html"><span class="doc">pgr_aStar</span></a> - A* 最短路径算法。</p></li>
+<li><p><a class="reference internal" href="pgr_aStarCost.html"><span class="doc">pgr_aStarCost</span></a> - 获取最短路径的总成本。</p></li>
+<li><p><a class="reference internal" href="pgr_aStarCostMatrix.html"><span class="doc">pgr_aStarCostMatrix</span></a> - 获取最短路径的成本矩阵。</p></li>
+</ul>
+<p><a class="reference internal" href="bdAstar-family.html"><span class="doc">双向A* - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_bdAstar.html"><span class="doc">pgr_bdAstar</span></a> - 获取路径的双向A*算法。</p></li>
+<li><p><a class="reference internal" href="pgr_bdAstarCost.html"><span class="doc">pgr_bdAstarCost</span></a> - 双向 A* 算法计算路径成本。</p></li>
+<li><p><a class="reference internal" href="pgr_bdAstarCostMatrix.html"><span class="doc">pgr_bdAstarCostMatrix</span></a> - 用于计算路径成本矩阵的双向 A* 算法。</p></li>
+</ul>
+<p><a class="reference internal" href="bdDijkstra-family.html"><span class="doc">双向 Dijkstra - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_bdDijkstra.html"><span class="doc">pgr_bdDijkstra</span></a> - 最短路径的双向 Dijkstra 算法。</p></li>
+<li><p><a class="reference internal" href="pgr_bdDijkstraCost.html"><span class="doc">pgr_bdDijkstraCost</span></a> - 双向 Dijkstra 计算最短路径的成本</p></li>
+<li><p><a class="reference internal" href="pgr_bdDijkstraCostMatrix.html"><span class="doc">pgr_bdDijkstraCostMatrix</span></a> - 创建最短路径成本矩阵的双向 Dijkstra 算法。</p></li>
+</ul>
+<p><a class="reference internal" href="components-family.html"><span class="doc">分量 - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_connectedComponents.html"><span class="doc">pgr_connectedComponents</span></a> - 无向图的连通分量。</p></li>
+<li><p><a class="reference internal" href="pgr_strongComponents.html"><span class="doc">pgr_strongComponents</span></a> - 有向图的强连通分量。</p></li>
+<li><p><a class="reference internal" href="pgr_biconnectedComponents.html"><span class="doc">pgr_biconnectedComponents</span></a> - 无向图的双连通分量。</p></li>
+<li><p><a class="reference internal" href="pgr_articulationPoints.html"><span class="doc">pgr_articulationPoints</span></a> - 无向图的铰接点。</p></li>
+<li><p><a class="reference internal" href="pgr_bridges.html"><span class="doc">pgr_bridges</span></a> - 无向图的桥。</p></li>
+</ul>
+<p><a class="reference internal" href="contraction-family.html"><span class="doc">收缩 - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_contraction.html"><span class="doc">pgr_contraction</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="dijkstra-family.html"><span class="doc">Dijkstra - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_dijkstra.html"><span class="doc">pgr_dijkstra</span></a> - Dijkstra 最短路径算法。</p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraCost.html"><span class="doc">pgr_dijkstraCost</span></a> - 获取最短路径的总成本。</p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraCostMatrix.html"><span class="doc">pgr_dijkstraCostMatrix</span></a> - 使用 pgr_dijkstra 创建成本矩阵。</p></li>
+<li><p><a class="reference internal" href="pgr_drivingDistance.html"><span class="doc">pgr_drivingDistance</span></a> - 使用 pgr_dijkstra 计算流域信息。</p></li>
+<li><p><a class="reference internal" href="pgr_KSP.html"><span class="doc">pgr_KSP</span></a> - 使用 Yen 算法和 pgr_dijkstra 来获得 K 条最短路径。</p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraVia.html"><span class="doc">pgr_dijkstraVia</span></a> - 获取经过一系列顶点的路径。</p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraNear.html"><span class="doc">pgr_dijkstraNear</span></a> - 获取到最近顶点的路线。</p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraNearCost.html"><span class="doc">pgr_dijkstraNearCost</span></a> - 获取最近顶点的成本。</p></li>
+</ul>
+<p><a class="reference internal" href="flow-family.html"><span class="doc">Flow - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_maxFlow.html"><span class="doc">pgr_maxFlow</span></a> - 仅使用 Push 和 Relabel 算法进行最大流量计算。</p></li>
+<li><p><a class="reference internal" href="pgr_boykovKolmogorov.html"><span class="doc">pgr_boykovKolmogorov</span></a> - Boykov 和 Kolmogorov 的边流动细节。</p></li>
+<li><p><a class="reference internal" href="pgr_edmondsKarp.html"><span class="doc">pgr_edmondsKarp</span></a> - 带有边流量详细信息的 Edmonds 和 Karp 算法。</p></li>
+<li><p><a class="reference internal" href="pgr_pushRelabel.html"><span class="doc">pgr_pushRelabel</span></a> - 推送和重新标记算法以及边流量的详细信息。</p></li>
+<li><p>Applications</p>
+<ul>
+<li><p><a class="reference internal" href="pgr_edgeDisjointPaths.html"><span class="doc">pgr_edgeDisjointPaths</span></a> - 计算两组顶点之间的边不相交路径。</p></li>
+<li><p><a class="reference internal" href="pgr_maxCardinalityMatch.html"><span class="doc">pgr_maxCardinalityMatch</span></a> - 计算图中的最大基数匹配。</p></li>
+</ul>
+</li>
+</ul>
+<p><a class="reference internal" href="kruskal-family.html"><span class="doc">Kruskal - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_kruskal.html"><span class="doc">pgr_kruskal</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_kruskalBFS.html"><span class="doc">pgr_kruskalBFS</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_kruskalDD.html"><span class="doc">pgr_kruskalDD</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_kruskalDFS.html"><span class="doc">pgr_kruskalDFS</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="metrics-family.html"><span class="doc">Metrics - 功能系列</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_degree.html"><span class="doc">pgr_degree</span></a> - 返回顶点集及其关联边数统计。</p></li>
+</ul>
+<p><a class="reference internal" href="prim-family.html"><span class="doc">Prim - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_prim.html"><span class="doc">pgr_prim</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_primBFS.html"><span class="doc">pgr_primBFS</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_primDD.html"><span class="doc">pgr_primDD</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_primDFS.html"><span class="doc">pgr_primDFS</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="reference.html"><span class="doc">参考</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_version.html"><span class="doc">pgr_version</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_full_version.html"><span class="doc">pgr_full_version</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="TRSP-family.html"><span class="doc">TRSP - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_trsp.html"><span class="doc">pgr_trsp</span></a> - Routing with restrictions.</p></li>
+<li><p><a class="reference internal" href="pgr_trspVia.html"><span class="doc">pgr_trspVia</span></a> - 有限制的通过顶点路由。</p></li>
+<li><p><a class="reference internal" href="pgr_trsp_withPoints.html"><span class="doc">pgr_trsp_withPoints</span></a> - 有限制的顶点/点路由。</p></li>
+<li><p><a class="reference internal" href="pgr_trspVia_withPoints.html"><span class="doc">pgr_trspVia_withPoints</span></a> - 通过有限制的顶点/点路由。</p></li>
+</ul>
+<p><a class="reference internal" href="TSP-family.html"><span class="doc">Traveling Sales Person - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_TSP.html"><span class="doc">pgr_TSP</span></a>- 当输入作为矩阵单元信息给出时。</p></li>
+<li><p><a class="reference internal" href="pgr_TSPeuclidean.html"><span class="doc">pgr_TSPeuclidean</span></a> - 当输入是坐标时。</p></li>
+</ul>
+<p><a class="reference internal" href="utilities-family.html"><span class="doc">实用工具函数集</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_extractVertices.html"><span class="doc">pgr_extractVertices</span></a> - 根据边表信息提取顶点信息。</p></li>
+<li><p><a class="reference internal" href="pgr_findCloseEdges.html"><span class="doc">pgr_findCloseEdges</span></a> - 动态查找最近道路边线</p></li>
+<li><p><a class="reference internal" href="pgr_separateCrossing.html"><span class="doc">pgr_separateCrossing</span></a> - 断开相互交叉的几何图形。</p></li>
+<li><p><a class="reference internal" href="pgr_separateTouching.html"><span class="doc">pgr_separateTouching</span></a> - 断开相互（接近）接触的几何图形。</p></li>
+</ul>
+<p><a class="reference internal" href="withPoints-family.html"><span class="doc">withPoints - 函数族</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_withPoints.html"><span class="doc">pgr_withPoints</span></a> - 从/到图表上任意点的路线。</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsCost.html"><span class="doc">pgr_withPointsCost</span></a> - 最短路径的成本。</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsCostMatrix.html"><span class="doc">pgr_withPointsCostMatrix</span></a> - 最短路径的成本。</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsKSP.html"><span class="doc">pgr_withPointsKSP</span></a> -K 最短路径。</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsDD.html"><span class="doc">pgr_withPointsDD</span></a> -行驶距离。</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsVia.html"><span class="doc">pgr_withPointsVia</span></a> - 通过路由</p></li>
+</ul>
+</section>
+<section id="functions-by-categories">
+<h2>按类别划分的函数<a class="headerlink" href="#functions-by-categories" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="cost-category.html"><span class="doc">成本 - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_aStarCost.html"><span class="doc">pgr_aStarCost</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_bdAstarCost.html"><span class="doc">pgr_bdAstarCost</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraCost.html"><span class="doc">pgr_dijkstraCost</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraNearCost.html"><span class="doc">pgr_dijkstraNearCost</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_bdDijkstraCost.html"><span class="doc">pgr_bdDijkstraCost</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_withPointsCost.html"><span class="doc">pgr_withPointsCost</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="costMatrix-category.html"><span class="doc">成本矩阵 - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_aStarCostMatrix.html"><span class="doc">pgr_aStarCostMatrix</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_dijkstraCostMatrix.html"><span class="doc">pgr_dijkstraCostMatrix</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_bdAstarCostMatrix.html"><span class="doc">pgr_bdAstarCostMatrix</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_bdDijkstraCostMatrix.html"><span class="doc">pgr_bdDijkstraCostMatrix</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_withPointsCostMatrix.html"><span class="doc">pgr_withPointsCostMatrix</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="drivingDistance-category.html"><span class="doc">驾驶距离 - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_drivingDistance.html"><span class="doc">pgr_drivingDistance</span></a> - 基于 Dijkstra 算法的行驶距离</p></li>
+<li><p><a class="reference internal" href="pgr_primDD.html"><span class="doc">pgr_primDD</span></a> - 基于Prim算法的行驶距离</p></li>
+<li><p><a class="reference internal" href="pgr_kruskalDD.html"><span class="doc">pgr_kruskalDD</span></a> - 基于Kruskal算法的行驶距离</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsDD.html"><span class="doc">pgr_withPointsDD</span></a> - 基于 pgr_withPoints 的行驶距离</p></li>
+</ul>
+<p><a class="reference internal" href="KSP-category.html"><span class="doc">K最短路径 - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_KSP.html"><span class="doc">pgr_KSP</span></a> - 基于 pgr_dijkstra 的 Yen 算法</p></li>
+<li><p><a class="reference internal" href="pgr_withPointsKSP.html"><span class="doc">pgr_withPointsKSP</span></a> - 基于 pgr_withPoints 的 Yen 算法</p></li>
+</ul>
+<p><a class="reference internal" href="spanningTree-category.html"><span class="doc">生成树 - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="kruskal-family.html"><span class="doc">Kruskal - 函数族</span></a></p></li>
+<li><p><a class="reference internal" href="prim-family.html"><span class="doc">Prim - 函数族</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="BFS-category.html"><span class="doc">BFS - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_kruskalBFS.html"><span class="doc">pgr_kruskalBFS</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_primBFS.html"><span class="doc">pgr_primBFS</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="DFS-category.html"><span class="doc">DFS - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="pgr_kruskalDFS.html"><span class="doc">pgr_kruskalDFS</span></a></p></li>
+<li><p><a class="reference internal" href="pgr_primDFS.html"><span class="doc">pgr_primDFS</span></a></p></li>
+</ul>
+<p><a class="reference internal" href="withPoints-category.html"><span class="doc">withPoints - 类别</span></a></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="withPoints-family.html"><span class="doc">withPoints - 函数族</span></a> - 基于 Dijkstra 算法的函数。</p></li>
+<li><p>来自 <a class="reference internal" href="TRSP-family.html"><span class="doc">TRSP - 函数族</span></a>:</p>
+<ul>
+<li><p><a class="reference internal" href="pgr_trsp_withPoints.html"><span class="doc">pgr_trsp_withPoints</span></a> - 有限制的顶点/点路由。</p></li>
+<li><p><a class="reference internal" href="pgr_trspVia_withPoints.html"><span class="doc">pgr_trspVia_withPoints</span></a> - 通过有限制的顶点/点路由。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="available-functions-but-not-official-pgrouting-functions">
+<h2>可用函数，但不是官方 pgRouting 函数<a class="headerlink" href="#available-functions-but-not-official-pgrouting-functions" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="proposed.html"><span class="doc">提议的功能</span></a></p></li>
+<li><p><a class="reference internal" href="experimental.html"><span class="doc">实验性函数</span></a></p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="release-notes">
+<h2><a class="reference internal" href="release_notes.html"><span class="doc">发布说明</span></a><a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h2>
+<section id="pgrouting-4-2-0-release-notes">
+<h3>pgRouting 4.2.0 Release Notes<a class="headerlink" href="#pgrouting-4-2-0-release-notes" title="Link to this heading">¶</a></h3>
+<p>No Changes Yet</p>
+</section>
+<section id="pgrouting-4-1-0-release-notes">
+<h3>pgRouting 4.1.0 Release Notes<a class="headerlink" href="#pgrouting-4-1-0-release-notes" title="Link to this heading">¶</a></h3>
+<p>To see all issues &amp; pull requests closed by this release see the
+<a class="extlink-milestone reference external" href="https://github.com/pgRouting/pgrouting/issues?utf8=%E2%9C%93&amp;q=milestone%3A%22Release%204.1.0%22">Milestone 4.1.0</a></p>
+<section id="build">
+<h4>4.1.0 Build<a class="headerlink" href="#build" title="Link to this heading">¶</a></h4>
+<ul>
+<li><p>PostgreSQL:</p>
+<p>Minimum requirement: 14</p>
+</li>
+<li><p>Boost library:</p>
+<p>Minimum requirement: 1.74</p>
+</li>
+<li><p>cmake:</p>
+<p>Minimum requirement: 3.22</p>
+</li>
+</ul>
+</section>
+<section id="summary-of-changes-by-function">
+<h4>4.1.0 Summary of changes by function<a class="headerlink" href="#summary-of-changes-by-function" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>pgr_coreNumbers</p>
+<ul>
+<li><p>新实验性功能。</p></li>
+</ul>
+</li>
+<li><p>pgr_edgeColoring</p>
+<ul>
+<li><p>Fix the way it builds the graph</p></li>
+</ul>
+</li>
+<li><p>pgr_hawickCircuits</p>
+<ul>
+<li><p>New optional parameters: <code class="docutils literal notranslate"><span class="pre">min_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">max_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">self_loops</span></code> and
+<code class="docutils literal notranslate"><span class="pre">u_turn_on_edge</span></code>.</p></li>
+<li><p>New signatures to select starting vertices.</p></li>
+<li><p>Deprecated signature: <code class="docutils literal notranslate"><span class="pre">pgr_hawickCircuits(text)</span></code>.</p></li>
+</ul>
+</li>
+<li><p>pgr_hawickUniqueCircuits</p>
+<ul>
+<li><p>新实验性功能。</p></li>
+</ul>
+</li>
+<li><p>pgr_makeBiconnectedPlanar</p>
+<ul>
+<li><p>新实验性功能。</p></li>
+</ul>
+</li>
+<li><p>pgr_maxWeightedMatch</p>
+<ul>
+<li><p>新实验性功能。</p></li>
+</ul>
+</li>
+<li><p>pgr_planarFaces</p>
+<ul>
+<li><p>新实验性功能。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="new-experimental-functions">
+<h4>4.1.0 New experimental functions.<a class="headerlink" href="#new-experimental-functions" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3136">Issue #3136</a>: pgr_maxWeightedMatch</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3140">Issue #3140</a>: pgr_makeBiconnectedPlanar</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3142">Issue #3142</a>: pgr_coreNumbers</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3143">Issue #3143</a>: pgr_planarFaces</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3171">Issue #3171</a>: pgr_hawickUniqueCircuits: new functionality</p></li>
+</ul>
+</section>
+<section id="code-enhancements">
+<h4>4.1.0 Code enhancements<a class="headerlink" href="#code-enhancements" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3049">Issue #3049</a>: Use enumeration on drivers and process.</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3054">Issue #3054</a>: Change error message when edges_sql is empty</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3055">Issue #3055</a>: bdDijkstra: use the shortest_path process and driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3056">Issue #3056</a>: edwardMoore: use the shortest_path process and driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3060">Issue #3060</a>: dagShortestPath: use the shortest_path process and driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3064">Issue #3064</a>: Astar: create and use a process and driver for Astar</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3075">Issue #3075</a>: Spanning tree: create and use a process and driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3086">Issue #3086</a>: MaxFlow: create and use a process and driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3089">Issue #3089</a>: edgeDisjoint and bellmanFord use shortestPath driver and
+process</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3100">Issue #3100</a>: Coloring: create and use a process &amp; driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3113">Issue #3113</a>: Components: Integrate into existing process/driver pair</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3129">Issue #3129</a>: breadthFirstSearch: Reorganize into traversal</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3131">Issue #3131</a>: binaryBreadthFirstSearch: Integrate into existing
+process/driver pair</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3154">Issue #3154</a>: betweennessCentrality: use allpairs/process and driver</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3163">Issue #3163</a>: KSP &amp; KSP WithPoints Use ShortestPath driver files</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3170">Issue #3170</a>: pgr_hawickCircuits: wrong Boost function referenced</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3176">Issue #3176</a>: Boost broken links</p></li>
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3188">Issue #3188</a>: pickdeliver: Create and use process/driver pair</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h4>4.1.0 Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3101">Issue #3101</a>: pgr_edgeColoring not building graph correctly</p></li>
+</ul>
+</section>
+<section id="requirements">
+<h4>4.1.0 Requirements<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><a class="extlink-issue reference external" href="https://github.com/pgRouting/pgrouting/issues/3120">Issue #3120</a>: Up min requirements: Boost to 1.74 Postgres to 14 cmake to
+3.22.</p></li>
+</ul>
+</section>
+</section>
+<section id="all-releases">
+<h3>所有版本<a class="headerlink" href="#all-releases" title="Link to this heading">¶</a></h3>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">发布说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release_notes.html#pgrouting-4">pgRouting 4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes.html#pgrouting-3">pgRouting 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes.html#pgrouting-2">pgRouting 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release_notes.html#pgrouting-1">pgRouting 1</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<p class="rubric">索引和表格</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+        </div>
+          
+    </div>
+</div>
+<footer class="footer">
+  <div class="container">
+    <p class="pull-right">
+      <a href="#">Back to top</a>
+      
+    </p>
+    <p>
+        &copy; Copyright 2026 pgRouting developers.<br/>
+      Last updated on 12月 25, 2026.<br/>
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/>
+    </p>
+  </div>
+</footer>
+  </body>
+</html>
