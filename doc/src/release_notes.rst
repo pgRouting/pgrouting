@@ -433,7 +433,7 @@ Summary of changes by function
 
   .. include:: pgr_edwardMoore.rst
      :start-after: Version 4.0.0
-     :end-before: Description
+     :end-before: Version 3.2.0
 
 * pgr_kingOrdering
 
