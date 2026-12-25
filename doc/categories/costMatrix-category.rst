@@ -69,9 +69,8 @@ The main Characteristics are:
 
     * The aggregate cost in the non included values `(u, v)` is :math:`\infty`.
 
-* Let be the case the values returned are stored in a table:
-
-  * The unique index would be the pair: ``(start_vid, end_vid)``.
+* When the function returns a single cost per pair, use ``(start_vid, end_vid)``
+  as the unique key for storing the results in a table.
 
 * Depending on the function and its parameters, the results can be symmetric.
 
