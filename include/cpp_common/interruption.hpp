@@ -60,6 +60,8 @@ extern "C" {
      * https://doxygen.postgresql.org/miscadmin_8h_source.html
      */
     extern PGDLLIMPORT volatile sig_atomic_t InterruptPending;
+    extern PGDLLIMPORT volatile sig_atomic_t QueryCancelPending;
+    extern PGDLLIMPORT volatile sig_atomic_t ProcDiePending;
     extern void ProcessInterrupts(void);
 
 #if __GNUC__ >= 3
