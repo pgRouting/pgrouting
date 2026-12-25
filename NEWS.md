@@ -100,6 +100,8 @@ To see all issues & pull requests closed by this release see the
 4.1.0 Bug Fixes
 
 * [#3101](https://github.com/pgRouting/pgrouting/issues/3101): pgr_edgeColoring not building graph correctly
+* [#3220](https://github.com/pgRouting/pgrouting/issues/3220): pgr_edgeDisjointPaths (Many to One) returns start_vid and
+  end_vid swapped
 
 4.1.0 Requirements
 

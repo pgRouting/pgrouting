@@ -99,7 +99,7 @@ CREATE FUNCTION pgr_edgeDisjointPaths(
     OUT agg_cost FLOAT)
 RETURNS SETOF RECORD AS
 $BODY$
-    SELECT seq, path_id, path_seq, end_vid, start_vid, node, edge, cost, agg_cost
+    SELECT seq, path_id, path_seq, start_vid, end_vid, node, edge, cost, agg_cost
     FROM _pgr_edgeDisjointPaths(_pgr_get_statement($1), $2::BIGINT[], ARRAY[$3]::BIGINT[], $4);
 $BODY$
 LANGUAGE SQL VOLATILE STRICT

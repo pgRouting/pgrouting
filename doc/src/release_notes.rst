@@ -140,6 +140,8 @@ To see all issues & pull requests closed by this release see the
 ...............................................................................
 
 * :issue:`3101`: pgr_edgeColoring not building graph correctly
+* :issue:`3220`: pgr_edgeDisjointPaths (Many to One) returns start_vid and
+  end_vid swapped
 
 4.1.0 Requirements
 ...............................................................................
