@@ -38,6 +38,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "cpp_common/pgdata_fetchers.hpp"
 
 #include <vector>
+#include <string>
+#include <utility>
 #include <limits>
 #include <cmath>
 
@@ -407,17 +409,15 @@ Vehicle_t fetch_vehicle(
 
     if (!(column_found(info[8].colNumber))
             && column_found(info[9].colNumber)) {
-        ereport(ERROR,
-                (errmsg("Column \'%s\' not Found", info[8].name.c_str()),
-                 errhint("%s was found, also column is expected %s ",
-                     info[9].name.c_str(), info[8].name.c_str())));
+        throw std::make_pair(
+                std::string("Column '") + info[8].name + "' not Found",
+                info[9].name + " was found, also column is expected " + info[8].name);
     }
     if (column_found(info[8].colNumber)
             && !(column_found(info[9].colNumber))) {
-        ereport(ERROR,
-                (errmsg("Column \'%s\' not Found", info[9].name.c_str()),
-                 errhint("%s was found, also column is expected %s ",
-                     info[8].name.c_str(), info[9].name.c_str())));
+        throw std::make_pair(
+                std::string("Column '") + info[9].name + "' not Found",
+                info[8].name + " was found, also column is expected " + info[9].name);
     }
 
     vehicle.end_x = column_found(info[8].colNumber) ?
@@ -429,18 +429,16 @@ Vehicle_t fetch_vehicle(
 
     if (!(column_found(info[10].colNumber))
             && column_found(info[11].colNumber)) {
-        ereport(ERROR,
-                (errmsg("Column \'%s\' not Found", info[10].name.c_str()),
-                 errhint("%s was found, also column is expected %s ",
-                     info[10].name.c_str(), info[11].name.c_str())));
+        throw std::make_pair(
+                std::string("Column '") + info[10].name + "' not Found",
+                info[11].name + " was found, also column is expected " + info[10].name);
     }
 
     if (column_found(info[10].colNumber)
             && !(column_found(info[11].colNumber))) {
-        ereport(ERROR,
-                (errmsg("Column \'%s\' not Found", info[11].name.c_str()),
-                 errhint("%s was found, also column is expected %s ",
-                     info[11].name.c_str(), info[10].name.c_str())));
+        throw std::make_pair(
+                std::string("Column '") + info[11].name + "' not Found",
+                info[10].name + " was found, also column is expected " + info[11].name);
     }
     vehicle.end_open_t = column_found(info[10].colNumber) ?
         getFloat8(tuple, tupdesc, info[10]) :

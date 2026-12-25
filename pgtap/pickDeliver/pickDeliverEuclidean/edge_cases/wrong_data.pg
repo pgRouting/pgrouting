@@ -7,7 +7,7 @@
 BEGIN;
 
 UPDATE edges SET cost = sign(cost), reverse_cost = sign(reverse_cost);
-SELECT plan(23);
+SELECT plan(25);
 
 ALTER TABLE vehicles ADD start_service FLOAT DEFAULT 0.0,
 ADD speed FLOAT DEFAULT 1.0,
@@ -222,6 +222,34 @@ SELECT throws_ok('vehiles8',
     'XX000',
     $$Column 'end_x' not Found$$,
     'vehiles8, Should throw: end_y found, but not end_x');
+
+-- the hint names the column that was found and the one that is missing
+
+CREATE OR REPLACE FUNCTION pg_temp.error_hint(query TEXT)
+RETURNS TEXT AS
+$BODY$
+DECLARE
+  the_hint TEXT;
+BEGIN
+  EXECUTE query;
+  RETURN NULL;
+EXCEPTION WHEN OTHERS THEN
+  GET STACKED DIAGNOSTICS the_hint = PG_EXCEPTION_HINT;
+  RETURN the_hint;
+END
+$BODY$ LANGUAGE plpgsql;
+
+SELECT CASE WHEN min_lib_version('4.1.0') THEN
+  is(pg_temp.error_hint('EXECUTE vehiles5'),
+    'end_close was found, also column is expected end_open',
+    'vehiles5, hint: end_close found, end_open expected')
+  ELSE skip(1, 'Hint fixed on 4.1.0') END;
+
+SELECT CASE WHEN min_lib_version('4.1.0') THEN
+  is(pg_temp.error_hint('EXECUTE vehiles6'),
+    'end_open was found, also column is expected end_close',
+    'vehiles6, hint: end_open found, end_close expected')
+  ELSE skip(1, 'Hint fixed on 4.1.0') END;
 
 ---------------------
 --  start_open > start_close
