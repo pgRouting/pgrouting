@@ -1,8 +1,8 @@
 /*PGR-GNU*****************************************************************
-File: isPlanar_driver.h
+File: isPlanar_process.cpp
 
 Generated with Template by:
-Copyright (c) 2007-2026 pgRouting developers
+Copyright (c) 2015-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Function's developer:
@@ -27,24 +27,35 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
-#define INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
-#pragma once
+#include "process/isPlanar_process.h"
 
-#ifndef __cplusplus
-#include <stdbool.h>
-#endif
-
-#ifdef __cplusplus
 extern "C" {
-#endif
-    bool pgr_do_isPlanar(
-                const char*,
-                char**, char**, char**);
-
-
-#ifdef __cplusplus
+#include "c_common/postgres_connection.h"
+#include "c_common/time_msg.h"
 }
-#endif
 
-#endif  // INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
+#include <sstream>
+
+#include "cpp_common/report_messages.hpp"
+#include "drivers/isPlanar_driver.hpp"
+
+bool pgr_process_isPlanar(const char* edges_sql) {
+    pgr_SPI_connect();
+
+    std::ostringstream log;
+    std::ostringstream notice;
+    std::ostringstream err;
+
+    clock_t start_t = clock();
+
+    const bool result = pgrouting::drivers::do_isPlanar(
+            edges_sql ? edges_sql : "",
+            log, notice, err);
+
+    time_msg(" processing pgr_isPlanar", start_t, clock());
+
+    pgrouting::report_messages(log, notice, err);
+    pgr_SPI_finish();
+
+    return result;
+}
