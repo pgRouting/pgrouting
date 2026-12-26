@@ -335,6 +335,32 @@ PgrDirectedChPPGraph::BuildResultGraph() {
 
 
 }  // namespace graph
+namespace functions {
+
+    std::vector<Path_rt>
+    chinesePostman(
+        const std::vector<Edge_t> &edges,
+        bool only_cost = false) {
+            pgrouting::graph::PgrDirectedChPPGraph digraph(edges);
+
+            double minCost = std::numeric_limits<double>::quiet_NaN();
+            minCost = digraph.DirectedChPP();
+
+            std::vector<Path_rt> pathEdges;
+            if (only_cost) {
+                if (minCost >= 0.0) {
+                    Path_rt edge = {};
+                    edge.node = edge.edge = -1;
+                    edge.cost = edge.agg_cost = minCost;
+                    pathEdges.push_back(edge);
+                }
+            } else {
+                pathEdges = digraph.GetPathEdges();
+            }
+            return pathEdges;
+        }
+
+    }  // namespace functions
 }  // namespace pgrouting
 
 #endif  // INCLUDE_CHINESE_CHINESEPOSTMAN_HPP_

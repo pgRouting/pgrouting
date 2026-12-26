@@ -187,6 +187,10 @@ get_name(Which which, bool is_only_cost, bool is_near, bool is_matrix) {
         case EDGEDISJOINT:
             base = "pgr_edgeDisjointPaths";
             break;
+        case CHINESEPOSTMAN:
+            base = "pgr_chinesePostman";
+            suffix = is_only_cost ? "Cost" : "";
+            break;
         case OLD_WITHPOINTS:
         case WITHPOINTS:
             base = "pgr_withPoints";
