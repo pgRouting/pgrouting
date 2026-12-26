@@ -56,6 +56,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "circuits/hawick_circuits.hpp"
 #include "dagShortestPath/dagShortestPath.hpp"
 #include "bellman_ford/bellman_ford.hpp"
+#include "chinese/chinesePostman.hpp"
 #include "max_flow/maxflow.hpp"
 #include "traversal/binaryBreadthFirstSearch.hpp"
 #include "yen/yen.hpp"
@@ -195,6 +196,7 @@ do_shortestPath(
         using pgrouting::algorithms::bdDijkstra;
         using pgrouting::algorithms::edwardMoore;
         using pgrouting::algorithms::dagShortestPath;
+        using pgrouting::functions::chinesePostman;
         using pgrouting::functions::bellmanFord;
         using pgrouting::functions::edgeDisjoint;
         using pgrouting::functions::binaryBreadthFirstSearch;
@@ -239,6 +241,9 @@ do_shortestPath(
             auto results = edgeDisjoint(edges, combinations, directed);
             return_count = get_tuples(results, edges, return_tuples);
             return;
+        } else if (which == CHINESEPOSTMAN) {
+            auto results = chinesePostman(edges, only_cost);
+            return_count = get_tuples(results, return_tuples);
         } else if (directed) {
             switch (which) {
                 case DAGSP:
