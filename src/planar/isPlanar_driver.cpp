@@ -27,76 +27,57 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#include "drivers/planar/isPlanar_driver.h"
+#include "drivers/isPlanar_driver.hpp"
 
-#include <vector>
-#include <algorithm>
+#include <exception>
 #include <string>
+#include <sstream>
 
-#include "cpp_common/alloc.hpp"
 #include "cpp_common/assert.hpp"
-#include "cpp_common/pgdata_getters.hpp"
-
-#include "planar/boyerMyrvold.hpp"
 #include "cpp_common/base_graph.hpp"
+#include "cpp_common/pgdata_getters.hpp"
+#include "planar/boyerMyrvold.hpp"
 
+namespace pgrouting {
+namespace drivers {
 
+bool do_isPlanar(
+        const std::string &edges_sql,
+        std::ostringstream &log,
+        std::ostringstream & /* notice */,
+        std::ostringstream &err) {
+    std::string hint = edges_sql;
 
-bool
-pgr_do_isPlanar(
-                const char *edges_sql,
-
-                char ** log_msg,
-                char ** notice_msg,
-                char ** err_msg) {
-    using pgrouting::pgr_alloc;
-    using pgrouting::to_pg_msg;
-    using pgrouting::pgr_free;
-    using pgrouting::pgget::get_edges;
-
-    std::ostringstream log;
-    std::ostringstream err;
-    std::ostringstream notice;
-    const char *hint = nullptr;
     try {
-        pgassert(!(*log_msg));
-        pgassert(!(*notice_msg));
-        pgassert(!(*err_msg));
-
-        bool result = false;
-
-        hint = edges_sql;
-        auto edges = get_edges(std::string(edges_sql), true, true);
+        auto edges = pgrouting::pgget::get_edges(
+                edges_sql, true, true);
 
         if (edges.empty()) {
             return false;
         }
-        hint = nullptr;
+
+        hint.clear();
 
         pgrouting::UndirectedGraph undigraph;
         undigraph.insert_edges(edges);
-        pgrouting::functions::Pgr_boyerMyrvold<pgrouting::UndirectedGraph> fn_isPlanar;
-        result = fn_isPlanar.isPlanar(undigraph);
 
-        pgassert(*err_msg == NULL);
-        *log_msg = to_pg_msg(log);
-        *notice_msg = to_pg_msg(notice);
-        return result;
+        pgrouting::functions::Pgr_boyerMyrvold<
+            pgrouting::UndirectedGraph> fn_isPlanar;
+
+        return fn_isPlanar.isPlanar(undigraph);
     } catch (AssertFailedException &except) {
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
     } catch (const std::string &ex) {
-        *err_msg = to_pg_msg(ex);
-        *log_msg = hint? to_pg_msg(hint) : to_pg_msg(log);
+        err << ex;
+        log << hint;
     } catch (std::exception &except) {
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
-    } catch(...) {
+    } catch (...) {
         err << "Caught unknown exception!";
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
     }
+
     return false;
 }
+
+}  // namespace drivers
+}  // namespace pgrouting
