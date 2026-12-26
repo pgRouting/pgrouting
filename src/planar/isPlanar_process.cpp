@@ -32,29 +32,41 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 extern "C" {
 #include "c_common/postgres_connection.h"
 #include "c_common/time_msg.h"
+#include "c_common/e_report.h"
 }
 
 #include <sstream>
 
-#include "cpp_common/report_messages.hpp"
+#include "cpp_common/alloc.hpp"
 #include "drivers/isPlanar_driver.hpp"
 
 bool pgr_process_isPlanar(const char* edges_sql) {
     pgr_SPI_connect();
 
-    std::ostringstream log;
-    std::ostringstream notice;
-    std::ostringstream err;
+    bool result = false;
+    char *log_msg = nullptr;
+    char *notice_msg = nullptr;
+    char *err_msg = nullptr;
 
-    clock_t start_t = clock();
+    {
+        std::ostringstream log;
+        std::ostringstream notice;
+        std::ostringstream err;
 
-    const bool result = pgrouting::drivers::do_isPlanar(
-            edges_sql ? edges_sql : "",
-            log, notice, err);
+        clock_t start_t = clock();
 
-    time_msg(" processing pgr_isPlanar", start_t, clock());
+        result = pgrouting::drivers::do_isPlanar(
+                edges_sql ? edges_sql : "",
+                log, notice, err);
 
-    pgrouting::report_messages(log, notice, err);
+        time_msg(" processing pgr_isPlanar", start_t, clock());
+
+        log_msg = pgrouting::to_pg_msg(log);
+        notice_msg = pgrouting::to_pg_msg(notice);
+        err_msg = pgrouting::to_pg_msg(err);
+    }
+
+    pgr_global_report(&log_msg, &notice_msg, &err_msg);
     pgr_SPI_finish();
 
     return result;
