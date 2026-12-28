@@ -52,6 +52,11 @@ void pgr_process_coloring(
         enum Which,
         II_t_rt**, size_t*);
 
+void pgr_process_coloring_root(
+        const char*, int64_t,
+        enum Which,
+        II_t_rt**, size_t*);
+
 #ifdef __cplusplus
 }
 #endif

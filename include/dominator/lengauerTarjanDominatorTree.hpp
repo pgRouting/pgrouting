@@ -1,8 +1,8 @@
 /*PGR-GNU*****************************************************************
-File: lengauerTarjanDominatorTree_driver.h
+File: lengauerTarjanDominatorTree.hpp
 
 Generated with Template by:
-Copyright (c) 2013-2026 pgRouting developers
+Copyright (c) 2016-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Function's developer:
@@ -27,37 +27,24 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_DOMINATOR_LENGAUERTARJANDOMINATORTREE_DRIVER_H_
-#define INCLUDE_DRIVERS_DOMINATOR_LENGAUERTARJANDOMINATORTREE_DRIVER_H_
+#ifndef INCLUDE_DOMINATOR_LENGAUERTARJANDOMINATORTREE_HPP_
+#define INCLUDE_DOMINATOR_LENGAUERTARJANDOMINATORTREE_HPP_
 #pragma once
 
-#ifdef __cplusplus
-#   include <cstdint>
-#   include <cstddef>
-using II_t_rt = struct II_t_rt;
-#else
-#   include <stddef.h>
-#   include <stdint.h>
-typedef struct II_t_rt II_t_rt;
-#endif
+#include <vector>
+#include <cstdint>
 
+#include "c_types/ii_t_rt.h"
+#include "cpp_common/base_graph.hpp"
 
+namespace pgrouting {
+namespace functions {
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+std::vector<II_t_rt> lengauerTarjanDominatorTree(
+        pgrouting::DirectedGraph&,
+        int64_t);
 
-void pgr_do_LTDTree(
-        const char*,
+}  // namespace functions
+}  // namespace pgrouting
 
-        int64_t,
-
-        II_t_rt**, size_t*,
-        char**, char**, char**);
-
-
-#ifdef __cplusplus
-}
-#endif
-
-#endif  // INCLUDE_DRIVERS_DOMINATOR_LENGAUERTARJANDOMINATORTREE_DRIVER_H_
+#endif  // INCLUDE_DOMINATOR_LENGAUERTARJANDOMINATORTREE_HPP_

@@ -30,52 +30,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <stdbool.h>
 
 #include "c_common/postgres_connection.h"
-
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
 #include "c_types/ii_t_rt.h"
-
-#include "drivers/dominator/lengauerTarjanDominatorTree_driver.h"
+#include "process/coloring_process.h"
 
 
 PGDLLEXPORT Datum _pgr_lengauertarjandominatortree(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_lengauertarjandominatortree);
 
-
-static
-void
-process(char* edges_sql,
-        int64_t root_vertex,
-        II_t_rt **result_tuples,
-        size_t *result_count) {
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    clock_t start_t = clock();
-    pgr_do_LTDTree(
-            edges_sql,
-
-            root_vertex,
-            result_tuples, result_count,
-            &log_msg,
-            &notice_msg,
-            &err_msg);
-    time_msg("processing pgr_LTDTree()", start_t, clock());
-
-
-    if (err_msg && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = NULL;
-        (*result_count) = 0;
-    }
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    pgr_SPI_finish();
-}
 
 PGDLLEXPORT Datum
 _pgr_lengauertarjandominatortree(PG_FUNCTION_ARGS) {
@@ -90,9 +51,10 @@ _pgr_lengauertarjandominatortree(PG_FUNCTION_ARGS) {
         funcctx = SRF_FIRSTCALL_INIT();
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
 
-        process(
+        pgr_process_coloring_root(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 PG_GETARG_INT64(1),
+                LENGAUERTARJAN,
                 &result_tuples,
                 &result_count);
 
