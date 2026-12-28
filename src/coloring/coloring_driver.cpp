@@ -178,7 +178,11 @@ void do_coloring(
         }
 
         if (return_count == 0) {
-            log << "No results found";
+            if (which == LENGAUERTARJAN) {
+                notice << "No result found";
+            } else {
+                log << "No results found";
+            }
             return;
         }
     } catch (AssertFailedException &except) {
