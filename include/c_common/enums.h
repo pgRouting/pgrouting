@@ -56,6 +56,8 @@ enum Which {  // NOLINT(cppcoreguidelines-use-enum-class)
     MAXFLOW, PUSHRELABEL, BOYKOV, EDMONDSKARP,
     /* For coloring */
     EDGECOLORING, BIPARTITE, SEQUENTIAL,
+    /* For dominator */
+    LENGAUERTARJAN,
     /* For planar */
     MAXIMALPLANAR,
     BICONNECTEDPLANAR,

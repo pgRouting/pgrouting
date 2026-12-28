@@ -46,15 +46,13 @@ extern "C" {
 
 #include "drivers/coloring_driver.hpp"
 
-void pgr_process_coloring(
+static void run_coloring_process(
         const char* edges_sql,
         bool directed,
-
+        int64_t root_vertex,
         enum Which which,
         II_t_rt **result_tuples,
         size_t *result_count) {
-    using pgrouting::to_pg_msg;
-
     pgassert(!(*result_tuples));
     pgassert(*result_count == 0);
     pgr_SPI_connect();
@@ -67,10 +65,10 @@ void pgr_process_coloring(
     pgrouting::drivers::do_coloring(
             edges_sql? edges_sql : "",
             directed,
-
             which,
             (*result_tuples), (*result_count),
-            log, notice, err);
+            log, notice, err,
+            root_vertex);
 
     auto name = std::string(" processing ") + pgrouting::get_name(which);
     time_msg(name.c_str(), start_t, clock());
@@ -83,4 +81,23 @@ void pgr_process_coloring(
 
     pgrouting::report_messages(log, notice, err);
     pgr_SPI_finish();
+}
+
+void pgr_process_coloring(
+        const char* edges_sql,
+        bool directed,
+
+        enum Which which,
+        II_t_rt **result_tuples,
+        size_t *result_count) {
+    run_coloring_process(edges_sql, directed, 0, which, result_tuples, result_count);
+}
+
+void pgr_process_coloring_root(
+        const char* edges_sql,
+        int64_t root_vertex,
+        enum Which which,
+        II_t_rt **result_tuples,
+        size_t *result_count) {
+    run_coloring_process(edges_sql, true, root_vertex, which, result_tuples, result_count);
 }

@@ -47,7 +47,8 @@ void do_coloring(
         bool,
         Which,
         II_t_rt*&, size_t&,
-        std::ostringstream&, std::ostringstream&, std::ostringstream&);
+        std::ostringstream&, std::ostringstream&, std::ostringstream&,
+        int64_t root_vertex = 0);
 
 }  // namespace drivers
 }  // namespace pgrouting

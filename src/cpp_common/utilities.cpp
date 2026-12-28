@@ -129,6 +129,9 @@ get_name(Which which) {
         case STRONGCOMPONENTS:
             return "pgr_strongComponents";
             break;
+        case LENGAUERTARJAN:
+            return "pgr_lengauerTarjanDominatorTree";
+            break;
         case PLANARFACES:
             return "pgr_planarFaces";
         case CORENUMBERS:

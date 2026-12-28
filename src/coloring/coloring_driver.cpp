@@ -51,6 +51,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "components/components.hpp"
 #include "components/makeConnected.hpp"
 #include "metrics/coreNumbers.hpp"
+#include "dominator/lengauerTarjanDominatorTree.hpp"
 
 namespace pgrouting {
 namespace drivers {
@@ -65,7 +66,8 @@ void do_coloring(
         size_t &return_count,
         std::ostringstream &log,
         std::ostringstream &notice,
-        std::ostringstream &err) {
+        std::ostringstream &err,
+        int64_t root_vertex) {
     std::string hint = "";
     return_tuples = nullptr;
     return_count = 0;
@@ -91,6 +93,7 @@ void do_coloring(
         using pgrouting::functions::makeConnected;
         using pgrouting::functions::makeBiconnectedPlanar;
         using pgrouting::metrics::coreNumbers;
+        using pgrouting::functions::lengauerTarjanDominatorTree;
 
         hint = edges_sql;
         auto edges = get_edges(edges_sql, true, false);
@@ -114,6 +117,9 @@ void do_coloring(
             switch (which) {
                 case STRONGCOMPONENTS:
                     component_results = strongComponents(digraph);
+                    break;
+                case LENGAUERTARJAN:
+                    results = lengauerTarjanDominatorTree(digraph, root_vertex);
                     break;
                 default:
                     err << "coloring_driver.cpp: Unknown function with name '" << get_name(which)
@@ -172,7 +178,11 @@ void do_coloring(
         }
 
         if (return_count == 0) {
-            log << "No results found";
+            if (which == LENGAUERTARJAN) {
+                notice << "No result found";
+            } else {
+                log << "No results found";
+            }
             return;
         }
     } catch (AssertFailedException &except) {
