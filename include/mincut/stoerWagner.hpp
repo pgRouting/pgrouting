@@ -44,6 +44,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <boost/graph/stoer_wagner_min_cut.hpp>
 #include <boost/property_map/property_map.hpp>
 #include <boost/typeof/typeof.hpp>
+#include <boost/version.hpp>
 
 #include "cpp_common/base_graph.hpp"
 #include "c_types/stoerWagner_t.h"
@@ -74,10 +75,17 @@ class Pgr_stoerWagner {
                                         num_vertices(graph.graph),
                                         get(boost::vertex_index, graph.graph));
 
+#if BOOST_VERSION >= 109300
+       double w = boost::graph::stoer_wagner_min_cut(
+                                   graph.graph,
+                                   get(&G::G_T_E::cost, graph.graph),
+                                   parities);
+#else
        double w = stoer_wagner_min_cut(
                                    graph.graph,
                                    get(&G::G_T_E::cost, graph.graph),
                                    boost::parity_map(parities));
+#endif
 
        double totalcost = 0;
        E_i ei, ei_end;

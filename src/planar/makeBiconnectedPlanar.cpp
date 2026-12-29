@@ -40,6 +40,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <boost/property_map/property_map.hpp>
 #include <boost/graph/boyer_myrvold_planar_test.hpp>
 #include <boost/graph/make_biconnected_planar.hpp>
+#include <boost/version.hpp>
 
 #include "c_types/ii_t_rt.h"
 #include "cpp_common/base_graph.hpp"
@@ -112,7 +113,11 @@ makeBiconnectedPlanar(pgrouting::UndirectedGraph &graph) {
 
     /* abort in case of an interruption occurs (e.g. the query is being cancelled) */
     CHECK_FOR_INTERRUPTS();
+#if BOOST_VERSION >= 109300
+    boost::graph::make_biconnected_planar(graph.graph, &embedding[0], e_index, vis);
+#else
     boost::make_biconnected_planar(graph.graph, &embedding[0], e_index, vis);
+#endif
 
     for (auto &edge : results) {
         if (edge.d1 > edge.d2) {

@@ -36,6 +36,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <boost/property_map/property_map.hpp>
 #include <boost/graph/boyer_myrvold_planar_test.hpp>
 #include <boost/graph/planar_face_traversal.hpp>
+#include <boost/version.hpp>
 
 #include "c_types/iid_t_rt.h"
 #include "cpp_common/base_graph.hpp"
@@ -137,7 +138,11 @@ planarFaces(pgrouting::UndirectedGraph &graph) {
 
     CHECK_FOR_INTERRUPTS();
     try {
+#if BOOST_VERSION >= 109300
+        boost::graph::planar_face_traversal(graph.graph, embedding, vis, e_index_map);
+#else
         boost::planar_face_traversal(graph.graph, embedding, vis, e_index_map);
+#endif
     } catch (boost::exception const& ex) {
         (void)ex;
         throw;
