@@ -38,7 +38,7 @@ extern "C" {
 
 #include "c_types/stoerWagner_t.h"
 
-#include "cpp_common/report_messages.hpp"
+#include "cpp_common/alloc.hpp"
 #include "cpp_common/assert.hpp"
 
 #include "drivers/stoerWagner_driver.hpp"
@@ -51,23 +51,35 @@ void pgr_process_stoerWagner(
     pgassert(*result_count == 0);
     pgr_SPI_connect();
 
-    std::ostringstream log;
-    std::ostringstream err;
-    std::ostringstream notice;
+    char* log_msg = nullptr;
+    char* notice_msg = nullptr;
+    char* err_msg = nullptr;
 
-    clock_t start_t = clock();
-    pgrouting::drivers::do_stoerWagner(
-            edges_sql ? edges_sql : "",
-            (*result_tuples), (*result_count),
-            log, notice, err);
-    time_msg(" processing pgr_stoerWagner", start_t, clock());
+    {
+        std::ostringstream log;
+        std::ostringstream err;
+        std::ostringstream notice;
 
-    if (!err.str().empty() && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = nullptr;
-        (*result_count) = 0;
+        clock_t start_t = clock();
+        pgrouting::drivers::do_stoerWagner(
+                edges_sql ? edges_sql : "",
+                (*result_tuples), (*result_count),
+                log, notice, err);
+        time_msg(" processing pgr_stoerWagner", start_t, clock());
+
+        if (!err.str().empty() && (*result_tuples)) {
+            pfree(*result_tuples);
+            (*result_tuples) = nullptr;
+            (*result_count) = 0;
+        }
+
+        err_msg = pgrouting::to_pg_msg(err);
+        log_msg = pgrouting::to_pg_msg(log);
+        notice_msg = pgrouting::to_pg_msg(notice);
     }
 
-    pgrouting::report_messages(log, notice, err);
+    if (log_msg || notice_msg || err_msg) {
+        pgr_global_report(&log_msg, &notice_msg, &err_msg);
+    }
     pgr_SPI_finish();
 }
