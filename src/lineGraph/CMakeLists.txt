@@ -6,4 +6,5 @@ ADD_LIBRARY(lineGraph OBJECT
     lineGraphFull_driver.cpp
     lineGraph.c
     lineGraph_driver.cpp
+    lineGraph_process.cpp
     )
