@@ -34,12 +34,10 @@ extern "C" {
 #include "c_common/time_msg.h"
 }
 
-#include <string>
 #include <sstream>
 
 #include "c_types/edge_rt.h"
 
-#include "cpp_common/report_messages.hpp"
 #include "cpp_common/assert.hpp"
 #include "cpp_common/alloc.hpp"
 
@@ -56,25 +54,35 @@ void pgr_process_lineGraph(
     pgassert(*result_count == 0);
     pgr_SPI_connect();
 
-    std::ostringstream log;
-    std::ostringstream err;
-    std::ostringstream notice;
+    char *log_msg = nullptr;
+    char *notice_msg = nullptr;
+    char *err_msg = nullptr;
 
-    clock_t start_t = clock();
-    pgrouting::drivers::do_lineGraph(
-            edges_sql? edges_sql : "",
-            directed,
-            (*result_tuples), (*result_count),
-            log, notice, err);
+    {
+        std::ostringstream log;
+        std::ostringstream err;
+        std::ostringstream notice;
 
-    time_msg(" processing pgr_lineGraph", start_t, clock());
+        clock_t start_t = clock();
+        pgrouting::drivers::do_lineGraph(
+                edges_sql? edges_sql : "",
+                directed,
+                (*result_tuples), (*result_count),
+                log, notice, err);
 
-    if (!err.str().empty() && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = nullptr;
-        (*result_count) = 0;
+        time_msg(" processing pgr_lineGraph", start_t, clock());
+
+        if (!err.str().empty() && (*result_tuples)) {
+            pfree(*result_tuples);
+            (*result_tuples) = nullptr;
+            (*result_count) = 0;
+        }
+
+        log_msg = pgrouting::to_pg_msg(log);
+        notice_msg = pgrouting::to_pg_msg(notice);
+        err_msg = pgrouting::to_pg_msg(err);
     }
 
-    pgrouting::report_messages(log, notice, err);
+    pgr_global_report(&log_msg, &notice_msg, &err_msg);
     pgr_SPI_finish();
 }
