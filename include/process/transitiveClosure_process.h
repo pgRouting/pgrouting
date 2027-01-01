@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: transitiveClosure_driver.h
+File: transitiveClosure_process.h
 
 Copyright (c) 2007-2026 pgRouting developers
 Mail: project@pgrouting.org
@@ -26,8 +26,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_TRANSITIVECLOSURE_TRANSITIVECLOSURE_DRIVER_H_
-#define INCLUDE_DRIVERS_TRANSITIVECLOSURE_TRANSITIVECLOSURE_DRIVER_H_
+#ifndef INCLUDE_PROCESS_TRANSITIVECLOSURE_PROCESS_H_
+#define INCLUDE_PROCESS_TRANSITIVECLOSURE_PROCESS_H_
 #pragma once
 
 #ifdef __cplusplus
@@ -42,14 +42,13 @@ typedef struct TransitiveClosure_rt TransitiveClosure_rt;
 extern "C" {
 #endif
 
-void pgr_do_transitiveClosure(
+void pgr_process_transitiveClosure(
         const char*,
-
-        TransitiveClosure_rt**, size_t*,
-        char**, char**, char**);
+        TransitiveClosure_rt**,
+        size_t*);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  // INCLUDE_DRIVERS_TRANSITIVECLOSURE_TRANSITIVECLOSURE_DRIVER_H_
+#endif  // INCLUDE_PROCESS_TRANSITIVECLOSURE_PROCESS_H_

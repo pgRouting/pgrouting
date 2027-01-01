@@ -38,47 +38,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #endif
 
 #include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
 #include "c_types/transitiveClosure_rt.h"
-#include "drivers/transitiveClosure/transitiveClosure_driver.h"
+#include "process/transitiveClosure_process.h"
 
 PGDLLEXPORT Datum _pgr_transitiveclosure(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_transitiveclosure);
-
-
-static
-void
-process(char* edges_sql,
-
-        TransitiveClosure_rt **result_tuples,
-        size_t *result_count) {
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    clock_t start_t = clock();
-    pgr_do_transitiveClosure(
-            edges_sql,
-
-            result_tuples, result_count,
-            &log_msg,
-            &notice_msg,
-            &err_msg);
-    time_msg("processing pgr_transitiveClosure()", start_t, clock());
-
-
-    if (err_msg && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = NULL;
-        (*result_count) = 0;
-    }
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    pgr_SPI_finish();
-}
 
 PGDLLEXPORT Datum
 _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
@@ -93,7 +57,7 @@ _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
         funcctx = SRF_FIRSTCALL_INIT();
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
 
-        process(
+        pgr_process_transitiveClosure(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
                 &result_tuples,
                 &result_count);
@@ -184,8 +148,9 @@ _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
         /*
          *  cleaning up the target_array array
          */
-        if (result_tuples[funcctx->call_cntr].target_array) {
-            pfree(result_tuples[funcctx->call_cntr].target_array);
+        if (result_tuples[call_cntr].target_array) {
+            pfree(result_tuples[call_cntr].target_array);
+            result_tuples[call_cntr].target_array = NULL;
         }
         SRF_RETURN_NEXT(funcctx, result);
     } else {
