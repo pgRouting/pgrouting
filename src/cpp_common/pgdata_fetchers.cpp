@@ -38,6 +38,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "cpp_common/pgdata_fetchers.hpp"
 
 #include <vector>
+#include <string>
 #include <limits>
 #include <cmath>
 
@@ -361,6 +362,9 @@ Point_on_edge_t fetch_point(
 
     point.edge_id = getBigInt(tuple, tupdesc, info[1]);
     point.fraction = getFloat8(tuple, tupdesc, info[2]);
+    if (!(point.fraction >= 0 && point.fraction <= 1)) {
+        throw std::string("Invalid value of 'fraction', expected a value between 0 and 1");
+    }
 
     if (column_found(info[3].colNumber)) {
         point.side = getChar(tuple, tupdesc, info[3], false, 'b');
