@@ -61,6 +61,7 @@ enum Which {  // NOLINT(cppcoreguidelines-use-enum-class)
     MAXIMALPLANAR,
     BICONNECTEDPLANAR,
     PLANARFACES,
+    ISPLANAR,
     /* For Matching */
     MAXWEIGHTMATCH,
     MAXCARDINALITYMATCH,
