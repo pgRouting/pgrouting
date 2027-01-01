@@ -17,7 +17,8 @@ name: Boost supported versions
 # - boost::geometry has not changed anything we use
 #
 # boost
-# - 1.92 Latest version at time of release (tested on ubuntu.yml)
+# - 1.x Latest version at time of release (tested on ubuntu.yml)
+# - 1.93 Many fixies and modifications (2026)
 # - 1.86 does not support C++11 (Aug 2024)
 # - 1.84 is failing its own tests (Jul 2022)
 # - 1.83 transitive closure & stoer wagner changed on 83 (Jul 2022)
