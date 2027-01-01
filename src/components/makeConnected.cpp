@@ -36,6 +36,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <boost/graph/connected_components.hpp>
 #include <boost/graph/make_connected.hpp>
 #include <boost/ref.hpp>
+#include <boost/version.hpp>
 
 #include "c_types/ii_t_rt.h"
 #include "cpp_common/messages.hpp"
@@ -78,7 +79,11 @@ makeConnected(pgrouting::UndirectedGraph &graph) {
 
     CHECK_FOR_INTERRUPTS();
     try {
+#if BOOST_VERSION >= 109300
+        boost::graph::make_connected(graph.graph, index_map, visitor);
+#else
         boost::make_connected(graph.graph, index_map, visitor);
+#endif
     } catch (...) {
         throw;
     }
