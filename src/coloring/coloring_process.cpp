@@ -66,6 +66,7 @@ void pgr_process_coloring(
     clock_t start_t = clock();
     pgrouting::drivers::do_coloring(
             edges_sql? edges_sql : "",
+            0,
             directed,
 
             which,

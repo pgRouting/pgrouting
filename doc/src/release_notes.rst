@@ -35,7 +35,13 @@ pgRouting 4.1
 pgRouting 4.2.0 Release Notes
 -------------------------------------------------------------------------------
 
-No Changes Yet
+To see all issues & pull requests closed by this release see the
+:milestone:`4.2.0`
+
+4.2.0 Code enhancements
+...............................................................................
+
+* :issue:`3245`: lengauerTarjanDominatorTree can use coloring driver
 
 pgRouting 4.1.0 Release Notes
 -------------------------------------------------------------------------------

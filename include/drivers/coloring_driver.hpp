@@ -44,6 +44,8 @@ namespace drivers {
 
 void do_coloring(
         const std::string&,
+        int64_t,
+
         bool,
         Which,
         II_t_rt*&, size_t&,

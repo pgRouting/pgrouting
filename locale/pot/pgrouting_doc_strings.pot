@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pgRouting v4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 18:02+0000\n"
+"POT-Creation-Date: 2026-12-25 20:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3640,7 +3640,13 @@ msgstr ""
 msgid "pgRouting 4.2.0 Release Notes"
 msgstr ""
 
-msgid "No Changes Yet"
+msgid "To see all issues & pull requests closed by this release see the :milestone:`4.2.0`"
+msgstr ""
+
+msgid "4.2.0 Code enhancements"
+msgstr ""
+
+msgid ":issue:`3245`: lengauerTarjanDominatorTree can use coloring driver"
 msgstr ""
 
 msgid "pgRouting 4.1.0 Release Notes"

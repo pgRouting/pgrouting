@@ -145,6 +145,8 @@ get_name(Which which) {
             return "pgr_pickDeliver";
         case OLDKSP:
             return "pgr_KSP (deprecated)";
+        case DOMINATOR_LTD:
+            return "pgr_lengauerTarjanDominatorTree";
         case KSP:
             return "pgr_KSP";
         case OLDKSPWITHPOINTS:

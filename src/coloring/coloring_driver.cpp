@@ -51,12 +51,14 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "components/components.hpp"
 #include "components/makeConnected.hpp"
 #include "metrics/coreNumbers.hpp"
+#include "dominator/lengauerTarjanDominatorTree_solver.hpp"
 
 namespace pgrouting {
 namespace drivers {
 
 void do_coloring(
         const std::string &edges_sql,
+        int64_t root_vertex,
         bool directed,
 
         Which which,
@@ -90,6 +92,7 @@ void do_coloring(
         using pgrouting::algorithms::strongComponents;
         using pgrouting::functions::makeConnected;
         using pgrouting::functions::makeBiconnectedPlanar;
+        using pgrouting::functions::lengauerTarjanDominatorTree;
         using pgrouting::metrics::coreNumbers;
 
         hint = edges_sql;
@@ -115,6 +118,9 @@ void do_coloring(
                 case STRONGCOMPONENTS:
                     component_results = strongComponents(digraph);
                     break;
+                case DOMINATOR_LTD:
+                   results = lengauerTarjanDominatorTree(digraph, root_vertex);
+                   break;
                 default:
                     err << "coloring_driver.cpp: Unknown function with name '" << get_name(which)
                         << "' for directed graph";

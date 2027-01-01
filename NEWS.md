@@ -10,7 +10,12 @@ To read all history of releases go to the latest [release notes](https://docs.pg
 
 ### pgRouting 4.2.0 Release Notes
 
-No Changes Yet
+To see all issues & pull requests closed by this release see the
+[#4.2.0](https://github.com/pgRouting/pgrouting/issues?utf8=%E2%9C%93&q=milestone%3A%22Release%204.2.0%22)
+
+4.2.0 Code enhancements
+
+* [#3245](https://github.com/pgRouting/pgrouting/issues/3245): lengauerTarjanDominatorTree can use coloring driver
 
 </details>
 
