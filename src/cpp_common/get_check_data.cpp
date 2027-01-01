@@ -233,7 +233,10 @@ char getChar(
         throw std::string("Unexpected Column type of ") + info.name + ". Expected CHAR";
     }
     if (!isNull) {
-        value =  reinterpret_cast<char*>(binval)[1];
+        auto *bp = DatumGetBpCharPP(binval);
+        if (VARSIZE_ANY_EXHDR(bp) > 0) {
+            value = *VARDATA_ANY(bp);
+        }
     } else {
         if (strict) {
             throw std::string("Unexpected Null value in column ") + info.name;
