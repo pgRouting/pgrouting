@@ -41,6 +41,17 @@ Any kind of contribution will automatically fall to the following Licences:
 * Documentation contribution:
   * Creative Commons Attribution-Share Alike 3.0
 
+In accordance with the
+[OSGeo Committer Responsibilities Guidelines](https://wiki.osgeo.org/wiki/Committer_Responsibilities_Guidelines),
+by submitting a contribution you confirm that:
+
+* The contribution is your own original work, or comes from a valid source such
+  as the public domain or a project with a compatible license.
+* If the contribution was developed on behalf of an employer, you have your
+  employer's permission to submit it under the project's license.
+* Any existing copyright notices and attribution from other projects are
+  preserved.
+
 ## Submitting changes
 
 - Write a clear log message for your commits. One-line messages are fine for small changes, but bigger changes should have more information.
