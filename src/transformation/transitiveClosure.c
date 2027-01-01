@@ -7,7 +7,7 @@ Mail: project@pgrouting.org
 
 Function's developer:
 Copyright (c) 2019 Hang Wu
-mail: nike0good@gmail.com
+mail: nike0good at gmail.com
 
 ------
 
@@ -28,64 +28,27 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  ********************************************************************PGR-GNU*/
 
 #include <stdbool.h>
-
 #include "c_common/postgres_connection.h"
+#include "c_common/debug_macro.h"
+
 #include "catalog/pg_type.h"
 #include "utils/lsyscache.h"
+#include "c_types/ia_rt.h"
+#include "process/closure_process.h"
 
 #ifndef INT8ARRAYOID
 #define INT8ARRAYOID    1016
 #endif
 
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
-#include "c_types/ia_rt.h"
-#include "drivers/transitiveClosure/transitiveClosure_driver.h"
-
 PGDLLEXPORT Datum _pgr_transitiveclosure(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_transitiveclosure);
-
-
-static
-void
-process(char* edges_sql,
-
-        IA_rt **result_tuples,
-        size_t *result_count) {
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    clock_t start_t = clock();
-    pgr_do_transitiveClosure(
-            edges_sql,
-
-            result_tuples, result_count,
-            &log_msg,
-            &notice_msg,
-            &err_msg);
-    time_msg("processing pgr_transitiveClosure()", start_t, clock());
-
-
-    if (err_msg && (*result_tuples)) {
-        pfree(*result_tuples);
-        (*result_tuples) = NULL;
-        (*result_count) = 0;
-    }
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    pgr_SPI_finish();
-}
 
 PGDLLEXPORT Datum
 _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
     FuncCallContext     *funcctx;
     TupleDesc            tuple_desc;
 
-    IA_rt  *result_tuples = NULL;
+    IA_rt *result_tuples = NULL;
     size_t result_count = 0;
 
     if (SRF_IS_FIRSTCALL()) {
@@ -93,8 +56,11 @@ _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
         funcctx = SRF_FIRSTCALL_INIT();
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
 
-        process(
+
+        pgr_process_closure(
                 text_to_cstring(PG_GETARG_TEXT_P(0)),
+
+                TRANSITIVECLOSURE,
                 &result_tuples,
                 &result_count);
 
@@ -148,6 +114,7 @@ _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
         char typalign;
         get_typlenbyvalalign(INT8OID, &typlen, &typbyval, &typalign);
         ArrayType* arrayType;
+
         /*
          * https://doxygen.postgresql.org/arrayfuncs_8c.html
 
@@ -171,8 +138,7 @@ _pgr_transitiveclosure(PG_FUNCTION_ARGS) {
            int     attdim
            )
            */
-        TupleDescInitEntry(tuple_desc, (AttrNumber) 3, "target_array",
-                INT8ARRAYOID, -1, 0);
+        TupleDescInitEntry(tuple_desc, (AttrNumber) 3, "target_array", INT8ARRAYOID, -1, 0);
 
         values[0] = Int32GetDatum((int32_t)call_cntr + 1);
         values[1] = Int64GetDatum(result_tuples[call_cntr].vid);
