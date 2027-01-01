@@ -43,6 +43,8 @@ To see all issues & pull requests closed by this release see the
 
 * :issue:`3245`: lengauerTarjanDominatorTree can use coloring driver
 * :issue:`3256`: pgr_isPlanar use general IS process and driver
+* :issue:`3259`: pgr_transitiveClosure to use and intArray driver and closure
+  process
 
 pgRouting 4.1.0 Release Notes
 -------------------------------------------------------------------------------
