@@ -33,6 +33,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <deque>
 #include <vector>
 #include <string>
+#include <utility>
 
 #include "c_types/routes_t.h"
 #include "cpp_common/restriction_t.hpp"
