@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: boyerMyrvold_driver.h
+File: boyerMyrvold_solver.hpp
 
 Generated with Template by:
 Copyright (c) 2007-2026 pgRouting developers
@@ -27,29 +27,23 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_PLANAR_BOYERMYRVOLD_DRIVER_H_
-#define INCLUDE_DRIVERS_PLANAR_BOYERMYRVOLD_DRIVER_H_
+#ifndef INCLUDE_PLANAR_BOYERMYRVOLD_SOLVER_HPP_
+#define INCLUDE_PLANAR_BOYERMYRVOLD_SOLVER_HPP_
 #pragma once
 
-#ifdef __cplusplus
-#   include <cstddef>
-using IID_t_rt = struct IID_t_rt;
-#else
-#   include <stddef.h>
-typedef struct IID_t_rt IID_t_rt;
-#endif
+#include <cstddef>
+#include <map>
+#include <vector>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-    void pgr_do_pgr_boyerMyrvold(
-                const char*,
-                IID_t_rt**, size_t*,
-                char**, char**, char**);
+#include "cpp_common/base_graph.hpp"
 
+namespace pgrouting {
+namespace functions {
 
-#ifdef __cplusplus
-}
-#endif
+/** @brief The is planar function */
+bool isPlanar(const pgrouting::UndirectedGraph &graph);
 
-#endif  // INCLUDE_DRIVERS_PLANAR_BOYERMYRVOLD_DRIVER_H_
+}  // namespace functions
+}  // namespace pgrouting
+
+#endif  // INCLUDE_PLANAR_BOYERMYRVOLD_SOLVER_HPP_

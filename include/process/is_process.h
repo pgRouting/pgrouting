@@ -1,11 +1,12 @@
 /*PGR-GNU*****************************************************************
-File: _boyerMyrvold.sql
+File: is_process.h
 
 Copyright (c) 2015-2026 pgRouting developers
 Mail: project@pgrouting.org
 
-Copyright (c) 2020 Himanshu Raj
-Mail: raj.himanshu2@gmail.com
+Design of one process & driver file by
+Copyright (c) 2026 Celia Virginia Vergara Castillo
+Mail: vicky at erosion.dev
 
 ------
 
@@ -24,26 +25,30 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
--------------------------
--------------------------
--- _boyerMyrvold_1
--------------------------
--------------------------
 
---v3.2
-CREATE FUNCTION _pgr_boyerMyrvold(
-  TEXT,   -- edges_sql (required)
+#ifndef INCLUDE_PROCESS_IS_PROCESS_H_
+#define INCLUDE_PROCESS_IS_PROCESS_H_
+#pragma once
 
-  OUT seq BIGINT,
-  OUT source BIGINT,
-  OUT target BIGINT,
-  OUT cost FLOAT)
+#ifdef __cplusplus
+#include <cstddef>
+#include <cstdint>
+#else
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#endif
 
-RETURNS SETOF RECORD AS
-'MODULE_PATHNAME'
-LANGUAGE c IMMUTABLE STRICT;
+#include "c_common/enums.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 
+bool pgr_process_is(const char*, enum Which);
 
-COMMENT ON FUNCTION _pgr_boyerMyrvold(TEXT)
-IS 'pgRouting internal function';
+#ifdef __cplusplus
+}
+#endif
+
+#endif  // INCLUDE_PROCESS_IS_PROCESS_H_

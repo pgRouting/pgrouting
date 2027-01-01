@@ -1,12 +1,12 @@
 /*PGR-GNU*****************************************************************
-File: boyerMyrvold.sql
+File: is_driver.hpp
 
 Copyright (c) 2015-2026 pgRouting developers
 Mail: project@pgrouting.org
 
-Function's developer:
-Copyright (c) 2020 Himanshu Raj
-Mail: raj.himanshu2@gmail.com
+Design of one process & driver file by
+Copyright (c) 2026 Celia Virginia Vergara Castillo
+Mail: vicky at erosion.dev
 
 ------
 
@@ -26,33 +26,28 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-------------------
--- pgr_boyerMyrvold
-------------------
-
---v3.2
-CREATE FUNCTION pgr_boyerMyrvold(
-    TEXT,   -- edges_sql (required)
-    OUT seq BIGINT,
-    OUT source BIGINT,
-    OUT target BIGINT,
-    OUT cost FLOAT)
-
-RETURNS SETOF RECORD AS
-$BODY$
-    SELECT seq, source, target, cost
-    FROM _pgr_boyerMyrvold(_pgr_get_statement($1)) AS a;
-$BODY$
-LANGUAGE SQL VOLATILE STRICT
-COST ${COST_HIGH} ROWS ${ROWS_HIGH};
+#ifndef INCLUDE_DRIVERS_IS_DRIVER_HPP_
+#define INCLUDE_DRIVERS_IS_DRIVER_HPP_
+#pragma once
 
 
-COMMENT ON FUNCTION pgr_boyerMyrvold(TEXT)
-IS 'pgr_boyerMyrvold
-- EXPERIMENTAL
-- Undirected graph
-- Parameters:
-  - edges SQL with columns: id, source, target, cost [,reverse_cost]
-- Documentation:
-  - ${PROJECT_DOC_LINK}/pgr_boyerMyrvold.html
-';
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <sstream>
+
+#include "c_common/enums.h"
+
+namespace pgrouting {
+namespace drivers {
+
+bool
+do_is(
+        const std::string&,
+        Which,
+        std::ostringstream&, std::ostringstream&, std::ostringstream&);
+
+}  // namespace drivers
+}  // namespace pgrouting
+
+#endif  // INCLUDE_DRIVERS_IS_DRIVER_HPP_

@@ -1,8 +1,7 @@
 /*PGR-GNU*****************************************************************
-File: isPlanar_driver.h
+File: boyerMyrvold_solver.cpp
 
-Generated with Template by:
-Copyright (c) 2007-2026 pgRouting developers
+Copyright (c) 2015-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Function's developer:
@@ -27,24 +26,32 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
-#define INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
-#pragma once
+#include "planar/boyerMyrvold_solver.hpp"
 
-#ifndef __cplusplus
-#include <stdbool.h>
-#endif
+#include <cstddef>
+#include <iterator>
+#include <map>
+#include <vector>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-    bool pgr_do_isPlanar(
-                const char*,
-                char**, char**, char**);
+#include <boost/graph/adjacency_list.hpp>
+#include <boost/graph/boyer_myrvold_planar_test.hpp>
+#include <boost/graph/graph_traits.hpp>
+#include <boost/graph/is_kuratowski_subgraph.hpp>
+#include <boost/graph/properties.hpp>
+#include <boost/property_map/property_map.hpp>
 
+#include "cpp_common/assert.hpp"
+#include "cpp_common/base_graph.hpp"
+#include "cpp_common/interruption.hpp"
 
-#ifdef __cplusplus
+namespace pgrouting {
+namespace functions {
+
+bool
+isPlanar(const pgrouting::UndirectedGraph &graph) {
+    CHECK_FOR_INTERRUPTS();
+    return boost::boyer_myrvold_planarity_test(graph.graph);
 }
-#endif
 
-#endif  // INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
+}  // namespace functions
+}  // namespace pgrouting
