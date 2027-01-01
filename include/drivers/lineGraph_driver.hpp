@@ -1,13 +1,12 @@
 /*PGR-GNU*****************************************************************
-File: lineGraph_driver.h
+File: lineGraph_driver.hpp
 
-Generated with Template by:
-Copyright (c) 2007-2026 pgRouting developers
+Copyright (c) 2026-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Function's developer:
 Copyright (c) 2017 Vidhan Jain
-Mail: vidhanj1307@gmail.com
+Mail: vidhanj1307 at gmail.com
 
 ------
 
@@ -27,35 +26,27 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_LINEGRAPH_LINEGRAPH_DRIVER_H_
-#define INCLUDE_DRIVERS_LINEGRAPH_LINEGRAPH_DRIVER_H_
+#ifndef INCLUDE_DRIVERS_LINEGRAPH_DRIVER_HPP_
+#define INCLUDE_DRIVERS_LINEGRAPH_DRIVER_HPP_
 #pragma once
 
-/* for size-t */
-#ifdef __cplusplus
-#   include <cstddef>
+#include <cstddef>
+#include <string>
+#include <sstream>
+
 using Edge_rt = struct Edge_rt;
-#else
-#   include <stddef.h>
-#include <stdbool.h>
-typedef struct Edge_rt Edge_rt;
-#endif
 
+namespace pgrouting {
+namespace drivers {
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void pgr_do_lineGraph(
-        const char*,
-
+void do_lineGraph(
+        const std::string&,
         bool,
 
-        Edge_rt**, size_t*,
-        char**, char**, char**);
+        Edge_rt*&, size_t&,
+        std::ostringstream&, std::ostringstream&, std::ostringstream&);
 
-#ifdef __cplusplus
-}
-#endif
+}  // namespace drivers
+}  // namespace pgrouting
 
-#endif  // INCLUDE_DRIVERS_LINEGRAPH_LINEGRAPH_DRIVER_H_
+#endif  // INCLUDE_DRIVERS_LINEGRAPH_DRIVER_HPP_
