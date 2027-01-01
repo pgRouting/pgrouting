@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: isPlanar_driver.h
+File: isPlanar_process.h
 
 Generated with Template by:
 Copyright (c) 2007-2026 pgRouting developers
@@ -27,8 +27,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
-#define INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
+#ifndef INCLUDE_PROCESS_ISPLANAR_PROCESS_H_
+#define INCLUDE_PROCESS_ISPLANAR_PROCESS_H_
 #pragma once
 
 #ifndef __cplusplus
@@ -38,13 +38,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #ifdef __cplusplus
 extern "C" {
 #endif
-    bool pgr_do_isPlanar(
-                const char*,
-                char**, char**, char**);
 
+bool pgr_process_isPlanar(const char*);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  // INCLUDE_DRIVERS_PLANAR_ISPLANAR_DRIVER_H_
+#endif  // INCLUDE_PROCESS_ISPLANAR_PROCESS_H_

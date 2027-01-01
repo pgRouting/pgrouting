@@ -29,42 +29,15 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  ********************************************************************PGR-GNU*/
 
 #include <stdbool.h>
-#include "c_common/postgres_connection.h"
 
-#include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
-#include "drivers/planar/isPlanar_driver.h"
+#include "c_common/postgres_connection.h"
+#include "process/isPlanar_process.h"
 
 PGDLLEXPORT Datum _pgr_isplanar(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_isplanar);
 
-static bool
-process(
-    char *edges_sql
-  ) {
-    bool planarity = false;
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    clock_t start_t = clock();
-    planarity = pgr_do_isPlanar(
-        edges_sql,
-
-        &log_msg,
-        &notice_msg,
-        &err_msg);
-    time_msg(" processing pgr_isPlanar", start_t, clock());
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    pgr_SPI_finish();
-
-    return planarity;
-}
-
 PGDLLEXPORT Datum _pgr_isplanar(PG_FUNCTION_ARGS) {
-        PG_RETURN_BOOL(process(text_to_cstring(PG_GETARG_TEXT_P(0))));
+    PG_RETURN_BOOL(
+            pgr_process_isPlanar(
+                text_to_cstring(PG_GETARG_TEXT_P(0))));
 }

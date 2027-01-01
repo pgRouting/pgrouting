@@ -4,6 +4,7 @@
 ADD_LIBRARY(planar OBJECT
     isPlanar.c
     isPlanar_driver.cpp
+    isPlanar_process.cpp
 
     makeBiconnectedPlanar.c
     makeBiconnectedPlanar.cpp
