@@ -174,11 +174,11 @@ The weighted directed graph, :math:`G_d(V,E)`, is defined by:
 
 * The set of edges :math:`E`:
 
-  * :math:`E = \begin{split} \begin{align}
+  * :math:`E = \begin{aligned}
     & {\{(source_{id}, target_{id}, cost_{id}) \text{ when } cost_{id} >=0 \}} \\
     & \cup \\
     & {\{(target_{id}, source_{id}, reverse\_cost_{id}) \text{ when } reverse\_cost_{id} >=0 \}}
-    \end{align} \end{split}`
+    \end{aligned}`
   * Edges :math:`(source \rightarrow target)` where ``cost`` is non negative are
     part of the graph.
   * Edges :math:`(target \rightarrow source)` where ``reverse_cost`` is non
@@ -271,7 +271,9 @@ Wiki example
 Solve the example problem taken from `wikipedia
 <https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm>`__):
 
-.. figure:: images/Dijkstra_Animation.gif
+.. only:: not latex
+
+   .. figure:: images/Dijkstra_Animation.gif
 
 Where:
 
@@ -284,13 +286,13 @@ Where:
 * Has 6 vertices :math:`\{1,2,3,4,5,6\}`
 * Has 9 edges:
 
-  :math:`\begin{split} \begin{align}
-  E = & \{(1,2,7), (1,3,9), (1,6,14), \\
+  :math:`\begin{aligned}
+  E &= \{(1,2,7), (1,3,9), (1,6,14), \\
   & (2,3,10), (2,4,13), \\
   & (3,4,11), (3,6,2), \\
   & (4,5,6), \\
   & (5,6,9) \}
-  \end{align} \end{split}`
+  \end{aligned}`
 
 * The graph can be represented in many ways for example:
 
