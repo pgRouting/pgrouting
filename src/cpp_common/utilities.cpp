@@ -247,6 +247,8 @@ estimate_drivingSide(char driving_side, Which which) {
         case OLDKSPWITHPOINTS:
         case KSPWITHPOINTS:
         case WITHPOINTS:
+        case DIJKSTRAVIAWP:
+        case TRSPVIAWP:
                 if (d_side == ' ') {
                     throw std::make_pair(std::string("Invalid value of 'driving side'"),
                             std::string("Valid value are 'r', 'l', 'b'"));
