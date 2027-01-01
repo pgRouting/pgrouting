@@ -73,7 +73,9 @@ enum Which {  // NOLINT(cppcoreguidelines-use-enum-class)
     PICKDELIVER,
     PICKDELIVEREUCLIDEAN,
     /* For metrics */
-    CORENUMBERS
+    CORENUMBERS,
+    /* for closure */
+    TRANSITIVECLOSURE
 };
 
 #endif  // INCLUDE_C_COMMON_ENUMS_H_
