@@ -16,6 +16,10 @@
 
 .. rubric:: Availability
 
+* Version 4.1.0
+
+  * New signature taking the maximum number of paths per vertex pair.
+
 * Version 3.0.0
 
   * Function promoted to official.
@@ -37,6 +41,11 @@ Using Dijkstra algorithm, calculate and return a cost matrix.
     :start-after: costMatrix_details_start
     :end-before: costMatrix_details_end
 
+The signature with ``k`` uses :doc:`pgr_KSP` to return the costs of up to ``k``
+loopless paths per pair of distinct vertices. Pairs without a path are omitted.
+For an undirected graph, the cost for each path is calculated once and returned
+in both directions. ``k`` must be positive.
+
 |Boost| Boost Graph Inside
 
 Signatures
@@ -51,6 +60,13 @@ Signatures
 
    | Returns set of |matrix-result|
    | OR EMPTY SET
+
+.. admonition:: \ \
+   :class: signatures
+
+   pgr_dijkstraCostMatrix(`Edges SQL`_, **start vids**, **directed**, **k**)
+
+   Returns set of (start_vid, end_vid, path_id, agg_cost)
 
 :Example: Symmetric cost matrix for vertices :math:`\{5, 6, 10, 15\}` on an
           **undirected** graph
@@ -73,6 +89,12 @@ Optional parameters
     :start-after: dijkstra_optionals_start
     :end-before: dijkstra_optionals_end
 
+K-shortest paths parameters
+...............................................................................
+
+In the four-argument signature, ``directed`` is required. ``k`` is an
+``INTEGER`` that limits the number of paths returned for each pair.
+
 Inner Queries
 -------------------------------------------------------------------------------
 
@@ -90,6 +112,10 @@ Result columns
     :start-after: return_cost_start
     :end-before: return_cost_end
 
+The four-argument signature adds ``path_id`` (``INTEGER``), the cost rank of the
+path within its vertex pair, starting at 1. Use ``(start_vid, end_vid, path_id)``
+as the unique key for storing these results in a table.
+
 Additional Examples
 -------------------------------------------------------------------------------
 
@@ -99,10 +125,19 @@ Additional Examples
    :start-after: -- q2
    :end-before: -- q3
 
+:Example: Return the costs of up to three paths per pair on an undirected graph.
+
+.. code-block:: sql
+
+   SELECT * FROM pgr_dijkstraCostMatrix(
+     'SELECT id, source, target, cost, reverse_cost FROM edges',
+     ARRAY[5, 6, 10, 15], directed => false, k => 3);
+
 See Also
 -------------------------------------------------------------------------------
 
 * :doc:`dijkstra-family`
+* :doc:`pgr_KSP`
 * :doc:`costMatrix-category`
 * :doc:`TSP-family`
 * :doc:`sampledata`
