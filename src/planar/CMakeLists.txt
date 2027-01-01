@@ -3,11 +3,13 @@
 # License: GPL-2 See https://github.com/pgRouting/pgrouting/blob/main/LICENSE
 ADD_LIBRARY(planar OBJECT
     isPlanar.c
-    isPlanar_driver.cpp
-
     makeBiconnectedPlanar.c
-    makeBiconnectedPlanar.cpp
     planarFaces.c
 
+    is_process.cpp
+    is_driver.cpp
+
+    makeBiconnectedPlanar.cpp
     planarFaces.cpp
+    boyerMyrvold_solver.cpp
 )
