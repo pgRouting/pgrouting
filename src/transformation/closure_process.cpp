@@ -43,7 +43,6 @@ extern "C" {
 #include "cpp_common/report_messages.hpp"
 #include "cpp_common/utilities.hpp"
 #include "cpp_common/assert.hpp"
-#include "cpp_common/utilities.hpp"
 #include "cpp_common/alloc.hpp"
 
 #include "drivers/intarr_driver.hpp"
