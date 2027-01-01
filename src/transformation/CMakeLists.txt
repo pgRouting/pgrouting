@@ -4,5 +4,9 @@
 
 ADD_LIBRARY(transformation OBJECT
     transitiveClosure.c
-    transitiveClosure_driver.cpp
+
+    intarr_driver.cpp
+    closure_process.cpp
+
+    transitiveClosure_solver.cpp
 )
