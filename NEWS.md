@@ -16,6 +16,7 @@ To see all issues & pull requests closed by this release see the
 4.2.0 Code enhancements
 
 * [#3245](https://github.com/pgRouting/pgrouting/issues/3245): lengauerTarjanDominatorTree can use coloring driver
+* [#3256](https://github.com/pgRouting/pgrouting/issues/3256): pgr_isPlanar use general IS process and driver
 
 </details>
 
