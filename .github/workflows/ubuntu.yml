@@ -8,7 +8,7 @@ name: Build for Ubuntu
 # - postgres not in EOL at time of release
 # - postgis 3
 # - boost
-#   - 1.92 Latest version at time of release
+#   - 1.93 Latest version at time of release
 #   - 1.74 Min requirement
 # - Debug & Release
 
@@ -56,7 +56,7 @@ jobs:
           psql: [14, 15, 16, 17, 18]
           postgis: [3]
           release: [Debug, Release]
-          boost_minor: [74, 92]
+          boost_minor: [74, 93]
           os: [ubuntu-latest, ubuntu-26.04, ubuntu-22.04]
 
     steps:
