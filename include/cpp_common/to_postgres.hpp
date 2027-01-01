@@ -233,13 +233,6 @@ void matrix_to_tuple(
     }
 }
 
-/** @brief returns results to the SQL function
-    @param [in] graph created graph
-    @param [out] return_tuples tuples containing the results to pass to the SQL function
-    @param [out] count string stream containing log information
-
-  Currently works for pgr_contractionHierarchies
-*/
 /** @brief get tuples from a transitive closure graph to an IA_rt
  *
  * @param[in] graph Created graph with the base Graph
@@ -276,6 +269,13 @@ get_tuples(
     return count;
 }
 
+/** @brief returns results to the SQL function
+    @param [in] graph created graph
+    @param [out] return_tuples tuples containing the results to pass to the SQL function
+    @param [out] count string stream containing log information
+
+  Currently works for pgr_contractionHierarchies
+*/
 template <class G>
 void graph_to_tuple(
         G &graph,

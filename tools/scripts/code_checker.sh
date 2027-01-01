@@ -30,6 +30,7 @@ INCLUDE_ORDER="
 -build/include_order:src/ordering/ordering_process.cpp,
 -build/include_order:src/astar/astar_process.cpp,
 -build/include_order:src/planar/is_process.cpp,
+-build/include_order:src/transformation/closure_process.cpp,
 -build/include_order:src/max_flow/maxFlow_process.cpp,
 -build/include_order:src/spanningTree/spanningTree_process.cpp,
 -build/include_order:src/allpairs/allpairs_process.cpp,
