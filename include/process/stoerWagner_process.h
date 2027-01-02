@@ -1,5 +1,5 @@
 /*PGR-GNU*****************************************************************
-File: stoerWagner_driver.h
+File: stoerWagner_process.h
 
 Generated with Template by:
 Copyright (c) 2007-2026 pgRouting developers
@@ -27,32 +27,29 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_MINCUT_STOERWAGNER_DRIVER_H_
-#define INCLUDE_DRIVERS_MINCUT_STOERWAGNER_DRIVER_H_
+#ifndef INCLUDE_PROCESS_STOERWAGNER_PROCESS_H_
+#define INCLUDE_PROCESS_STOERWAGNER_PROCESS_H_
 #pragma once
 
-/* for size-t */
 #ifdef __cplusplus
-#   include <cstddef>
+#include <cstddef>
 using StoerWagner_t = struct StoerWagner_t;
 #else
-#   include <stddef.h>
+#include <stddef.h>
 typedef struct StoerWagner_t StoerWagner_t;
 #endif
-
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void pgr_do_stoerWagner(
+void pgr_process_stoerWagner(
         const char*,
-
-        StoerWagner_t**, size_t*,
-        char**, char**, char**);
+        StoerWagner_t**,
+        size_t*);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  // INCLUDE_DRIVERS_MINCUT_STOERWAGNER_DRIVER_H_
+#endif  // INCLUDE_PROCESS_STOERWAGNER_PROCESS_H_

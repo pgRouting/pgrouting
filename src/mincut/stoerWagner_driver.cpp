@@ -8,6 +8,7 @@ Mail: project@pgrouting.org
 Function's developer:
 Copyright (c) 2018 Aditya Pratap Singh
 Mail: adityapratap.singh28@gmail.com
+
 ------
 
 This program is free software; you can redistribute it and/or modify
@@ -26,12 +27,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#include "drivers/mincut/stoerWagner_driver.h"
+#include "drivers/stoerWagner_driver.hpp"
 
 #include <sstream>
 #include <deque>
 #include <vector>
 #include <string>
+#include <utility>
 
 #include "mincut/stoerWagner.hpp"
 
@@ -41,96 +43,74 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "c_types/stoerWagner_t.h"
 
 namespace {
-template < class G >
+template <class G>
 std::vector<StoerWagner_t>
-pgr_stoerWagner(
-        G &graph ) {
-    Pgr_stoerWagner< G > fn_stoerWagner;
+pgr_stoerWagner(G &graph) {
+    Pgr_stoerWagner<G> fn_stoerWagner;
     return fn_stoerWagner.stoerWagner(graph);
 }
 
 }  // namespace
 
+namespace pgrouting {
+namespace drivers {
+
 void
-pgr_do_stoerWagner(
-        const char *edges_sql,
-
-        StoerWagner_t **return_tuples,
-        size_t *return_count,
-        char ** log_msg,
-        char ** notice_msg,
-        char ** err_msg) {
-    using pgrouting::pgr_alloc;
-    using pgrouting::to_pg_msg;
-    using pgrouting::pgr_free;
-
-    std::ostringstream log;
-    std::ostringstream err;
-    std::ostringstream notice;
-    const char *hint = nullptr;
+do_stoerWagner(
+        const std::string &edges_sql,
+        StoerWagner_t* &return_tuples,
+        size_t &return_count,
+        std::ostringstream &log,
+        std::ostringstream &notice,
+        std::ostringstream &err) {
+    std::string hint = "";
+    return_tuples = nullptr;
+    return_count = 0;
 
     try {
-        pgassert(!(*log_msg));
-        pgassert(!(*notice_msg));
-        pgassert(!(*err_msg));
-        pgassert(!(*return_tuples));
-        pgassert(*return_count == 0);
-
-        hint = edges_sql;
-        auto edges = pgrouting::pgget::get_edges(std::string(edges_sql), true, false);
-        if (edges.empty()) {
-            *notice_msg = to_pg_msg("No edges found");
-            *log_msg = hint? to_pg_msg(hint) : to_pg_msg(log);
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
             return;
         }
-        hint = nullptr;
 
-        std::vector<StoerWagner_t> results;
+        hint = edges_sql;
+        auto edges = pgrouting::pgget::get_edges(edges_sql, true, false);
+        if (edges.empty()) {
+            notice << "No edges found";
+            log << hint;
+            return;
+        }
+        hint = "";
 
         pgrouting::UndirectedGraph undigraph;
         undigraph.insert_edges(edges);
-        results = pgr_stoerWagner(
-                    undigraph);
+        auto results = pgr_stoerWagner(undigraph);
 
         auto count = results.size();
-
         if (count == 0) {
-            (*return_tuples) = NULL;
-            (*return_count) = 0;
-            notice <<
-                "No paths found";
+            notice << "No paths found";
             return;
         }
 
-        (*return_tuples) = pgr_alloc(count, (*return_tuples));
+        return_tuples = pgrouting::pgr_alloc(count, return_tuples);
         for (size_t i = 0; i < count; i++) {
-            *((*return_tuples) + i) = results[i];
+            *(return_tuples + i) = results[i];
         }
-        (*return_count) = count;
-
-        pgassert(*err_msg == NULL);
-        *log_msg = to_pg_msg(log);
-        *notice_msg = to_pg_msg(notice);
+        return_count = count;
     } catch (AssertFailedException &except) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
+    } catch (const std::pair<std::string, std::string>& ex) {
+        err << ex.first;
+        log << ex.second;
     } catch (const std::string &ex) {
-        *err_msg = to_pg_msg(ex);
-        *log_msg = hint? to_pg_msg(hint) : to_pg_msg(log);
+        err << ex;
+        log << hint;
     } catch (std::exception &except) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
-    } catch(...) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
+    } catch (...) {
         err << "Caught unknown exception!";
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
     }
 }
+
+}  // namespace drivers
+}  // namespace pgrouting
