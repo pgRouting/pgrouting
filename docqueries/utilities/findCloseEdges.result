@@ -10,15 +10,15 @@ SET
 /* -- q1 */
 SELECT
   edge_id, fraction, side, distance,
-  distance, ST_AsText(geom) AS point, ST_AsText(edge) As edge
+  ST_AsText(geom) AS point, ST_AsText(edge) As edge
 FROM pgr_findCloseEdges(
   $$SELECT id, geom FROM edges$$,
   (SELECT geom FROM pointsOfInterest WHERE pid = 5),
   0.5, cap => 2);
- edge_id | fraction | side | distance | distance |     point      |           edge
----------+----------+------+----------+----------+----------------+---------------------------
-       5 |      0.8 | l    |      0.1 |      0.1 | POINT(2.9 1.8) | LINESTRING(2.9 1.8,3 1.8)
-       8 |      0.9 | r    |      0.2 |      0.2 | POINT(2.9 1.8) | LINESTRING(2.9 1.8,2.9 2)
+ edge_id | fraction | side | distance |     point      |           edge
+---------+----------+------+----------+----------------+---------------------------
+       5 |      0.8 | l    |      0.1 | POINT(2.9 1.8) | LINESTRING(2.9 1.8,3 1.8)
+       8 |      0.9 | r    |      0.2 | POINT(2.9 1.8) | LINESTRING(2.9 1.8,2.9 2)
 (2 rows)
 
 /* -- q2 */
