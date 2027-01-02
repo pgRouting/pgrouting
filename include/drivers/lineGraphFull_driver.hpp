@@ -1,8 +1,7 @@
 /*PGR-GNU*****************************************************************
-File: lineGraphFull_driver.h
+File: lineGraphFull_driver.hpp
 
-Generated with Template by:
-Copyright (c) 2007-2026 pgRouting developers
+Copyright (c) 2015-2026 pgRouting developers
 Mail: project@pgrouting.org
 
 Function's developer:
@@ -27,31 +26,28 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_LINEGRAPH_LINEGRAPHFULL_DRIVER_H_
-#define INCLUDE_DRIVERS_LINEGRAPH_LINEGRAPHFULL_DRIVER_H_
+#ifndef INCLUDE_DRIVERS_LINEGRAPHFULL_DRIVER_HPP_
+#define INCLUDE_DRIVERS_LINEGRAPHFULL_DRIVER_HPP_
 #pragma once
 
-/* for size-t */
-#ifdef __cplusplus
-#   include <cstddef>
+#include <cstddef>
+#include <sstream>
+#include <string>
+
 using Line_graph_full_rt = struct Line_graph_full_rt;
-#else
-#   include <stddef.h>
-typedef struct Line_graph_full_rt Line_graph_full_rt;
-#endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+namespace pgrouting {
+namespace drivers {
 
-void pgr_do_lineGraphFull(
-        const char*,
+void do_lineGraphFull(
+        const std::string&,
+        Line_graph_full_rt*&,
+        size_t&,
+        std::ostringstream&,
+        std::ostringstream&,
+        std::ostringstream&);
 
-        Line_graph_full_rt**, size_t*,
-        char**, char**, char**);
+}  // namespace drivers
+}  // namespace pgrouting
 
-#ifdef __cplusplus
-}
-#endif
-
-#endif  // INCLUDE_DRIVERS_LINEGRAPH_LINEGRAPHFULL_DRIVER_H_
+#endif  // INCLUDE_DRIVERS_LINEGRAPHFULL_DRIVER_HPP_

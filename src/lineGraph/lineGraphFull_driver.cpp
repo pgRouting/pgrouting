@@ -27,12 +27,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#include "drivers/lineGraph/lineGraphFull_driver.h"
+#include "drivers/lineGraphFull_driver.hpp"
 
 #include <sstream>
 #include <deque>
 #include <vector>
 #include <string>
+#include <utility>
 
 #include "c_types/line_graph_full_rt.h"
 #include "cpp_common/pgdata_getters.hpp"
@@ -47,57 +48,54 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 namespace {
 
 void get_turn_penalty_postgres_result(
-        std::vector< Line_graph_full_rt > edge_result,
-        Line_graph_full_rt **return_tuples,
+        const std::vector<Line_graph_full_rt> &edge_result,
+        Line_graph_full_rt* &return_tuples,
         size_t &sequence) {
     using pgrouting::pgr_alloc;
-    (*return_tuples) = pgr_alloc(edge_result.size(), (*return_tuples));
+    return_tuples = pgr_alloc(edge_result.size(), return_tuples);
 
     for (const auto &edge : edge_result) {
-        (*return_tuples)[sequence] =
-            {edge.id,
-             edge.source,
-             edge.target,
-             edge.cost,
-             edge.edge};
+        return_tuples[sequence] = {
+            edge.id,
+            edge.source,
+            edge.target,
+            edge.cost,
+            edge.edge};
         sequence++;
     }
 }
 
 }  // namespace
 
+namespace pgrouting {
+namespace drivers {
+
 void
-pgr_do_lineGraphFull(
-        const char *edges_sql,
-
-        Line_graph_full_rt **return_tuples,
-        size_t *return_count,
-        char ** log_msg,
-        char ** notice_msg,
-        char ** err_msg) {
-    using pgrouting::to_pg_msg;
-    using pgrouting::pgr_free;
-
-    std::ostringstream log;
-    std::ostringstream err;
-    std::ostringstream notice;
-    const char *hint = nullptr;
+do_lineGraphFull(
+        const std::string &edges_sql,
+        Line_graph_full_rt* &return_tuples,
+        size_t &return_count,
+        std::ostringstream &log,
+        std::ostringstream &notice,
+        std::ostringstream &err) {
+    std::string hint = "";
+    return_tuples = nullptr;
+    return_count = 0;
 
     try {
-        pgassert(!(*log_msg));
-        pgassert(!(*notice_msg));
-        pgassert(!(*err_msg));
-        pgassert(!(*return_tuples));
-        pgassert(*return_count == 0);
-
-        hint = edges_sql;
-        auto edges = pgrouting::pgget::get_edges(std::string(edges_sql), true, false);
-        if (edges.empty()) {
-            *notice_msg = to_pg_msg("No edges found");
-            *log_msg = hint? to_pg_msg(hint) : to_pg_msg(log);
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
             return;
         }
-        hint = nullptr;
+
+        hint = edges_sql;
+        auto edges = pgrouting::pgget::get_edges(edges_sql, true, false);
+        if (edges.empty()) {
+            notice << "No edges found";
+            log << hint;
+            return;
+        }
+        hint = "";
 
         pgrouting::DirectedGraph digraph;
         digraph.insert_edges_neg(edges);
@@ -107,14 +105,10 @@ pgr_do_lineGraphFull(
             pgrouting::Line_vertex,
             pgrouting::Basic_edge, true> line(digraph);
 
-        std::vector< Line_graph_full_rt > line_graph_edges;
-        line_graph_edges = line.get_postgres_results_directed();
-
+        auto line_graph_edges = line.get_postgres_results_directed();
         auto count = line_graph_edges.size();
 
         if (count == 0) {
-            (*return_tuples) = NULL;
-            (*return_count) = 0;
             /* TODO change the notice message */
             notice <<
                 "No paths found between start_vid and end_vid vertices";
@@ -125,35 +119,26 @@ pgr_do_lineGraphFull(
                 line_graph_edges,
                 return_tuples,
                 sequence);
-            (*return_count) = sequence;
+            return_count = sequence;
         }
 #if 1
         log << line.log.str() << "\n\n\n";
         log << line << "\n";
 #endif
-        pgassert(*err_msg == NULL);
-        *log_msg = to_pg_msg(log);
-        *notice_msg = to_pg_msg(notice);
     } catch (AssertFailedException &except) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
+    } catch (const std::pair<std::string, std::string>& ex) {
+        err << ex.first;
+        log << ex.second;
     } catch (const std::string &ex) {
-        *err_msg = to_pg_msg(ex);
-        *log_msg = hint? to_pg_msg(hint) : to_pg_msg(log);
+        err << ex;
+        log << hint;
     } catch (std::exception &except) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
-    } catch(...) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
+    } catch (...) {
         err << "Caught unknown exception!";
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
     }
 }
+
+}  // namespace drivers
+}  // namespace pgrouting
