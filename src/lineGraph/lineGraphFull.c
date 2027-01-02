@@ -32,46 +32,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include "c_common/postgres_connection.h"
 #include "c_types/line_graph_full_rt.h"
 #include "c_common/debug_macro.h"
-#include "c_common/e_report.h"
-#include "c_common/time_msg.h"
-#include "drivers/lineGraph/lineGraphFull_driver.h"
+#include "process/lineGraphFull_process.h"
 
 PGDLLEXPORT Datum _pgr_linegraphfull(PG_FUNCTION_ARGS);
 PG_FUNCTION_INFO_V1(_pgr_linegraphfull);
-
-static
-void
-process(
-        char* edges_sql,
-        Line_graph_full_rt **result_tuples,
-        size_t *result_count) {
-    pgr_SPI_connect();
-    char* log_msg = NULL;
-    char* notice_msg = NULL;
-    char* err_msg = NULL;
-
-    (*result_tuples) = NULL;
-    (*result_count) = 0;
-
-    clock_t start_t = clock();
-    pgr_do_lineGraphFull(
-            edges_sql,
-
-            result_tuples,
-            result_count,
-            &log_msg,
-            &notice_msg,
-            &err_msg);
-    time_msg(" processing pgr_lineGraphFull", start_t, clock());
-
-    if (err_msg) {
-        if (*result_tuples) pfree(*result_tuples);
-    }
-
-    pgr_global_report(&log_msg, &notice_msg, &err_msg);
-
-    pgr_SPI_finish();
-}
 
 PGDLLEXPORT Datum _pgr_linegraphfull(PG_FUNCTION_ARGS) {
     FuncCallContext     *funcctx;
@@ -86,7 +50,7 @@ PGDLLEXPORT Datum _pgr_linegraphfull(PG_FUNCTION_ARGS) {
         oldcontext = MemoryContextSwitchTo(funcctx->multi_call_memory_ctx);
 
         PGR_DBG("Calling process");
-        process(text_to_cstring(PG_GETARG_TEXT_P(0)),
+        pgr_process_lineGraphFull(text_to_cstring(PG_GETARG_TEXT_P(0)),
                 &result_tuples,
                 &result_count);
 
