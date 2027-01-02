@@ -28,13 +28,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 #include "process/lineGraphFull_process.h"
 
+#include <sstream>
+
 extern "C" {
 #include "c_common/postgres_connection.h"
 #include "c_common/e_report.h"
 #include "c_common/time_msg.h"
 }
-
-#include <sstream>
 
 #include "c_types/line_graph_full_rt.h"
 
