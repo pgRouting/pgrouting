@@ -139,6 +139,14 @@ get_name(Which which) {
             return "pgr_hawickUniqueCircuits";
         case OLDHAWICKCIRCUITS:
             return "pgr_hawickCircuits(deprecated)";
+        case DIJKSTRAVIAWP:
+            return "pgr_dijkstraVia_WithPoints";
+        case TRSPVIAWP:
+            return "pgr_trspVia_withPoints";
+        case DIJKSTRAVIA:
+            return "pgr_dijkstraVia";
+        case TRSPVIA:
+            return "pgr_trspVia";
         case PICKDELIVEREUCLIDEAN:
             return "pgr_pickDeliverEuclidean";
         case PICKDELIVER:
@@ -239,6 +247,8 @@ estimate_drivingSide(char driving_side, Which which) {
         case OLDKSPWITHPOINTS:
         case KSPWITHPOINTS:
         case WITHPOINTS:
+        case DIJKSTRAVIAWP:
+        case TRSPVIAWP:
                 if (d_side == ' ') {
                     throw std::make_pair(std::string("Invalid value of 'driving side'"),
                             std::string("Valid value are 'r', 'l', 'b'"));

@@ -1,11 +1,12 @@
 /*PGR-GNU*****************************************************************
-File: withPointsVia_driver.h
+File: shortestPath_process.h
 
-Copyright (c) 2013-2026 pgRouting developers
+Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
 
-Function's developer:
-Copyright (c) 2022 Celia Virginia Vergara Castillo
+Design of one process & driver file by
+Copyright (c) 2025 Celia Virginia Vergara Castillo
+Mail: vicky at erosion.dev
 
 ------
 
@@ -25,55 +26,47 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#ifndef INCLUDE_DRIVERS_WITHPOINTS_WITHPOINTSVIA_DRIVER_H_
-#define INCLUDE_DRIVERS_WITHPOINTS_WITHPOINTSVIA_DRIVER_H_
+#ifndef INCLUDE_PROCESS_VIA_PROCESS_H_
+#define INCLUDE_PROCESS_VIA_PROCESS_H_
 #pragma once
 
 #ifdef __cplusplus
-extern "C" {
-#endif
-
-#include <postgres.h>
-#include <utils/array.h>
-
-#ifdef __cplusplus
-}
-#endif
-
-#include "cpp_common/undefPostgresDefine.hpp"
-
-#ifdef __cplusplus
-#   include <cstdint>
-#   include <cstddef>
+#include <cstddef>
+#include <cstdint>
 using Routes_t = struct Routes_t;
+using ArrayType = struct ArrayType;
 #else
-#   include <stddef.h>
-#   include <stdint.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
 typedef struct Routes_t Routes_t;
+typedef struct ArrayType ArrayType;
 #endif
 
+#include "c_common/enums.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/** @brief Process pgr_withPointsVia */
-void
-pgr_do_withPointsVia(
+void pgr_process_via(
         const char*,
         const char*,
         const char*,
         ArrayType*,
 
         bool,
-        char,
-        bool, bool, bool,
+        bool,
+        bool,
 
-        Routes_t**, size_t*,
-        char**, char**, char**);
+        char,
+        bool,
+
+        enum Which,
+        Routes_t**, size_t*);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  // INCLUDE_DRIVERS_WITHPOINTS_WITHPOINTSVIA_DRIVER_H_
+#endif  // INCLUDE_PROCESS_VIA_PROCESS_H_

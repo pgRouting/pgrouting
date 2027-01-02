@@ -45,6 +45,7 @@ To see all issues & pull requests closed by this release see the
 * :issue:`3256`: pgr_isPlanar use general IS process and driver
 * :issue:`3259`: pgr_transitiveClosure to use and intArray driver and closure
   process
+* :issue:`3261`: Via functions to use process and driver structures
 
 pgRouting 4.1.0 Release Notes
 -------------------------------------------------------------------------------

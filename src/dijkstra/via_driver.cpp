@@ -1,11 +1,12 @@
 /*PGR-GNU*****************************************************************
-File: trspVia_driver.cpp
+File: via_driver.cpp
 
-Copyright (c) 2015-2026 pgRouting developers
+Copyright (c) 2025-2026 pgRouting developers
 Mail: project@pgrouting.org
 
-Function's developer:
-Copyright (c) 2022 Celia Virginia Vergara Castillo
+Design of one process & driver file by
+Copyright (c) 2025 Celia Virginia Vergara Castillo
+Mail: vicky at erosion.dev
 
 ------
 
@@ -25,23 +26,25 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
  ********************************************************************PGR-GNU*/
 
-#include "drivers/trsp/trspVia_driver.h"
+#include "drivers/via_driver.hpp"
 
 #include <sstream>
 #include <deque>
 #include <vector>
 #include <algorithm>
 #include <string>
+#include <utility>
 
 #include "c_types/routes_t.h"
 #include "cpp_common/restriction_t.hpp"
 #include "cpp_common/pgdata_getters.hpp"
+#include "cpp_common/combinations.hpp"
+
 #include "cpp_common/to_postgres.hpp"
 #include "cpp_common/assert.hpp"
 #include "cpp_common/rule.hpp"
-#include "cpp_common/combinations.hpp"
-#include "dijkstra/dijkstraVia.hpp"
 
+#include "dijkstra/dijkstraVia.hpp"
 #include "trsp/trspHandler.hpp"
 
 namespace {
@@ -86,60 +89,67 @@ post_process_trspvia(std::deque<pgrouting::Path> &paths, std::vector<int64_t> vi
 
 }  // namespace
 
+namespace pgrouting {
+namespace drivers {
+
 void
-pgr_do_trspVia(
-        const char *edges_sql,
-        const char *restrictions_sql,
-        ArrayType* viaArr,
+do_via(
+        const std::string &edges_sql,
+        const std::string &restrictions_sql,
+        ArrayType *viaArr,
 
         bool directed,
         bool strict,
         bool U_turn_on_edge,
-        Routes_t** return_tuples, size_t* return_count,
 
-        char** log_msg,
-        char** notice_msg,
-        char** err_msg) {
+        Which which,
+        Routes_t* &return_tuples, size_t &return_count,
+
+        std::ostringstream &log,
+        std::ostringstream &notice,
+        std::ostringstream &err) {
+    (void)which;
     using pgrouting::Path;
     using pgrouting::pgr_alloc;
-    using pgrouting::to_pg_msg;
     using pgrouting::pgr_free;
     using pgrouting::pgget::get_intArray;
     using pgrouting::pgget::get_edges;
     using pgrouting::to_postgres::get_viaRoute;
+    using pgrouting::pgget::get_restrictions;
+    using pgrouting::utilities::get_combinations;
+    using pgrouting::trsp::Rule;
+    using pgrouting::trsp::TrspHandler;
 
-    std::ostringstream log;
-    std::ostringstream notice;
-    std::ostringstream err;
-    const char *hint = nullptr;
+    std::string hint = "";
 
     try {
-        pgassert(!(*log_msg));
-        pgassert(!(*notice_msg));
-        pgassert(!(*err_msg));
-        pgassert(!(*return_tuples));
-        pgassert(*return_count == 0);
+        if (edges_sql.empty()) {
+            err << "Empty edges SQL";
+            return;
+        }
 
         auto via = get_intArray(viaArr, false);
 
         hint = edges_sql;
-        auto edges = get_edges(std::string(edges_sql), true, false);
+        auto edges = get_edges(edges_sql, true, false);
+        hint = "";
 
         if (edges.empty()) {
-            *notice_msg = to_pg_msg("No edges found");
-            *log_msg = to_pg_msg(edges_sql);
+            notice << "No edges found";
+            log << edges_sql;
             return;
         }
-        hint = nullptr;
 
         hint = restrictions_sql;
-        auto restrictions = restrictions_sql?
-            pgrouting::pgget::get_restrictions(std::string(restrictions_sql)) : std::vector<Restriction_t>();
-        hint = nullptr;
+        auto restrictions = !restrictions_sql.empty()?
+            get_restrictions(restrictions_sql) : std::vector<Restriction_t>();
+        hint = "";
+
+        DirectedGraph digraph;
+        UndirectedGraph undigraph;
 
         std::deque<Path> paths;
         if (directed) {
-            pgrouting::DirectedGraph digraph;
             digraph.insert_edges(edges);
             pgrouting::dijkstraVia(
                     digraph,
@@ -149,7 +159,6 @@ pgr_do_trspVia(
                     U_turn_on_edge,
                     log);
         } else {
-            pgrouting::UndirectedGraph undigraph;
             undigraph.insert_edges(edges);
             pgrouting::dijkstraVia(
                     undigraph,
@@ -163,57 +172,52 @@ pgr_do_trspVia(
         size_t count = count_tuples(paths);
 
         if (count == 0) {
-            *log_msg = to_pg_msg("No paths found");
+            log << "No paths found";
             return;
         }
 
         /*
          * Exit with the current results when there are no restrictions
          */
-        if (restrictions.empty()) {
-            (*return_count) = get_viaRoute(paths, return_tuples);
+        if (which == DIJKSTRAVIA || restrictions.empty()) {
+            return_count = get_viaRoute(paths, &return_tuples);
             return;
         }
 
-        std::vector<pgrouting::trsp::Rule> ruleList;
+        std::vector<Rule> ruleList;
         for (const auto &r : restrictions) {
-            if (r.via) ruleList.push_back(pgrouting::trsp::Rule(r));
+            if (r.via) ruleList.push_back(Rule(r));
         }
-        hint = nullptr;
+        hint = "";
 
-        auto new_combinations = pgrouting::utilities::get_combinations(paths, ruleList);
+        auto new_combinations = get_combinations(paths, ruleList);
 
         if (!new_combinations.empty()) {
-            pgrouting::trsp::TrspHandler gdef(edges, directed, ruleList);
+            TrspHandler gdef(edges, directed, ruleList);
             auto new_paths = gdef.process(new_combinations);
             paths.insert(paths.end(), new_paths.begin(), new_paths.end());
         }
         post_process_trspvia(paths, via);
 
-        (*return_count) = get_viaRoute(paths, return_tuples);
+        return_count = get_viaRoute(paths, &return_tuples);
 
-        *log_msg = to_pg_msg(log);
-        *notice_msg = to_pg_msg(notice);
+        if (return_count == 0) {
+            log << "No paths found";
+        }
     } catch (AssertFailedException &except) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
+    } catch (const std::pair<std::string, std::string>& ex) {
+        err << ex.first;
+        log << ex.second;
     } catch (const std::string &ex) {
-        *err_msg = to_pg_msg(ex);
-        *log_msg = hint? to_pg_msg(hint) : to_pg_msg(log);
+        err << ex;
+        log << hint;
     } catch (std::exception &except) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
         err << except.what();
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
-    } catch(...) {
-        (*return_tuples) = pgr_free(*return_tuples);
-        (*return_count) = 0;
+    } catch (...) {
         err << "Caught unknown exception!";
-        *err_msg = to_pg_msg(err);
-        *log_msg = to_pg_msg(log);
     }
 }
+
+}  // namespace drivers
+}  // namespace pgrouting
