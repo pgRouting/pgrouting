@@ -138,6 +138,8 @@ do_viaWithPoints(
             err << "Empty points SQL";
         }
 
+        char d_side = pgrouting::estimate_drivingSide(driving_side, which);
+
         auto via = get_intArray(viaArr, false);
 
         std::string enop;
@@ -171,7 +173,7 @@ do_viaWithPoints(
          */
         pgrouting::Pg_points_graph pg_graph(points, edges_of_points,
                 true,
-                pgrouting::estimate_drivingSide(driving_side, which),
+                d_side,
                 directed);
 
         if (pg_graph.has_error()) {
@@ -243,7 +245,7 @@ do_viaWithPoints(
         auto new_combinations = get_combinations(paths, ruleList);
 
         if (!new_combinations.empty()) {
-            TrspHandler gdef(edges, pg_graph.new_edges(), directed, ruleList);
+            TrspHandler gdef(edges, directed, ruleList);
             auto new_paths = gdef.process(new_combinations);
             paths.insert(paths.end(), new_paths.begin(), new_paths.end());
         }
