@@ -5,7 +5,7 @@
 
 BEGIN;
 
-SELECT plan(3);
+SELECT plan(7);
 
 UPDATE edges SET cost = sign(cost) + 0.001 * id * id, reverse_cost = sign(reverse_cost) + 0.001 * id * id;
 
@@ -72,6 +72,79 @@ $$VALUES
 (17 , 1.289),
 (18 , 1.324)$$,
 '3: prim result');
+
+-- Issue #3215: Parity between pgr_prim* and pgr_kruskal* with cheaper self-loops and self-loop-only component
+PREPARE prim_sl AS
+SELECT edge, cost FROM pgr_prim($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$);
+
+PREPARE kruskal_sl AS
+SELECT edge, cost FROM pgr_kruskal($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$);
+
+SELECT set_eq('prim_sl', 'kruskal_sl', '4: pgr_prim matches pgr_kruskal with cheaper self-loops and isolated self-loop component');
+
+PREPARE prim_sl_bfs AS
+SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_primBFS($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$, ARRAY[1, 9]);
+
+PREPARE kruskal_sl_bfs AS
+SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_kruskalBFS($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$, ARRAY[1, 9]);
+
+SELECT results_eq('prim_sl_bfs', 'kruskal_sl_bfs', '5: pgr_primBFS matches pgr_kruskalBFS on self-loops and isolated self-loop root');
+
+PREPARE prim_sl_dfs AS
+SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_primDFS($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$, ARRAY[1, 9]);
+
+PREPARE kruskal_sl_dfs AS
+SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_kruskalDFS($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$, ARRAY[1, 9]);
+
+SELECT results_eq('prim_sl_dfs', 'kruskal_sl_dfs', '6: pgr_primDFS matches pgr_kruskalDFS on self-loops and isolated self-loop root');
+
+PREPARE prim_sl_dd AS
+SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_primDD($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$, ARRAY[1, 9], 50.0);
+
+PREPARE kruskal_sl_dd AS
+SELECT depth, start_vid, node, edge, cost, agg_cost FROM pgr_kruskalDD($$
+    SELECT * FROM (VALUES
+        (1,1,2,10.0,10.0),(2,2,3,10.0,10.0),(3,3,4,10.0,10.0),
+        (11,1,1,1.0,1.0),(12,2,2,1.0,1.0),(13,3,3,1.0,1.0),(14,4,4,1.0,1.0),
+        (20,9,9,1.0,1.0)
+    ) v(id,source,target,cost,reverse_cost)$$, ARRAY[1, 9], 50.0);
+
+SELECT results_eq('prim_sl_dd', 'kruskal_sl_dd', '7: pgr_primDD matches pgr_kruskalDD on self-loops and isolated self-loop root');
 
 
 SELECT * FROM finish();

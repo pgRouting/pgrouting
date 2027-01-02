@@ -34,6 +34,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #include <cstdint>
 
 #include <visitors/prim_dijkstra_visitor.hpp>
+#include <boost/graph/filtered_graph.hpp>
 #include <boost/graph/prim_minimum_spanning_tree.hpp>
 
 #include "spanningTree/mst.hpp"
@@ -41,6 +42,19 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 namespace pgrouting {
 namespace algorithms {
+
+template <typename B_G>
+struct Non_self_loop_edge {
+    const B_G* m_graph = nullptr;
+
+    Non_self_loop_edge() = default;
+    explicit Non_self_loop_edge(const B_G& g) : m_graph(&g) {}
+
+    bool operator()(const typename boost::graph_traits<B_G>::edge_descriptor& e) const {
+        if (m_graph == nullptr) return true;
+        return boost::source(e, *m_graph) != boost::target(e, *m_graph);
+    }
+};
 
 template <class G>
 class Pgr_prim : public Pgr_mst<G> {
@@ -107,11 +121,16 @@ class Pgr_prim : public Pgr_mst<G> {
          /* abort in case of an interruption occurs (e.g. the query is being cancelled) */
          CHECK_FOR_INTERRUPTS();
 
-         boost::prim_minimum_spanning_tree(
+         boost::filtered_graph<B_G, Non_self_loop_edge<B_G>> fg(
                  graph.graph,
+                 Non_self_loop_edge<B_G>(graph.graph));
+
+         boost::prim_minimum_spanning_tree(
+                 fg,
                  &predecessors[0],
-                 boost::distance_map(&distances[0]).
-                 weight_map(get(&G::G_T_E::cost, graph.graph))
+                 boost::distance_map(&distances[0])
+                 .weight_map(get(&G::G_T_E::cost, graph.graph))
+                 .vertex_index_map(get(boost::vertex_index, graph.graph))
                  .root_vertex(v_root)
                  .visitor(prim_visitor(data)));
 
